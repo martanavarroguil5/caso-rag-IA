@@ -71,7 +71,7 @@ python -m src.verify_dates
 
 # Índices
 python -m src.chunk
-python -m src.build_index          # la 1.ª vez descarga el modelo de embeddings (~2,3 GB)
+python -m src.build_index          # la 1.ª vez descarga el modelo de embeddings (~1,2 GB). En CPU tarda días: ver docs/indexar_en_gpu.md
 
 # Base de hechos contrastados (qué dice cada fuente sobre un mismo hecho)
 python -m src.hechos todo          # extrae, verifica citas, agrupa, detecta discrepancias
