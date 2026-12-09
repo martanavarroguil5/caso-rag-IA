@@ -36,7 +36,7 @@ flowchart TD
         MAN[CSV/Excel propios] --> DESC
         TXT & PDF --> INV[[inventario_fuentes.json: URL + fecha de descarga]]
         DESC --> INV
-        TXT & PDF --> CH[Troceado con procedencia] --> EMB[Embeddings BGE-M3] --> VDB[(Chroma)]
+        TXT & PDF --> CH[Troceado con procedencia] --> EMB[Embeddings Qwen3-Embedding-0.6B] --> VDB[(Chroma)]
         CH --> BM25[(BM25)]
         DESC --> SQL[(SQLite economia.db)]
     end
@@ -54,8 +54,23 @@ flowchart TD
         G --> CHK[Validación: citas, cifras, abstención]
         CHK --> R[Respuesta + fuentes + avisos + latencias]
         R --> LOG[(logs/consultas.jsonl)] --> XLS[Excel de la demo]
+        R --> UI[Interfaces: web HTML · Streamlit · terminal]
     end
 ```
+
+**Interfaces.** Las tres llaman al mismo `Asistente.responder` (`src/orchestrator.py`), así que la
+lógica, el umbral y la validación son idénticos:
+
+- **Web HTML** (`python -m src.web`, http://127.0.0.1:8000): servidor Starlette (`src/web.py`) y
+  página estática sin dependencias externas (`web/index.html`, `estilo.css`, `app.js`). El servidor
+  emite el progreso por etapas en NDJSON (`POST /api/preguntar`) gracias al parámetro `progreso` de
+  `responder`, de modo que se ve en directo el plan del LLM, los fragmentos recuperados con su
+  similitud y las series consultadas. La respuesta muestra las citas [n] como botones (al pasar el
+  ratón se ve el fragmento; al pulsar, se resalta en el panel de evidencias), los gráficos de las
+  series que devolvió SQLite (no del LLM), los avisos de validación y el tiempo por etapa. El texto
+  del LLM se escapa antes de convertir el markdown. Solo escucha en `127.0.0.1`.
+- **Streamlit** (`streamlit run app.py`): la versión anterior, más sobria.
+- **Terminal** (`python -m src.chat`): con `/evidencias`, `/prompt`, `/plan` y `/excel`.
 
 ### 2.1 Qué recibe exactamente el LLM
 
