@@ -312,10 +312,17 @@ function tarjetaRespuesta(r, idx) {
 
   const abstiene = r.abstencion === "total" || (r.texto || "").trim().startsWith(NO_EVIDENCIA);
   if (abstiene) {
+    // Lo recuperado no se borra: se deja en el panel para que se vea qué se buscó y por qué se descartó
+    const nDoc = r.evidencias.filter((e) => e.tipo !== "serie").length, nSer = r.evidencias.length - nDoc;
+    const partes = [nDoc && `${nDoc} fragmento${nDoc > 1 ? "s" : ""}`, nSer && `${nSer} serie${nSer > 1 ? "s" : ""}`].filter(Boolean);
+    const explicacion = partes.length
+      ? `Se recuperaron ${partes.join(" y ")}, pero ninguno respalda una respuesta a esta pregunta, así que no se usa ninguno. Puedes revisarlos en el panel de evidencias.`
+      : "No se recuperó nada relacionado con la pregunta.";
     t.append(h("div", { class: "abstencion" },
       h("div", { class: "sello-abstencion" }, "Sin evidencia"),
       h("p", {}, `«${NO_EVIDENCIA}.»`),
-      h("small", {}, (r.avisos || [])[r.avisos.length - 1] || "")));
+      h("small", {}, explicacion),
+      partes.length ? h("button", { class: "accion", type: "button", onclick: () => activar(idx, true) }, "🔎 Ver lo que se descartó") : null));
   } else {
     const cuerpo = h("div", { class: "cuerpo", html: markdown(r.texto) });
     [...cuerpo.children].forEach((c, k) => (c.style.animationDelay = `${Math.min(k * 70, 1400)}ms`));
@@ -324,7 +331,8 @@ function tarjetaRespuesta(r, idx) {
     t.append(cuerpo);
   }
 
-  (r.series || []).length && agruparSeries(r.series).forEach((g) => t.append(grafico(g)));
+  // Sin respuesta no se dibujan gráficos: parecerían datos que la respaldan
+  if (!abstiene) (r.series || []).length && agruparSeries(r.series).forEach((g) => t.append(grafico(g)));
 
   const citadas = r.evidencias.filter((e) => e.citada);
   if (citadas.length) {
@@ -396,6 +404,9 @@ function pintarPanel() {
   [["citadas", `Citadas ${nCit}`], ["todas", `Todas ${r.evidencias.length}`]].forEach(([f, t]) =>
     filtros.append(h("button", { class: `filtro ${estado.filtro === f ? "on" : ""}`, type: "button", onclick: () => { estado.filtro = f; pintarPanel(); } }, t)));
   cuerpo.append(h("p", { class: "vacio" }, `«${r.pregunta}»`));
+  const descartadas = r.abstencion === "total" && r.evidencias.length > 0;
+  if (descartadas) cuerpo.append(h("p", { class: "aviso-panel" },
+    "El sistema se abstuvo: esto es lo que recuperó la búsqueda, pero ninguna evidencia respalda una respuesta, así que no se usó ninguna."));
   const lista = r.evidencias.filter((e) => estado.filtro === "todas" || e.citada);
   if (!lista.length) cuerpo.append(h("p", { class: "vacio" }, "Ninguna evidencia en esta respuesta."));
   lista.forEach((e, k) => {
@@ -403,7 +414,7 @@ function pintarPanel() {
     cuerpo.append(h("div", { class: `evidencia ${e.tipo} ${e.citada ? "" : "no-citada"}`, id: `ev-${estado.activa}-${e.n}`, style: `animation-delay:${k * 50}ms` },
       h("header", {}, h("span", { class: "n" }, String(e.n)),
         h("div", {}, h("h3", {}, `${ICONO[e.tipo] || ""} ${e.titulo}`),
-          h("div", { class: "sub" }, [e.editor, e.ubicacion, e.citada ? "citada" : "recuperada, no citada"].filter(Boolean).join(" · ")))),
+          h("div", { class: "sub" }, [e.editor, e.ubicacion, e.citada ? "citada" : descartadas ? "recuperada y descartada" : "recuperada, no citada"].filter(Boolean).join(" · ")))),
       e.similitud != null ? h("div", { class: "sim" }, "similitud", h("span", { class: "barra-sim" }, h("i", { style: `width:${Math.round(e.similitud * 100)}%` })), NUM.format(e.similitud)) : null,
       cita,
       h("div", { class: "pie" },

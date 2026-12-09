@@ -81,7 +81,7 @@ def series_grafico(r: Respuesta) -> list[dict]:
         if puntos:
             salida.append({"n": e.n, "indicador": s["indicador"], "unidad": s["unidad"], "fuente": s["fuente"],
                            "ambito": e.meta["ambito"], "frecuencia": s["frecuencia"], "puntos": puntos})
-    con.close()
+    # No se cierra: es la conexión compartida (lru_cache) del motor de series
     return salida
 
 
@@ -105,7 +105,7 @@ def serializar(r: Respuesta) -> dict:
 # ------------------------------------------------------------------ rutas
 
 async def inicio(_: Request):
-    return FileResponse(WEB / "index.html")
+    return FileResponse(WEB / "index.html", headers={"Cache-Control": "no-cache"})
 
 
 def _contar(sql: str) -> int | None:
@@ -171,12 +171,21 @@ async def exportar(_: Request):
     return JSONResponse({"ruta": str(path.relative_to(ROOT))})
 
 
+class SinCache(StaticFiles):
+    """El navegador revalida siempre (304 si no cambió): tras editar web/ no se queda con la versión vieja."""
+
+    def file_response(self, *args, **kwargs):
+        resp = super().file_response(*args, **kwargs)
+        resp.headers["Cache-Control"] = "no-cache"
+        return resp
+
+
 app = Starlette(routes=[
     Route("/", inicio),
     Route("/api/info", info),
     Route("/api/preguntar", preguntar, methods=["POST"]),
     Route("/api/exportar", exportar, methods=["POST"]),
-    Mount("/static", StaticFiles(directory=WEB), name="static"),
+    Mount("/static", SinCache(directory=WEB), name="static"),
 ])
 
 
