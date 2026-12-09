@@ -47,18 +47,26 @@ def grafico(r: Respuesta) -> None:
         st.line_chart(grupo.pivot_table(index="periodo", columns="serie", values="valor"))
 
 
+ABSTENCION = {"no": "✅ respondida", "parcial": "🟡 respuesta parcial", "total": "⛔ abstención"}
+
+
+def fuente_md(e) -> str:
+    """Fuente citada en Markdown, con la URL como enlace si la hay."""
+    url = e.meta.get("url") or e.meta.get("url_descarga")
+    ref = e.referencia.replace(f" · {url}", "") if url else e.referencia
+    return f"- **[{e.n}]** {ref}" + (f" · [abrir fuente]({url})" if url else "")
+
+
 def mostrar(r: Respuesta) -> None:
     st.markdown(r.texto)
-    citadas = formatear_fuentes(r)
+    citadas = r.referencias_citadas()
     if citadas:
-        st.markdown("**Fuentes citadas**")
-        st.code(citadas, language=None)
+        st.markdown("**Fuentes citadas**\n" + "\n".join(fuente_md(e) for e in citadas))
     if r.avisos:
         st.warning("**Avisos de validación**\n\n- " + "\n- ".join(r.avisos))
-    cols = st.columns(len(r.latencias) + 1)
-    cols[0].metric("Abstención", r.abstencion)
-    for c, (k, v) in zip(cols[1:], r.latencias.items()):
-        c.metric(k.replace("_", " "), f"{v} s")
+    etapas = " · ".join(f"{k.replace('_', ' ')} {v} s" for k, v in r.latencias.items() if k != "total")
+    st.caption(f"{ABSTENCION.get(r.abstencion, r.abstencion)} · {r.tipo or '-'} · "
+               f"**{r.latencias.get('total', '-')} s** ({etapas})")
     if any(e.tipo == "serie" for e in r.evidencias):
         with st.expander("📊 Series consultadas"):
             grafico(r)
@@ -81,8 +89,8 @@ st.title("📈 La memoria económica")
 st.caption("Asistente RAG de historia económica (1900–actualidad). Responde solo con evidencias de las "
            "fuentes incorporadas y cita cada afirmación.")
 
+a = asistente()  # fuera de la barra lateral: así el aviso de carga se ve aunque esté plegada
 with st.sidebar:
-    a = asistente()
     st.markdown(f"**LLM:** `{a.llm.descripcion}`")
     st.markdown(f"**Umbral de similitud:** {a.rcfg['umbral_similitud']}")
     if st.button("Exportar últimas 5 respuestas a Excel"):
@@ -98,7 +106,20 @@ for r in st.session_state.historial:
     with st.chat_message("assistant"):
         mostrar(r)
 
-if pregunta := st.chat_input("Pregunta sobre historia económica…"):
+EJEMPLOS = [
+    "¿Qué factores contribuyeron a la Gran Depresión?",
+    "¿Cómo evolucionó el desempleo en España entre 2008 y 2015?",
+    "¿Qué relación hubo entre las crisis del petróleo y la inflación de los setenta?",
+    "¿Quién ganó el Mundial de 2010?",
+]
+pregunta = st.chat_input("Pregunta sobre historia económica…")
+if not st.session_state.historial and not pregunta:
+    st.markdown("**Prueba con un ejemplo** (o escribe tu pregunta abajo):")
+    for i, ej in enumerate(EJEMPLOS):
+        if st.button(ej, key=f"ej{i}"):
+            pregunta = ej
+
+if pregunta:
     with st.chat_message("user"):
         st.markdown(pregunta)
     with st.chat_message("assistant"):

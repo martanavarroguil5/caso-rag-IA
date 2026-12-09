@@ -18,14 +18,13 @@ import pickle
 
 from tqdm import tqdm
 
-from src.common import PROCESSED, ROOT, load_config, log
+from src.common import PROCESSED, ROOT, load_config, log, modelo_embeddings
 from src.retriever import tokenizar
 
 
 def main() -> None:
     import chromadb
     from rank_bm25 import BM25Okapi
-    from sentence_transformers import SentenceTransformer
 
     cfg = load_config()
     path = PROCESSED / "chunks.jsonl"
@@ -41,9 +40,8 @@ def main() -> None:
 
     # --- Vectorial ---
     emb_cfg = cfg["embeddings"]
-    modelo = SentenceTransformer(emb_cfg["modelo"])
+    modelo = modelo_embeddings(emb_cfg["modelo"])  # float16 en GPU, float32 en CPU
     if modelo.device.type == "cuda":
-        modelo.half()  # media precisión en GPU: más rápido; vectores prácticamente idénticos
         log.info("GPU: %s", __import__("torch").cuda.get_device_name(0))
     else:
         log.warning("Sin GPU: indexar en CPU puede tardar muchas horas (ver docs/indexar_en_gpu.md)")

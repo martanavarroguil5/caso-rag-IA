@@ -29,11 +29,11 @@ def tokenizar(texto: str) -> list[str]:
 class Retriever:
     def __init__(self) -> None:
         import chromadb
-        from sentence_transformers import SentenceTransformer
+        from src.common import modelo_embeddings
 
         cfg = load_config()
         self.emb_cfg = cfg["embeddings"]
-        self.modelo = SentenceTransformer(self.emb_cfg["modelo"])
+        self.modelo = modelo_embeddings(self.emb_cfg["modelo"])
         client = chromadb.PersistentClient(path=str(ROOT / cfg["indice"]["carpeta_chroma"]))
         self.col = client.get_collection(cfg["indice"]["coleccion"])
         with open(PROCESSED / "bm25.pkl", "rb") as f:
