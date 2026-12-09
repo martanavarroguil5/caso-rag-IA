@@ -59,8 +59,11 @@ recuperacion:
   # Similitud coseno mínima para considerar que hay evidencia documental.
   # Por debajo (y sin series) la app se abstiene sin llamar al LLM. Calíbralo con
   # python -m src.evaluate: demasiado alto = abstenciones injustas; bajo = respuestas flojas.
-  # Primera prueba con Qwen3-Embedding (9-dic): preguntas del temario 0,66-0,86; pregunta ajena
-  # (receta de cocina) 0,34. 0,45 queda en medio; afinar con python -m src.evaluate.
+  # Calibrado con python -m src.evaluate (9-dic, Qwen3-Embedding, 51 preguntas): las que tienen
+  # respuesta van de 0,68 a 0,86 de similitud máxima; las de abstención con texto parecido (Andorra
+  # 1925, Teruel 1931, Keynes y criptomonedas) sacan 0,52-0,67 y las abstiene el LLM. Como se solapan,
+  # el umbral solo descarta lo claramente ajeno (≈0,34) sin llamar al LLM; subirlo arriesga
+  # abstenciones injustas ante preguntas nuevas del profesor, así que se mantiene bajo.
   umbral_similitud: 0.45
 
 # --------------------------------------------------------------------------- hechos contrastados

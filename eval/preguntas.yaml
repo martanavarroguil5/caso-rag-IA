@@ -65,6 +65,8 @@ preguntas:
   # ================================================================ 2008 y crisis del euro
   - {id: H21, tipo: mixta, pregunta: "¿Fue la crisis de 2008 peor que la Gran Depresión en términos de caída del PIB de Estados Unidos?", fuentes_esperadas: ["fred_pib_real_crec_eeuu", "Great Recession"]}
   - {id: H22, tipo: cualitativa, pregunta: "¿Por qué la quiebra de Lehman Brothers agravó la crisis financiera?", fuentes_esperadas: ["Lehman"]}
+  # H23: el informe anual 2009 del BPI NO está en el corpus (URL no encontrada, ver sources/pdfs.yaml).
+  # Con el corpus actual lo correcto es abstenerse (así lo hizo el 9-dic); al incorporar el PDF debe responder.
   - {id: H23, tipo: cualitativa, pregunta: "¿Qué causas de la crisis financiera señalaba el BPI en su informe anual de 2009?", fuentes_esperadas: ["bis_ar2009"]}
   - {id: H24, tipo: cuantitativa, pregunta: "Compara la deuda pública de Grecia, España e Italia en 2007 y en 2012.", fuentes_esperadas: ["deuda"]}
   - {id: H25, tipo: cualitativa, pregunta: "¿Qué dijo Draghi en julio de 2012 y por qué bajaron las primas de riesgo?", fuentes_esperadas: ["European debt crisis", "ecb"]}
