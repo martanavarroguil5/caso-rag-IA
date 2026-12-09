@@ -1,0 +1,223 @@
+# Documentación técnica — La memoria económica (RAG)
+
+> Borrador generado junto con el código. **Revisadlo y completadlo**: las secciones marcadas
+> con ✏️ dependen de vuestras pruebas y decisiones finales.
+
+## 1. Objetivo y requisitos del enunciado
+
+| Requisito | Cómo se cumple |
+|---|---|
+| Responder sobre historia económica de 1900 a hoy | Corpus documental (PDF + TXT) y base de series (1900– con Maddison y FRED; 1960– con el Banco Mundial) |
+| Un único LLM, solo para interpretar y redactar | `config.yaml > llm`: un modelo para las dos llamadas (plan y respuesta). Sin herramientas ni web (`src/llm.py`) |
+| Recuperación solo sobre fuentes incorporadas | La app solo lee `data/` (Chroma, BM25, SQLite). Las descargas son un paso previo y separado |
+| Cifras mediante código reproducible | SQL + Python en `src/series_engine.py`; el LLM solo copia cifras ya calculadas |
+| Indicador, país, periodo, unidad y año base en cada resultado | Cada evidencia de serie los incluye; el prompt obliga a repetirlos |
+| Varias fuentes con cifras distintas | Se devuelven todas las series del indicador (una por fuente) y se pide mostrar las diferencias |
+| Agregados: territorios y método | Tabla `ambitos` con composición (Banco Mundial: desde los metadatos oficiales; Eurostat: EA20/EU27) y nota del método |
+| «No dispongo de evidencia suficiente para responder» | Abstención en 3 puntos: fuera de alcance, umbral de similitud sin LLM y respuesta sin citas válidas |
+| Toda afirmación verificable | Cita [n] obligatoria; validación de citas y de cifras; registro completo en `logs/` |
+| PDF, TXT, descargas, CSV, Excel y bases de datos | Ver §4 |
+
+## 2. Arquitectura
+
+```mermaid
+flowchart TD
+    subgraph INGESTA["Ingesta (offline, antes de la demo)"]
+        W[Wikipedia API] --> TXT[(TXT data/documentos)]
+        WEB[Ensayos web] --> TXT
+        V[Vídeos: subtítulos / Whisper] --> TXT
+        PR[Prensa: Chronicling America, Guardian, NYT] --> TXT
+        PDFm[PDF descargados a mano] --> PDF[(PDF data/documentos/pdf)]
+        BM[Banco Mundial CSV] --> DESC[(data/series/descargas)]
+        FMI[FMI JSON] --> DESC
+        EU[Eurostat JSON-stat] --> DESC
+        FR[FRED CSV] --> DESC
+        MD[Maddison Excel] --> DESC
+        MAN[CSV/Excel propios] --> DESC
+        TXT & PDF --> INV[[inventario_fuentes.json: URL + fecha de descarga]]
+        DESC --> INV
+        TXT & PDF --> CH[Troceado con procedencia] --> EMB[Embeddings BGE-M3] --> VDB[(Chroma)]
+        CH --> BM25[(BM25)]
+        DESC --> SQL[(SQLite economia.db)]
+    end
+    subgraph APP["Aplicación (en directo, sin red salvo el LLM)"]
+        Q[Pregunta] --> P[LLM llamada 1: plan JSON]
+        P --> VAL[Validación del plan con el catálogo]
+        VAL -->|búsquedas es+en| HR[Búsqueda híbrida + RRF] 
+        VDB & BM25 --> HR
+        VAL -->|indicador, ámbitos, años| SE[Motor de series: SQL + cálculos Python]
+        SQL --> SE
+        HR & SE --> EV[Evidencias numeradas]
+        EV --> UMB{¿Hay evidencia suficiente?}
+        UMB -->|No| ABS[«No dispongo de evidencia suficiente para responder»]
+        UMB -->|Sí| G[LLM llamada 2: respuesta con citas]
+        G --> CHK[Validación: citas, cifras, abstención]
+        CHK --> R[Respuesta + fuentes + avisos + latencias]
+        R --> LOG[(logs/consultas.jsonl)] --> XLS[Excel de la demo]
+    end
+```
+
+### 2.1 Qué recibe exactamente el LLM
+
+Hay **dos llamadas** al mismo modelo, y ambas quedan guardadas literalmente en `logs/consultas.jsonl`
+(y se ven en la app: «Qué se envió al LLM» o `/prompt` en la terminal):
+
+1. **Plan**. *System*: instrucciones de planificación + catálogo de indicadores y ámbitos
+   disponibles. *User*: la pregunta. Devuelve un JSON (tipo, búsquedas en español e inglés y
+   series). El código descarta indicadores o ámbitos que no existen.
+2. **Respuesta**. *System*: reglas (solo evidencias, cita [n], no calcular, unidades y años
+   base, varias fuentes, abstención). *User*: la pregunta + las evidencias numeradas
+   (fragmentos con su procedencia y tablas de series con sus cálculos) + notas de la aplicación
+   (ámbitos sin datos, etc.).
+
+El LLM **nunca** recibe el corpus completo, ni herramientas, ni acceso a la web.
+
+## 3. Decisiones y justificación ✏️
+
+| Decisión | Elección | Por qué | Alternativas |
+|---|---|---|---|
+| Idioma del corpus | Mayoría en inglés + fuentes en español | Mucha más cobertura y calidad institucional en inglés | Traducir el corpus (caro, errores) |
+| Embeddings | `Qwen/Qwen3-Embedding-0.6B` (multilingüe, con instrucción en la pregunta) | Pregunta en español ↔ texto en inglés. En el MMTEB multilingüe (mayo 2025) saca 64,3 de media frente a 59,6 de bge-m3, con el mismo tamaño (~0,6 B parámetros), así que cabe y cuesta lo mismo en CPU. Los de 4 B y 8 B no caben en un portátil de 16 GB sin GPU | `BAAI/bge-m3`; `paraphrase-multilingual-MiniLM-L12-v2` (el del ejemplo; más ligero, peor) |
+| Reranking ✏️ | `Qwen/Qwen3-Reranker-0.6B` sobre los 20 primeros candidatos, contra la pregunta original (`src/reranker.py`) | La búsqueda híbrida compara pregunta y fragmento por separado; el cross-encoder los lee juntos y ordena mejor. En una prueba con la pregunta sobre la hiperinflación de 1923, los fragmentos de Weimar sacaron 1,0 y 0,99 y los aleatorios ≈0. Pendiente: medir la latencia en CPU sin otros procesos | `BAAI/bge-reranker-v2-m3` (gana en MIRACL; Qwen gana en el informe de Qwen y en HAKARI-Bench); sin reranking |
+| Motor vectorial | ChromaDB persistente | El índice se construye una vez; arranque rápido en la demo | FAISS (en memoria, recalcula) |
+| Recuperación | Híbrida: vectorial + BM25, fusión RRF | BM25 acierta con nombres exactos (Smoot-Hawley, Volcker); la vectorial, con el significado | Solo vectorial |
+| Consultas en dos idiomas | El plan genera la búsqueda en español e inglés | Mejora el BM25 sobre textos en inglés | Solo pregunta original |
+| Fragmentos | ~1.200 caracteres, solape 200, cortes por párrafo y frase | Los textos históricos encadenan causa y consecuencia; 75 palabras partían argumentos | 75 palabras (ejemplo) |
+| Datos numéricos | SQLite relacional, no en el índice vectorial | Los embeddings no recuperan bien cifras; SQL es exacto y reproducible | Indexar filas como texto (ejemplo) |
+| Cálculos | Python determinista (variación, p.p., crecimiento compuesto, medias) | El LLM no debe calcular (requisito) | — |
+| LLM ✏️ | `config.yaml > llm` | Local (Ollama): sin coste, lento en CPU. API: más rápido y mejor siguiendo reglas | — |
+| Abstención | Umbral de similitud + reglas del prompt + respuesta sin citas = abstención | Requisito prioritario del enunciado | Solo prompt (menos fiable) |
+| Fechas clave | JSON contrastado automáticamente; solo se indexan las verificadas citando la fuente | El contexto escrito por el equipo no es una fuente | — |
+
+## 4. Fuentes e ingesta
+
+Ver el inventario completo generado en [`inventario_fuentes.md`](inventario_fuentes.md).
+
+| Formato (anexo 1) | Qué contiene | Ingesta |
+|---|---|---|
+| PDF | Informes del FMI, Banco Mundial, ONU, BIS, CEPAL, artículos | Descarga manual + `src/ingest_pdfs.py`; lectura página a página |
+| TXT | Wikipedia, ensayos de Federal Reserve History, prensa histórica, transcripciones de vídeos | `src/ingest_wikipedia.py`, `ingest_web.py`, `ingest_newspapers.py`, `ingest_videos.py` |
+| Descargas | Todo lo anterior y las series, con URL y fecha en `data/inventario_fuentes.json` | `src/common.register_file` |
+| CSV y Excel | Banco Mundial (CSV), FRED (CSV), Maddison (Excel), series propias (CSV/Excel) | `src/download_series.py` + `src/load_series.py` |
+| Bases de datos | Relacional: SQLite `data/economia.db`. Vectorial: Chroma `data/chroma` | `src/load_series.py`, `src/build_index.py` |
+
+### 4.1 Modelo lógico de datos económicos
+
+```mermaid
+erDiagram
+    INDICADORES ||--o{ SERIES : "se mide con"
+    FUENTES ||--o{ SERIES : publica
+    SERIES ||--o{ OBSERVACIONES : contiene
+    AMBITOS ||--o{ OBSERVACIONES : "se refiere a"
+    INDICADORES { string indicador_id PK
+        string nombre
+        string descripcion }
+    FUENTES { string fuente_id PK
+        string nombre
+        string url
+        string licencia }
+    SERIES { string serie_id PK
+        string indicador_id FK
+        string fuente_id FK
+        string unidad
+        string anio_base
+        string tipo_magnitud
+        string frecuencia
+        string archivo
+        string url_descarga
+        string fecha_descarga }
+    AMBITOS { string ambito_id PK
+        string nombre
+        string tipo
+        string composicion
+        string nota }
+    OBSERVACIONES { string serie_id FK
+        string ambito_id FK
+        string periodo
+        int anio
+        real valor
+        string nota
+        string ubicacion }
+```
+
+Diferencia con el ejemplo del profesor: se separa el **indicador** (concepto) de la **serie**
+(indicador medido por una fuente concreta con su unidad y año base). Así una pregunta sobre el
+desempleo en España devuelve a la vez la serie de Eurostat y la de la OIT/Banco Mundial, con sus
+definiciones, en vez de elegir una en silencio. Restricción de unicidad: `(serie_id, ambito_id, periodo)`.
+Los valores ausentes no se guardan (no se confunden con ceros) y las marcas de la fuente
+(provisional, estimado, ruptura de serie, previsión del FMI) se guardan en `nota`.
+
+## 5. Recuperación y generación
+
+- **Documentos**: hasta 3 búsquedas por pregunta (cada una en español e inglés), 6 candidatos
+  por búsqueda, fusión RRF y hasta 8 fragmentos al LLM. Se descartan los fragmentos con
+  similitud coseno muy baja.
+- **Series**: hasta 6 consultas (indicador × ámbitos × periodo) y hasta 12 series al LLM. Para
+  cada serie: datos, máximo y mínimo, cambio en puntos porcentuales (tasas), variación acumulada
+  compuesta (tasas de crecimiento), variación y tasa media compuesta (niveles), medias anuales
+  (datos mensuales), avisos de años sin datos.
+- **Abstención**:
+  1. Pregunta fuera de alcance (según el plan) → abstención.
+  2. Sin series y ningún fragmento por encima de `umbral_similitud` → abstención **sin llamar al LLM**.
+  3. El LLM se abstiene (regla del prompt) o responde sin ninguna cita válida → abstención.
+  4. Respuesta parcial: el LLM debe terminar con «Lo que no puedo responder con las evidencias disponibles».
+- **Validación posterior**: elimina citas a evidencias inexistentes y avisa de cifras que no
+  aparecen literalmente en las evidencias.
+
+## 5 bis. Base de hechos contrastados (fuentes que coinciden o se contradicen)
+
+Problema: con cientos de documentos es inviable verificar todo a mano, y las fuentes a veces
+dan fechas o cifras distintas para el mismo hecho. El sistema **no decide qué es verdad**: muestra
+qué dice cada fuente, detecta automáticamente las contradicciones y deja a las personas solo
+esas contradicciones.
+
+```mermaid
+flowchart LR
+    C[Fragmentos del corpus] --> E[1. Extracción: frases con fecha o cifra = hechos con cita literal]
+    E --> V[2. Verificación: la cita existe tal cual en el archivo]
+    V --> G[3. Agrupación: mismo hecho en fuentes distintas, embeddings + fechas]
+    G --> D{3. ¿Coinciden fechas y cifras entre fuentes independientes?}
+    D -->|Sí, ≥2 fuentes| CO[consenso]
+    D -->|No| DI[discrepancia]
+    DI --> R[4. Revisión humana en Excel: error de fuente, definición distinta, debate...]
+    R --> G
+    CO & DI --> APP[5. En la app: evidencia de CONTRASTE junto a los fragmentos recuperados]
+```
+
+- **Extractor**: por reglas (fechas en inglés y español, porcentajes, puntos porcentuales,
+  cantidades monetarias, entidades). El extractor con LLM está preparado pero **desactivado**
+  hasta confirmar con el profesor que el único LLM puede usarse en la ingesta.
+- **Independencia de fuentes**: Wikipedia en inglés y en español cuentan como una sola fuente.
+- **Discrepancias detectadas**: fechas distintas a igual precisión (día o mes) y cifras de la misma
+  unidad que difieren más de `tolerancia_cifras` (5 %), siempre entre fuentes independientes.
+- **Revisión**: `data/hechos/revision_discrepancias.xlsx` → decisiones en `data/hechos/revisiones.json`,
+  que se conservan entre ejecuciones (se reasignan si el grupo comparte ≥ 50 % de sus hechos).
+- **En la respuesta**: si un fragmento recuperado pertenece a un grupo con varias fuentes, se añade
+  una evidencia «CONTRASTE DE FUENTES» con una cita por fuente y el estado. Si hay discrepancia, el
+  prompt obliga a exponer cada versión con su fuente.
+- **Limitaciones**: la unidad de hecho es la frase (no separa dos hechos de una frase ni entiende
+  negaciones); las frases sin fecha no se agrupan; los umbrales de similitud se calibran con el
+  corpus real (revisad una muestra de grupos de consenso para detectar agrupaciones erróneas).
+
+## 6. Pruebas ✏️
+
+`python -m src.evaluate` ejecuta `eval/preguntas.yaml` (las 8 preguntas del enunciado, preguntas
+de abstención y preguntas difíciles) y genera un Excel con:
+Recall de fuentes esperadas, abstención correcta, avisos, latencias y columnas de corrección,
+fidelidad y completitud (0-2) para puntuar a mano.
+
+| Fecha | Versión / cambio | Abstención correcta | Recall medio | Latencia media | Observaciones |
+|---|---|---|---|---|---|
+| ✏️ | | | | | |
+
+## 7. Limitaciones conocidas ✏️
+
+- Cobertura numérica anterior a 1960 limitada (Maddison, FRED para EE. UU. y series manuales).
+- Los agregados de distintas fuentes no son comparables entre sí (p. ej. EMU del Banco Mundial
+  frente a EA20 de Eurostat): se muestran por separado.
+- Las previsiones del FMI se marcan como tales, pero conviven en la misma serie que los datos observados.
+- La comprobación de cifras es literal: un redondeo del LLM genera un aviso aunque sea correcto.
+- El umbral de similitud se calibra empíricamente y puede producir abstenciones injustas o respuestas
+  con evidencia débil.
+- PDF escaneados sin OCR no se pueden leer.
+- Wikipedia es una fuente secundaria: priorizad informes institucionales y artículos académicos.

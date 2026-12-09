@@ -1,0 +1,81 @@
+# Configuración general del proyecto
+
+# Pon aquí un correo real: Wikipedia y otras APIs piden identificarse al DESCARGAR fuentes
+contacto: "CAMBIA_ESTO@ejemplo.com"
+
+# --------------------------------------------------------------------------- LLM
+# ÚNICO modelo de lenguaje del sistema (requisito del enunciado). Se usa para:
+#   1) interpretar la pregunta (plan en JSON) y 2) redactar la respuesta con las evidencias.
+# No tiene acceso a la web ni a herramientas: solo recibe texto de la aplicación.
+llm:
+  proveedor: anthropic         # ollama | anthropic | openai
+  modelo: "claude-haiku-5-5"   # ollama: qwen2.5:7b, llama3.1:8b...  anthropic: claude-haiku-5-5, claude-sonnet-5-5
+  # temperatura: solo se envía a ollama/openai. Claude Haiku 5.5 rechaza (error 400) cualquier
+  # valor distinto del de por defecto, así que con anthropic no se manda.
+  temperatura: 0
+  esfuerzo: medium             # solo anthropic: low | medium | high (profundidad del razonamiento interno)
+  # Con anthropic el razonamiento interno del modelo también consume max_tokens: deja margen.
+  max_tokens: 16000
+  num_ctx: 16384               # solo ollama: ventana de contexto (las evidencias ocupan bastante)
+  timeout_seg: 240
+  base_url: null               # null = valor por defecto del proveedor
+
+# --------------------------------------------------------------------------- embeddings
+embeddings:
+  # Multilingüe: preguntas en español encuentran textos en inglés
+  # Qwen3-Embedding-0.6B (~1,2 GB): MMTEB multilingüe 64,3 frente a 59,6 de BAAI/bge-m3, mismo tamaño.
+  # Alternativa: "BAAI/bge-m3" (prefijos vacíos). Si cambias de modelo, reconstruye el índice.
+  modelo: "Qwen/Qwen3-Embedding-0.6B"
+  # Qwen3-Embedding espera una instrucción delante de la PREGUNTA (no de los documentos)
+  prefijo_pregunta: "Instruct: Given a question about economic history, retrieve passages that answer the question\nQuery: "
+  prefijo_documento: ""
+  lote: 16                       # bájalo a 4-8 si te quedas sin memoria
+
+# --------------------------------------------------------------------------- reranking
+# Cross-encoder LOCAL que reordena los candidatos de la búsqueda híbrida frente a la pregunta.
+# No es un LLM del flujo (no genera texto): solo puntúa la relevancia 0-1 de cada fragmento.
+reranker:
+  activo: false
+  modelo: "Qwen/Qwen3-Reranker-0.6B"
+  candidatos: 20                 # fragmentos que se reordenan por pregunta (coste en CPU)
+  max_tokens: 1024               # pregunta + fragmento (los fragmentos son de ~300 tokens)
+  lote: 4
+  umbral_relevancia: null        # p. ej. 0.1 para descartar fragmentos irrelevantes; calibrar con src.evaluate
+
+troceado:
+  tamano: 1200                   # caracteres por fragmento (~200 palabras)
+  solape: 200
+
+indice:
+  carpeta_chroma: "data/chroma"
+  coleccion: "historia_economica"
+  indexar_fechas_verificadas: true
+
+# --------------------------------------------------------------------------- recuperación
+recuperacion:
+  k_por_busqueda: 6              # fragmentos por cada consulta del plan
+  max_documentos: 8              # fragmentos de documentos que se envían al LLM
+  max_series: 12                 # series (indicador × fuente × ámbito) que se envían al LLM
+  # Similitud coseno mínima para considerar que hay evidencia documental.
+  # Por debajo (y sin series) la app se abstiene sin llamar al LLM. Calíbralo con
+  # python -m src.evaluate: demasiado alto = abstenciones injustas; bajo = respuestas flojas.
+  umbral_similitud: 0.45         # ⚠ calibrado a ojo para bge-m3: recalibrar con Qwen3-Embedding
+
+# --------------------------------------------------------------------------- hechos contrastados
+hechos:
+  extractor: reglas              # reglas | llm (llm desactivado hasta confirmar con el profesor)
+  umbral_similitud: 0.80         # similitud mínima para considerar dos frases el mismo hecho (fechas compatibles)
+  umbral_similitud_sin_fecha: 0.90  # por encima, se agrupan aunque las fechas no cuadren (detecta fechas contradictorias)
+  max_tamano_grupo: 25
+  tolerancia_cifras: 0.05        # diferencia relativa a partir de la cual dos cifras se consideran distintas
+  max_grupos_respuesta: 3        # grupos de contraste que se añaden como evidencia en cada respuesta
+  usar_en_respuestas: true
+
+# --------------------------------------------------------------------------- ingesta
+prensa:
+  ventana_dias: 3
+  max_articulos_por_fecha: 5
+
+videos:
+  idiomas_subtitulos: ["en", "es"]
+  modelo_whisper: "small"

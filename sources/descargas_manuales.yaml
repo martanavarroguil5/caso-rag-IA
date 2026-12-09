@@ -1,0 +1,21 @@
+# Archivos de datos descargados A MANO (no tienen API sencilla).
+# El enunciado exige conservar la URL de origen y la fecha de descarga.
+#
+# 1) Maddison Project Database: guarda el Excel en data/series/descargas/maddison/
+# 2) Series propias en CSV o Excel: guárdalas en data/series/manual/ con estas columnas
+#    (mismo formato que el ejemplo del profesor, ampliado):
+#      indicador,ambito,anio,unidad,valor,fuente,url,fecha_descarga,anio_base
+#    - indicador: uno de los id de sources/series.yaml (p. ej. desempleo) o un nombre nuevo
+#    - ambito: código ISO3 del país (ESP, DEU...) o nombre del agregado
+#    - valor con punto decimal en CSV; en Excel, celdas numéricas
+#    Ejemplos útiles: Jordà-Schularick-Taylor Macrohistory Database (17 países desde 1870),
+#    series históricas del INE o del Banco de España (Estadísticas Históricas de España).
+
+archivos:
+  # Enlace "Excel" de la página oficial de la versión 2023, servido por DataverseNL
+  - archivo: data/series/descargas/maddison/mpd2023_web.xlsx
+    titulo: "Maddison Project Database 2023 (Bolt y van Zanden), Excel"
+    tipo_fuente: serie/maddison
+    url: https://dataverse.nl/api/access/datafile/421302
+    pagina: https://www.rug.nl/ggdc/historicaldevelopment/maddison/releases/maddison-project-database-2023
+    fecha_descarga: 2026-12-08

@@ -1,0 +1,70 @@
+"""Ejecuta la batería de pruebas (eval/preguntas.yaml) y genera un Excel de auditoría.
+
+Métricas automáticas (separando recuperación y respuesta, como pide la guía):
+  - Recall de fuentes esperadas: fuentes esperadas encontradas entre las evidencias / esperadas
+  - Abstención correcta: en preguntas tipo "abstencion", ¿se abstuvo? En el resto, ¿NO se abstuvo?
+  - Nº de avisos de validación (citas inventadas, cifras no encontradas...)
+  - Latencia por etapa
+Columnas manuales (0-2): corrección, fidelidad y completitud, para que las rellene el equipo.
+
+Uso:
+    python -m src.evaluate                # todas
+    python -m src.evaluate --ids E4 A1    # algunas
+"""
+from __future__ import annotations
+
+import argparse
+from datetime import datetime
+
+from src.common import ROOT, load_yaml, log
+from src.export_excel import escribir
+from src.orchestrator import Asistente, formatear_fuentes
+
+COLUMNAS = ["ID", "Pregunta", "Tipo", "Respuesta esperada", "Fuentes esperadas", "Respuesta obtenida",
+            "Fuentes citadas", "Recall fuentes esperadas", "Abstención", "Abstención correcta",
+            "Avisos", "Latencia total (s)", "Latencia LLM (s)", "Corrección (0-2)", "Fidelidad (0-2)",
+            "Completitud (0-2)", "Observaciones"]
+
+
+def recall(esperadas: list[str], r) -> float | None:
+    if not esperadas:
+        return None
+    texto = " ".join(f"{e.referencia} {e.meta}" for e in r.evidencias).lower()
+    return round(sum(1 for x in esperadas if x.lower() in texto) / len(esperadas), 2)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ids", nargs="*")
+    args = ap.parse_args()
+
+    preguntas = load_yaml(ROOT / "eval" / "preguntas.yaml")["preguntas"]
+    if args.ids:
+        preguntas = [p for p in preguntas if p["id"] in args.ids]
+    asistente = Asistente()
+    filas, aciertos_abst, recalls = [], 0, []
+    for p in preguntas:
+        log.info("%s  %s", p["id"], p["pregunta"])
+        r = asistente.responder(p["pregunta"])
+        rc = recall(p.get("fuentes_esperadas") or [], r)
+        if rc is not None:
+            recalls.append(rc)
+        debe = p["tipo"] == "abstencion"
+        ok = (r.abstencion == "total") == debe
+        aciertos_abst += ok
+        lat_llm = round(sum(v for k, v in r.latencias.items() if k.startswith("llm")), 2)
+        filas.append([p["id"], p["pregunta"], p["tipo"], p.get("respuesta_esperada", ""),
+                      ", ".join(p.get("fuentes_esperadas") or []), r.texto, formatear_fuentes(r),
+                      rc, r.abstencion, "Sí" if ok else "NO", "\n".join(r.avisos),
+                      r.latencias.get("total"), lat_llm, None, None, None, None])
+        log.info("  -> abstención=%s (%s) recall=%s %.1fs", r.abstencion, "ok" if ok else "MAL", rc,
+                 r.latencias.get("total", 0))
+
+    path = escribir(filas, ROOT / "eval" / f"resultados_{datetime.now():%Y%m%d_%H%M}.xlsx", COLUMNAS)
+    log.info("Abstención correcta: %d/%d · Recall medio de fuentes: %s",
+             aciertos_abst, len(preguntas), round(sum(recalls) / len(recalls), 2) if recalls else "-")
+    log.info("Resultados: %s", path)
+
+
+if __name__ == "__main__":
+    main()

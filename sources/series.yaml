@@ -1,0 +1,90 @@
+# Catálogo de series numéricas.
+#
+# Modelo lógico (ver docs/arquitectura.md):
+#   indicador (concepto: "Tasa de desempleo")  1──n  serie (una por fuente y definición)
+#   serie  1──n  observación (ámbito, periodo, valor)
+#
+# Un mismo indicador puede tener varias series de fuentes distintas (p. ej. el desempleo
+# de España según Eurostat y según la OIT/Banco Mundial). La aplicación NO elige una en
+# silencio: muestra todas las que tengan datos y señala las diferencias de definición.
+#
+# Para el Banco Mundial, la unidad y el año base se leen del propio archivo descargado
+# ("Indicator Name"); los valores de aquí son solo de respaldo.
+
+indicadores:
+  pib_real_crecimiento: {nombre: "Crecimiento del PIB real", descripcion: "Variación anual del PIB en volumen (a precios constantes)."}
+  pib_real_trimestral: {nombre: "Crecimiento trimestral del PIB real", descripcion: "Variación del PIB en volumen por trimestres."}
+  pib_real: {nombre: "PIB real (nivel)", descripcion: "PIB a precios constantes de un año base."}
+  pib_nominal: {nombre: "PIB nominal", descripcion: "PIB a precios corrientes."}
+  pib_pc_real: {nombre: "PIB real por habitante", descripcion: "PIB a precios constantes dividido por la población."}
+  inflacion: {nombre: "Inflación", descripcion: "Variación de los precios de consumo."}
+  nivel_precios: {nombre: "Índice de precios de consumo (nivel)", descripcion: "Índice de precios; la inflación es su variación."}
+  desempleo: {nombre: "Tasa de desempleo", descripcion: "Desempleados en porcentaje de la población activa."}
+  deuda_publica: {nombre: "Deuda pública", descripcion: "Deuda de las administraciones públicas en % del PIB."}
+  saldo_fiscal: {nombre: "Saldo fiscal", descripcion: "Capacidad (+) o necesidad (-) de financiación pública en % del PIB."}
+  comercio: {nombre: "Comercio exterior", descripcion: "Exportaciones más importaciones en % del PIB."}
+  exportaciones: {nombre: "Exportaciones", descripcion: "Exportaciones de bienes y servicios en % del PIB."}
+  cuenta_corriente: {nombre: "Saldo por cuenta corriente", descripcion: "Saldo de la balanza por cuenta corriente en % del PIB."}
+  tipo_interes_oficial: {nombre: "Tipo de interés oficial", descripcion: "Tipo de interés de referencia de la política monetaria."}
+
+fuentes:
+  banco_mundial: {nombre: "Banco Mundial – World Development Indicators", url: "https://data.worldbank.org/", licencia: "CC BY 4.0"}
+  fmi_weo: {nombre: "FMI – World Economic Outlook (DataMapper)", url: "https://www.imf.org/external/datamapper/", licencia: "Términos de uso del FMI"}
+  eurostat: {nombre: "Eurostat", url: "https://ec.europa.eu/eurostat", licencia: "Reutilización autorizada (Decisión 2011/833/UE)"}
+  fred: {nombre: "FRED – Federal Reserve Bank of St. Louis", url: "https://fred.stlouisfed.org/", licencia: "Ver condiciones de cada serie en FRED"}
+  maddison: {nombre: "Maddison Project Database 2023 (Bolt y van Zanden)", url: "https://www.rug.nl/ggdc/historicaldevelopment/maddison/", licencia: "CC BY 4.0"}
+  manual: {nombre: "Series cargadas manualmente por el equipo", url: "", licencia: ""}
+
+series:
+  # ---------------------------------------------------------------- Banco Mundial (1960-)
+  # Incluye agregados: WLD (mundo), EMU (zona euro), EUU (UE), ECS (Europa y Asia Central),
+  # EAS (Asia oriental y Pacífico), SAS (Asia meridional), LCN, SSF, NAC, MEA, grupos de renta...
+  - {id: bm_pib_real_crec, indicador: pib_real_crecimiento, fuente: banco_mundial, codigo: NY.GDP.MKTP.KD.ZG, unidad: "% anual", tipo_magnitud: real}
+  - {id: bm_pib_real, indicador: pib_real, fuente: banco_mundial, codigo: NY.GDP.MKTP.KD, unidad: "US$ constantes", tipo_magnitud: real}
+  - {id: bm_pib_nominal, indicador: pib_nominal, fuente: banco_mundial, codigo: NY.GDP.MKTP.CD, unidad: "US$ corrientes", tipo_magnitud: nominal}
+  - {id: bm_pib_pc_real, indicador: pib_pc_real, fuente: banco_mundial, codigo: NY.GDP.PCAP.KD, unidad: "US$ constantes por habitante", tipo_magnitud: real}
+  - {id: bm_inflacion, indicador: inflacion, fuente: banco_mundial, codigo: FP.CPI.TOTL.ZG, unidad: "% anual (IPC)", tipo_magnitud: tasa}
+  - {id: bm_desempleo, indicador: desempleo, fuente: banco_mundial, codigo: SL.UEM.TOTL.ZS, unidad: "% de la población activa (estimación modelada de la OIT)", tipo_magnitud: tasa}
+  - {id: bm_deuda, indicador: deuda_publica, fuente: banco_mundial, codigo: GC.DOD.TOTL.GD.ZS, unidad: "% del PIB (gobierno central)", tipo_magnitud: ratio}
+  - {id: bm_comercio, indicador: comercio, fuente: banco_mundial, codigo: NE.TRD.GNFS.ZS, unidad: "% del PIB", tipo_magnitud: ratio}
+  - {id: bm_exportaciones, indicador: exportaciones, fuente: banco_mundial, codigo: NE.EXP.GNFS.ZS, unidad: "% del PIB", tipo_magnitud: ratio}
+  - {id: bm_cuenta_corriente, indicador: cuenta_corriente, fuente: banco_mundial, codigo: BN.CAB.XOKA.GD.ZS, unidad: "% del PIB", tipo_magnitud: ratio}
+
+  # ---------------------------------------------------------------- FMI WEO (1980-, incluye previsiones)
+  - {id: fmi_pib_real_crec, indicador: pib_real_crecimiento, fuente: fmi_weo, codigo: NGDP_RPCH, unidad: "% anual", tipo_magnitud: real}
+  - {id: fmi_inflacion, indicador: inflacion, fuente: fmi_weo, codigo: PCPIPCH, unidad: "% anual (media anual de precios de consumo)", tipo_magnitud: tasa}
+  - {id: fmi_desempleo, indicador: desempleo, fuente: fmi_weo, codigo: LUR, unidad: "% de la población activa", tipo_magnitud: tasa}
+  - {id: fmi_deuda, indicador: deuda_publica, fuente: fmi_weo, codigo: GGXWDG_NGDP, unidad: "% del PIB (deuda bruta del gobierno general)", tipo_magnitud: ratio}
+  - {id: fmi_saldo_fiscal, indicador: saldo_fiscal, fuente: fmi_weo, codigo: GGXCNL_NGDP, unidad: "% del PIB", tipo_magnitud: ratio}
+  - {id: fmi_cuenta_corriente, indicador: cuenta_corriente, fuente: fmi_weo, codigo: BCA_NGDPD, unidad: "% del PIB", tipo_magnitud: ratio}
+
+  # ---------------------------------------------------------------- Eurostat (UE, zona euro)
+  # filtros: dimensiones fijas de la consulta. unidades_preferidas: se usa la primera disponible
+  # (Eurostat cambia a veces el año de referencia de los volumenes encadenados: CLV20, CLV15, CLV10).
+  - {id: es_desempleo, indicador: desempleo, fuente: eurostat, dataset: une_rt_a,
+     filtros: {age: Y15-74, sex: T, unit: PC_ACT}, unidad: "% de la población activa de 15 a 74 años (EPA/LFS)", tipo_magnitud: tasa}
+  - {id: es_pib_real_crec, indicador: pib_real_crecimiento, fuente: eurostat, dataset: nama_10_gdp,
+     filtros: {na_item: B1GQ, unit: CLV_PCH_PRE}, unidad: "% anual (volumen encadenado)", tipo_magnitud: real}
+  - {id: es_pib_real, indicador: pib_real, fuente: eurostat, dataset: nama_10_gdp,
+     filtros: {na_item: B1GQ}, unidades_preferidas: [CLV20_MEUR, CLV15_MEUR, CLV10_MEUR], unidad: "millones de euros, volumen encadenado", tipo_magnitud: real}
+  - {id: es_pib_pc_real, indicador: pib_pc_real, fuente: eurostat, dataset: nama_10_pc,
+     filtros: {na_item: B1GQ}, unidades_preferidas: [CLV20_EUR_HAB, CLV15_EUR_HAB, CLV10_EUR_HAB], unidad: "euros por habitante, volumen encadenado", tipo_magnitud: real}
+  - {id: es_inflacion, indicador: inflacion, fuente: eurostat, dataset: prc_hicp_aind,
+     filtros: {coicop: CP00, unit: RCH_A_AVG}, unidad: "% anual, media anual (IPCA/HICP)", tipo_magnitud: tasa}
+  - {id: es_deuda, indicador: deuda_publica, fuente: eurostat, dataset: gov_10dd_edpt1,
+     filtros: {na_item: GD, sector: S13, unit: PC_GDP}, unidad: "% del PIB (deuda bruta consolidada de las AA. PP., criterio de Maastricht)", tipo_magnitud: ratio}
+  - {id: es_pib_trim_interanual, indicador: pib_real_trimestral, fuente: eurostat, dataset: namq_10_gdp,
+     filtros: {na_item: B1GQ, s_adj: SCA, unit: CLV_PCH_SM}, unidad: "% de variación sobre el mismo trimestre del año anterior (desestacionalizado y corregido de calendario)", tipo_magnitud: real, frecuencia: Q}
+  - {id: es_pib_trim_intertrimestral, indicador: pib_real_trimestral, fuente: eurostat, dataset: namq_10_gdp,
+     filtros: {na_item: B1GQ, s_adj: SCA, unit: CLV_PCH_PRE}, unidad: "% de variación sobre el trimestre anterior (desestacionalizado y corregido de calendario)", tipo_magnitud: real, frecuencia: Q}
+
+  # ---------------------------------------------------------------- FRED (EE. UU., series largas)
+  - {id: fred_pib_real_crec_eeuu, indicador: pib_real_crecimiento, fuente: fred, codigo: A191RL1A225NBEA, ambito: USA, unidad: "% anual", tipo_magnitud: real, frecuencia: A}
+  - {id: fred_desempleo_eeuu, indicador: desempleo, fuente: fred, codigo: UNRATE, ambito: USA, unidad: "% de la población activa (mensual, desestacionalizado)", tipo_magnitud: tasa, frecuencia: M}
+  - {id: fred_ipc_eeuu, indicador: nivel_precios, fuente: fred, codigo: CPIAUCNS, ambito: USA, unidad: "índice 1982-1984=100 (mensual)", anio_base: "1982-1984", tipo_magnitud: indice, frecuencia: M}
+  - {id: fred_tipo_fed, indicador: tipo_interes_oficial, fuente: fred, codigo: FEDFUNDS, ambito: USA, unidad: "% anual (tipo efectivo de fondos federales, media mensual)", tipo_magnitud: tasa, frecuencia: M}
+
+  # ---------------------------------------------------------------- Maddison (1900-, descarga manual)
+  # Descarga el Excel "mpd2023_web.xlsx" (o la edición vigente) y guárdalo en
+  # data/series/descargas/maddison/. Anota URL y fecha en sources/descargas_manuales.yaml
+  - {id: md_pib_pc, indicador: pib_pc_real, fuente: maddison, archivo: "maddison/*.xlsx", unidad: "US$ internacionales de 2011 (PPA) por habitante", anio_base: "2011", tipo_magnitud: real}

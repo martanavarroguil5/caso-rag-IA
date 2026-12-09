@@ -1,0 +1,52 @@
+# Páginas web de texto (ensayos, artículos). El script extrae el texto principal.
+# Federal Reserve History: ensayos cortos y muy claros sobre cada episodio.
+# Algunas URL pueden haber cambiado: el script avisa de las que fallen; corrígelas aquí.
+
+paginas:
+  - url: https://www.federalreservehistory.org/essays/federal-reserve-act-signed
+    lang: en
+  - url: https://www.federalreservehistory.org/essays/stock-market-crash-of-1929
+    lang: en
+  - url: https://www.federalreservehistory.org/essays/great-depression
+    lang: en
+  - url: https://www.federalreservehistory.org/essays/banking-panics-1930-31
+    lang: en
+  - url: https://www.federalreservehistory.org/essays/bank-holiday-of-1933
+    lang: en
+  - url: https://www.federalreservehistory.org/essays/roosevelts-gold-program
+    lang: en
+  - url: https://www.federalreservehistory.org/essays/glass-steagall-act
+    lang: en
+  - url: https://www.federalreservehistory.org/essays/bretton-woods-created
+    lang: en
+  - url: https://www.federalreservehistory.org/essays/bretton-woods-launched
+    lang: en
+  - url: https://www.federalreservehistory.org/essays/gold-convertibility-ends
+    lang: en
+  - url: https://www.federalreservehistory.org/essays/oil-shock-of-1973-74
+    lang: en
+  - url: https://www.federalreservehistory.org/essays/great-inflation
+    lang: en
+  - url: https://www.federalreservehistory.org/essays/anti-inflation-measures
+    lang: en
+  - url: https://www.federalreservehistory.org/essays/latin-american-debt-crisis
+    lang: en
+  - url: https://www.federalreservehistory.org/essays/savings-and-loan-crisis
+    lang: en
+  - url: https://www.federalreservehistory.org/essays/stock-market-crash-of-1987
+    lang: en
+  - url: https://www.federalreservehistory.org/essays/ltcm-near-failure
+    lang: en
+  - url: https://www.federalreservehistory.org/essays/great-moderation
+    lang: en
+  - url: https://www.federalreservehistory.org/essays/subprime-mortgage-crisis
+    lang: en
+  - url: https://www.federalreservehistory.org/essays/great-recession-of-200709
+    lang: en
+  - url: https://www.federalreservehistory.org/essays/great-recession-and-its-aftermath
+    lang: en
+
+  # Añade aquí más páginas, por ejemplo artículos de Our World in Data,
+  # de la revista Finance & Development del FMI o de la CEPAL:
+  # - url: https://...
+  #   lang: es

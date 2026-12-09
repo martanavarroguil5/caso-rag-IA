@@ -1,0 +1,2537 @@
+{
+  "descripcion": "Fechas clave de la historia económica (1900-actualidad). Uso: (1) contrastar fechas con fuentes independientes (python -m src.verify_dates) y (2) preparar preguntas de prueba. El campo 'contexto' es un borrador de trabajo del equipo y NO se usa como evidencia del chatbot: solo se indexan las fechas verificadas, citando el extracto de la fuente que las confirma.",
+  "esquema": {
+    "id": "AAAA-MM-DD_nombre-corto (único)",
+    "fecha": "AAAA-MM-DD, AAAA-MM o AAAA según la precisión",
+    "precision": "dia | mes | año",
+    "fecha_fin": "opcional, para acontecimientos que duran varios días",
+    "titulo": "qué pasó, en una línea",
+    "contexto": "por qué pasó y por qué importa (2-4 frases)",
+    "region": "dónde",
+    "temas": "etiquetas para filtrar",
+    "wikipedia_en / wikipedia_es": "artículo con el que se contrasta la fecha (null si no hay)",
+    "prensa_busqueda": "palabras (en inglés) que deben aparecer en las noticias de esos días",
+    "verificacion_manual": "opcional: lista de {fuente, url, nota} que hayáis comprobado a mano (FMI, libros, prensa española...)",
+    "verificacion": "lo rellena verify_dates.py: estado (verificada | parcial | sin_confirmar | pendiente) y evidencias"
+  },
+  "fechas": [
+    {
+      "id": "1913-12-23_ley-reserva-federal",
+      "fecha": "1913-12-23",
+      "precision": "dia",
+      "titulo": "Wilson firma la Ley de la Reserva Federal",
+      "contexto": "Tras el pánico bancario de 1907, Estados Unidos crea un banco central (el sistema de la Reserva Federal) para actuar como prestamista de última instancia y dar elasticidad a la oferta monetaria. Será el protagonista de la política monetaria de todo el siglo.",
+      "region": "EE. UU.",
+      "temas": [
+        "banca central",
+        "política monetaria"
+      ],
+      "wikipedia_en": "Federal Reserve Act",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "currency",
+        "Wilson"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:34",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Federal Reserve Act",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Federal_Reserve_Act",
+            "confirma": true,
+            "detalle": "…The Federal Reserve Act was passed by the 63rd United States Congress and signed into law by President Woodrow Wilson on December 23, 1913. The law created the Federal Reserve System, the central banking system of the United States. Following the 1912 elections, in which…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1923-11-15_rentenmark",
+      "fecha": "1923-11-15",
+      "precision": "dia",
+      "titulo": "Alemania introduce el Rentenmark y frena la hiperinflación",
+      "contexto": "En el pico de la hiperinflación de Weimar un dólar llegó a valer billones de marcos de papel. El Rentenmark (1 Rentenmark = un billón de marcos antiguos), respaldado por hipotecas sobre tierras e industria y con emisión limitada, estabilizó los precios casi de inmediato.",
+      "region": "Alemania",
+      "temas": [
+        "hiperinflación",
+        "reforma monetaria",
+        "entreguerras"
+      ],
+      "wikipedia_en": "German rentenmark",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "mark",
+        "Germany"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:34",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: German rentenmark",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Rentenmark",
+            "confirma": true,
+            "detalle": "…The Rentenmark (German: [ˈʁɛntn̩ˌmaʁk] ; RM) was a currency issued on 15 November 1923 to stop the hyperinflation of 1922 and 1923 in Weimar Germany, after the previously used Papiermark had become almost worthless. It w…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1929-10-24_jueves-negro",
+      "fecha": "1929-10-24",
+      "precision": "dia",
+      "titulo": "Jueves Negro en Wall Street",
+      "contexto": "Primer día de pánico vendedor del crac de 1929, tras años de euforia bursátil y compras a crédito (margin). Un grupo de banqueros intentó sostener el mercado comprando acciones, con un alivio solo temporal.",
+      "region": "EE. UU.",
+      "temas": [
+        "crac bursátil",
+        "Gran Depresión"
+      ],
+      "wikipedia_en": "Wall Street Crash of 1929",
+      "wikipedia_es": "Crac del 29",
+      "prensa_busqueda": [
+        "stock",
+        "market"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:34",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Wall Street Crash of 1929",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Wall_Street_crash_of_1929",
+            "confirma": true,
+            "detalle": "…nited States entered into World War II on December 8, 1941, making it the most devastating crash in the country's history. It is most associated with October 24, 1929, known as \"Black Thursday\", when a record 12.9 million shares were traded on the exchange, and October 29, 1929, or \"Black Tuesday\",…"
+          },
+          {
+            "fuente": "Wikipedia es: Crac del 29",
+            "tipo": "enciclopedia",
+            "url": "https://es.wikipedia.org/wiki/Crac_del_29",
+            "confirma": true,
+            "detalle": "…o, Lunes Negro y Martes Negro. Todas ellas son apropiadas, dado que el crac no fue un hecho de un solo día. La caída inicial ocurrió el Jueves Negro (24 de octubre de 1929), pero fue el catastrófico deterioro del Lunes Negro y el Martes Negro (28 y 29 de octubre de 1929) el que precipitó la expansió…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1929-10-29_martes-negro",
+      "fecha": "1929-10-29",
+      "precision": "dia",
+      "titulo": "Martes Negro: hundimiento definitivo de la bolsa",
+      "contexto": "Tras la fuerte caída del lunes 28, el martes 29 se negoció un volumen récord y el Dow Jones volvió a desplomarse. Suele tomarse como el inicio simbólico de la Gran Depresión, aunque la depresión se explica sobre todo por las crisis bancarias y la contracción monetaria posteriores.",
+      "region": "EE. UU.",
+      "temas": [
+        "crac bursátil",
+        "Gran Depresión"
+      ],
+      "wikipedia_en": "Wall Street Crash of 1929",
+      "wikipedia_es": "Crac del 29",
+      "prensa_busqueda": [
+        "stock",
+        "market"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:34",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Wall Street Crash of 1929",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Wall_Street_crash_of_1929",
+            "confirma": true,
+            "detalle": "…s history. It is most associated with October 24, 1929, known as \"Black Thursday\", when a record 12.9 million shares were traded on the exchange, and October 29, 1929, or \"Black Tuesday\", when some 16.4 million shares were traded. The \"Roaring Twenties\" of the previous decade had been a time of indu…"
+          },
+          {
+            "fuente": "Wikipedia es: Crac del 29",
+            "tipo": "enciclopedia",
+            "url": "https://es.wikipedia.org/wiki/Crac_del_29",
+            "confirma": true,
+            "detalle": "…olo día. La caída inicial ocurrió el Jueves Negro (24 de octubre de 1929), pero fue el catastrófico deterioro del Lunes Negro y el Martes Negro (28 y 29 de octubre de 1929) el que precipitó la expansión del pánico y el comienzo de consecuencias sin precedentes y a largo plazo para los Estados Unidos…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1930-06-17_smoot-hawley",
+      "fecha": "1930-06-17",
+      "precision": "dia",
+      "titulo": "Hoover firma el arancel Smoot-Hawley",
+      "contexto": "Eleva los aranceles sobre miles de productos importados. Provocó represalias de otros países y contribuyó al hundimiento del comercio mundial en los años 30; es el ejemplo clásico de proteccionismo en una crisis.",
+      "region": "EE. UU. / mundial",
+      "temas": [
+        "proteccionismo",
+        "comercio",
+        "Gran Depresión"
+      ],
+      "wikipedia_en": "Smoot–Hawley Tariff Act",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "tariff",
+        "Hoover"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:34",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Smoot–Hawley Tariff Act",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Smoot%E2%80%93Hawley_Tariff_Act",
+            "confirma": true,
+            "detalle": "…930, also known as the Smoot–Hawley Tariff Act, was a protectionist trade measure signed into law in the United States by President Herbert Hoover on June 17, 1930. Named after its chief congressional sponsors, Senator Reed Smoot and Representative Willis C. Hawley, the act raised tariffs on over 20…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1931-05-11_creditanstalt",
+      "fecha": "1931-05-11",
+      "precision": "dia",
+      "titulo": "Quiebra del Creditanstalt de Viena",
+      "contexto": "El mayor banco de Austria anuncia enormes pérdidas. Desencadena una crisis bancaria y de divisas que se extiende a Alemania y Europa central y convierte la recesión en una crisis financiera internacional.",
+      "region": "Austria / Europa central",
+      "temas": [
+        "crisis bancaria",
+        "Gran Depresión"
+      ],
+      "wikipedia_en": "Creditanstalt",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "Austrian",
+        "bank"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:34",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Creditanstalt",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Creditanstalt",
+            "confirma": true,
+            "detalle": "…stria's Unionbank two years earlier. # Downfall and merger Burdened by the troubled legacy of its recent acquisitions, the Creditanstalt declared on 11 May 1931 that it was unable to publish its financial statements for 1930, immediately triggering panic. At that time, it represented 27 percent of…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1931-09-21_reino-unido-abandona-oro",
+      "fecha": "1931-09-21",
+      "precision": "dia",
+      "titulo": "El Reino Unido abandona el patrón oro",
+      "contexto": "Tras una fuga de reservas, Londres suspende la convertibilidad de la libra en oro. Los países que salieron antes del patrón oro se recuperaron antes de la depresión, uno de los argumentos centrales de la historiografía moderna (Eichengreen).",
+      "region": "Reino Unido",
+      "temas": [
+        "patrón oro",
+        "Gran Depresión",
+        "tipos de cambio"
+      ],
+      "wikipedia_en": "Gold standard",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "Britain",
+        "gold"
+      ],
+      "verificacion": {
+        "estado": "sin_confirmar",
+        "fecha_comprobacion": "2026-12-08T18:45:34",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Gold standard",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Gold_standard",
+            "confirma": false,
+            "detalle": "la fecha no aparece escrita en el artículo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1933-03-06_vacaciones-bancarias",
+      "fecha": "1933-03-06",
+      "precision": "dia",
+      "titulo": "Roosevelt decreta el cierre de todos los bancos (bank holiday)",
+      "contexto": "Recién llegado a la presidencia, en plena oleada de pánicos bancarios, Roosevelt cierra todos los bancos del país. La Emergency Banking Act (9 de marzo) permitió reabrir los solventes y restauró la confianza.",
+      "region": "EE. UU.",
+      "temas": [
+        "crisis bancaria",
+        "New Deal"
+      ],
+      "wikipedia_en": "Emergency Banking Act of 1933",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "bank",
+        "holiday"
+      ],
+      "verificacion": {
+        "estado": "sin_confirmar",
+        "fecha_comprobacion": "2026-12-08T18:45:34",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Emergency Banking Act of 1933",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Emergency_Banking_Act_of_1933",
+            "confirma": false,
+            "detalle": "la fecha no aparece escrita en el artículo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1933-06-16_glass-steagall",
+      "fecha": "1933-06-16",
+      "precision": "dia",
+      "titulo": "Ley Glass-Steagall (Banking Act de 1933)",
+      "contexto": "Separa la banca comercial de la banca de inversión y crea el seguro de depósitos (FDIC). Su derogación parcial en 1999 se discute a menudo como factor de la crisis de 2008.",
+      "region": "EE. UU.",
+      "temas": [
+        "regulación financiera",
+        "New Deal"
+      ],
+      "wikipedia_en": "Glass–Steagall legislation",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "banking",
+        "bill"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:34",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Glass–Steagall legislation",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Glass%E2%80%93Steagall_legislation",
+            "confirma": true,
+            "detalle": "…mmercial and investment banking and to establish other reforms (except deposit insurance) similar to the final provisions of the 1933 Banking Act. On June 16, 1933, President Roosevelt signed the bill into law. Glass originally introduced his banking reform bill in January 1932. It received extensiv…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1934-01-30_gold-reserve-act",
+      "fecha": "1934-01-30",
+      "precision": "dia",
+      "titulo": "Gold Reserve Act: el dólar se devalúa frente al oro",
+      "contexto": "El precio oficial del oro pasa de 20,67 a 35 dólares la onza, una devaluación del dólar de alrededor del 40%. Ese precio de 35 dólares será la referencia del sistema de Bretton Woods hasta 1971.",
+      "region": "EE. UU.",
+      "temas": [
+        "patrón oro",
+        "devaluación",
+        "New Deal"
+      ],
+      "wikipedia_en": "Gold Reserve Act",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "gold",
+        "dollar"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:34",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Gold Reserve Act",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Gold_Reserve_Act",
+            "confirma": true,
+            "detalle": "…The United States Gold Reserve Act of January 30, 1934 required that all gold and gold certificates held by the Federal Reserve be surrendered and vested in the sole title of the United St…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1936-02_teoria-general-keynes",
+      "fecha": "1936-02",
+      "precision": "mes",
+      "titulo": "Keynes publica la Teoría general del empleo, el interés y el dinero",
+      "contexto": "Sostiene que una economía puede quedarse atrapada en desempleo por falta de demanda agregada y que el Estado debe intervenir con política fiscal. Funda la macroeconomía moderna y domina la política económica occidental hasta los años 70.",
+      "region": "Reino Unido / mundial",
+      "temas": [
+        "pensamiento económico",
+        "keynesianismo"
+      ],
+      "wikipedia_en": "The General Theory of Employment, Interest and Money",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "Keynes"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:34",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: The General Theory of Employment, Interest and Money",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/The_General_Theory_of_Employment,_Interest_and_Money",
+            "confirma": true,
+            "detalle": "…The General Theory of Employment, Interest and Money is a book by English economist John Maynard Keynes published in February 1936. It caused a profound shift in economic thought, giving macroeconomics a central place in economic theory and contributing much of its t…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1944-07-01_conferencia-bretton-woods",
+      "fecha": "1944-07-01",
+      "fecha_fin": "1944-07-22",
+      "precision": "dia",
+      "titulo": "Conferencia de Bretton Woods",
+      "contexto": "44 países aliados diseñan el orden monetario de posguerra: tipos de cambio fijos pero ajustables respecto al dólar, y el dólar convertible en oro a 35 dólares la onza. Se crean el FMI y el BIRF (Banco Mundial). Keynes (plan británico) y Harry Dexter White (plan estadounidense) fueron los protagonistas; se impuso en gran medida el plan de White.",
+      "region": "mundial",
+      "temas": [
+        "Bretton Woods",
+        "sistema monetario",
+        "FMI",
+        "Banco Mundial"
+      ],
+      "wikipedia_en": "Bretton Woods Conference",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "Bretton Woods"
+      ],
+      "verificacion": {
+        "estado": "sin_confirmar",
+        "fecha_comprobacion": "2026-12-08T18:45:34",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Bretton Woods Conference",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Bretton_Woods_Conference",
+            "confirma": false,
+            "detalle": "la fecha no aparece escrita en el artículo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1945-12-27_nacen-fmi-banco-mundial",
+      "fecha": "1945-12-27",
+      "precision": "dia",
+      "titulo": "Entran en vigor los convenios del FMI y del Banco Mundial",
+      "contexto": "Los acuerdos de Bretton Woods entran en vigor al ser firmados por suficientes países. El FMI vigila los tipos de cambio y presta a países con problemas de balanza de pagos; el Banco Mundial financia la reconstrucción y luego el desarrollo.",
+      "region": "mundial",
+      "temas": [
+        "FMI",
+        "Banco Mundial",
+        "Bretton Woods"
+      ],
+      "wikipedia_en": "International Monetary Fund",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "monetary",
+        "fund"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:34",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: International Monetary Fund",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/International_Monetary_Fund",
+            "confirma": true,
+            "detalle": "…nion if they were placed in New York, since they would then come under the taint of 'international finance'\". The IMF formally came into existence on 27 December 1945, when the first 29 countries ratified its Articles of Agreement. By the end of 1946 the IMF had grown to 39 members. On 1 March 1947,…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1947-10-30_gatt",
+      "fecha": "1947-10-30",
+      "precision": "dia",
+      "titulo": "Firma del GATT en Ginebra",
+      "contexto": "23 países firman el Acuerdo General sobre Aranceles y Comercio, que entra en vigor el 1 de enero de 1948. A través de sucesivas rondas de negociación reduce los aranceles durante décadas; en 1995 lo sustituye la OMC.",
+      "region": "mundial",
+      "temas": [
+        "comercio",
+        "GATT",
+        "liberalización"
+      ],
+      "wikipedia_en": "General Agreement on Tariffs and Trade",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "tariff",
+        "Geneva"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:35",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: General Agreement on Tariffs and Trade",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/General_Agreement_on_Tariffs_and_Trade",
+            "confirma": true,
+            "detalle": "…the outcome of the failure of negotiating governments to create the International Trade Organization (ITO). It was signed by 23 nations in Geneva on 30 October 1947, and was applied on a provisional basis 1 January 1948. It remained in effect until 1 January 1995, when the World Trade Organization…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1948-04-03_plan-marshall",
+      "fecha": "1948-04-03",
+      "precision": "dia",
+      "titulo": "Truman firma la ley del Plan Marshall",
+      "contexto": "La Economic Cooperation Act pone en marcha el Programa de Recuperación Europea: unos 13.000 millones de dólares en ayuda a Europa occidental entre 1948 y 1952. Además de la ayuda, impulsó la cooperación económica europea (OECE, antecesora de la OCDE). España quedó excluida.",
+      "region": "EE. UU. / Europa occidental",
+      "temas": [
+        "reconstrucción",
+        "posguerra",
+        "ayuda exterior"
+      ],
+      "wikipedia_en": "Marshall Plan",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "Marshall",
+        "aid"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:35",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Marshall Plan",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Marshall_Plan",
+            "confirma": true,
+            "detalle": "…opean economies after the end of World War II in Europe. Replacing an earlier proposal for a Morgenthau Plan, it operated for four years beginning on April 3, 1948; though in 1951, the Marshall Plan was largely replaced by the Mutual Security Act. The goals of the United States were to rebuild war-t…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1948-06-20_reforma-monetaria-alemana",
+      "fecha": "1948-06-20",
+      "precision": "dia",
+      "titulo": "Reforma monetaria en Alemania occidental: nace el marco alemán",
+      "contexto": "El Deutsche Mark sustituye al Reichsmark en las zonas occidentales y Ludwig Erhard elimina gran parte de los controles de precios. Se considera el punto de partida del 'milagro económico' alemán (Wirtschaftswunder).",
+      "region": "Alemania occidental",
+      "temas": [
+        "reforma monetaria",
+        "posguerra",
+        "milagro económico"
+      ],
+      "wikipedia_en": "Deutsche Mark",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "currency",
+        "Germany"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:35",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Deutsche Mark",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Deutsche_Mark",
+            "confirma": true,
+            "detalle": "…ible. Each of the Allies printed its own occupation currency. ## Currency reform of June 1948 The Deutsche Mark was officially introduced on Sunday 20 June 1948 by Ludwig Erhard. Large amounts were exchanged at the rate of 10 ℛ︁ℳ︁ to 65 pf. In addition, each person received a per capita allowance…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1951-04-18_ceca",
+      "fecha": "1951-04-18",
+      "precision": "dia",
+      "titulo": "Tratado de París: nace la Comunidad Europea del Carbón y del Acero",
+      "contexto": "Francia, Alemania occidental, Italia y el Benelux ponen en común el carbón y el acero, las industrias de la guerra. Primer paso de la integración europea, a partir de la Declaración Schuman de 1950.",
+      "region": "Europa occidental",
+      "temas": [
+        "integración europea"
+      ],
+      "wikipedia_en": "European Coal and Steel Community",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "coal",
+        "steel"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:35",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: European Coal and Steel Community",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/European_Coal_and_Steel_Community",
+            "confirma": true,
+            "detalle": "…s utterly undemocratic and is responsible to nobody.' ## Founding treaty The 100-article Treaty of Paris, which established the ECSC, was signed on 18 April 1951 by \"the inner six\": France, West Germany, Italy, Belgium, the Netherlands and Luxembourg. The ECSC was based on supranational principles…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1957-03-25_tratado-roma",
+      "fecha": "1957-03-25",
+      "precision": "dia",
+      "titulo": "Tratado de Roma: nace la Comunidad Económica Europea",
+      "contexto": "Los seis países de la CECA crean la CEE (mercado común con unión aduanera) y Euratom. Es la base del actual mercado único europeo.",
+      "region": "Europa occidental",
+      "temas": [
+        "integración europea",
+        "comercio"
+      ],
+      "wikipedia_en": "Treaty of Rome",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "common",
+        "market"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:35",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Treaty of Rome",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Treaty_of_Rome",
+            "confirma": true,
+            "detalle": "…nity), brought about the creation of the European Economic Community (EEC), the best known of the European Communities (EC). The treaty was signed on 25 March 1957 by Belgium, France, Italy, Luxembourg, the Netherlands and West Germany, and it came into force on 1 January 1958. Originally the \"Treat…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1959-07-21_plan-estabilizacion",
+      "fecha": "1959-07-21",
+      "precision": "dia",
+      "titulo": "Plan de Estabilización en España",
+      "contexto": "Con el Decreto-ley de ordenación económica, el franquismo abandona la autarquía: devaluación de la peseta (60 pesetas por dólar), contención del gasto, apertura al capital extranjero y al comercio, con apoyo del FMI y la OECE. Abre la etapa del 'desarrollismo' y el fuerte crecimiento de los años 60.",
+      "region": "España",
+      "temas": [
+        "España",
+        "liberalización",
+        "autarquía",
+        "FMI"
+      ],
+      "wikipedia_en": "Spanish miracle",
+      "wikipedia_es": "Plan de Estabilización de 1959",
+      "prensa_busqueda": [
+        "Spain",
+        "peseta"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:35",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Spanish miracle",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Spanish_miracle",
+            "confirma": false,
+            "detalle": "la fecha no aparece escrita en el artículo"
+          },
+          {
+            "fuente": "Wikipedia es: Plan de Estabilización de 1959",
+            "tipo": "enciclopedia",
+            "url": "https://es.wikipedia.org/wiki/Plan_de_Estabilizaci%C3%B3n_de_1959",
+            "confirma": true,
+            "detalle": "…fue elaborado con la participación de los economistas Juan Sardá y Enrique Fuentes Quintana​ y fue aprobado por el gobierno mediante Decreto Ley, el 21 de julio de 1959 y refrendado por las Cortes el 28 de julio de 1959, tras vencer las resistencias internas de varios ministros del gobierno y del p…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1960-09-14_opep",
+      "fecha": "1960-09-14",
+      "precision": "dia",
+      "titulo": "Fundación de la OPEP en Bagdad",
+      "contexto": "Irán, Irak, Kuwait, Arabia Saudí y Venezuela crean la Organización de Países Exportadores de Petróleo para defender los precios frente a las grandes petroleras occidentales. Su poder se hará evidente en 1973.",
+      "region": "Oriente Medio / mundial",
+      "temas": [
+        "petróleo",
+        "materias primas"
+      ],
+      "wikipedia_en": "OPEC",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "oil",
+        "Baghdad"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:35",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: OPEC",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/OPEC",
+            "confirma": true,
+            "detalle": "…of leading oil-producing and oil-dependent countries in order to collectively influence the global oil market and maximize profit. It was founded on 14 September 1960 in Baghdad by the first five members: Iran, Iraq, Kuwait, Saudi Arabia and Venezuela. The organization, which currently comprises 11…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1971-08-15_shock-nixon",
+      "fecha": "1971-08-15",
+      "precision": "dia",
+      "titulo": "Shock de Nixon: fin de la convertibilidad del dólar en oro",
+      "contexto": "Ante el déficit exterior y la pérdida de reservas de oro (el dilema de Triffin), Nixon suspende la convertibilidad del dólar en oro, impone un recargo del 10% a las importaciones y congela precios y salarios 90 días. Pone fin de hecho al sistema de Bretton Woods.",
+      "region": "EE. UU. / mundial",
+      "temas": [
+        "Bretton Woods",
+        "sistema monetario",
+        "dólar"
+      ],
+      "wikipedia_en": "Nixon shock",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "Nixon",
+        "gold"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:35",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Nixon shock",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Nixon_shock",
+            "confirma": true,
+            "detalle": "…ateral cancellation of the direct international convertibility of the United States dollar to gold, taken by United States president Richard Nixon on August 15, 1971, in response to increasing inflation and threats of a currency crisis. Although Nixon's actions did not formally abolish the existing…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1971-12-18_acuerdo-smithsonian",
+      "fecha": "1971-12-18",
+      "precision": "dia",
+      "titulo": "Acuerdo Smithsonian",
+      "contexto": "El G10 intenta salvar los tipos fijos: el dólar se devalúa (el oro pasa a 38 dólares la onza) y se amplían las bandas de fluctuación al ±2,25%. El acuerdo solo dura hasta 1973.",
+      "region": "mundial",
+      "temas": [
+        "Bretton Woods",
+        "tipos de cambio"
+      ],
+      "wikipedia_en": "Smithsonian Agreement",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "dollar",
+        "devaluation"
+      ],
+      "verificacion": {
+        "estado": "sin_confirmar",
+        "fecha_comprobacion": "2026-12-08T18:45:35",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Smithsonian Agreement",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Smithsonian_Agreement",
+            "confirma": false,
+            "detalle": "la fecha no aparece escrita en el artículo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1973-03_flotacion-generalizada",
+      "fecha": "1973-03",
+      "precision": "mes",
+      "titulo": "Generalización de los tipos de cambio flotantes",
+      "contexto": "Tras nuevas crisis del dólar, las principales monedas dejan de mantener paridades fijas frente al dólar. Empieza la era de los tipos de cambio flotantes, que el FMI legaliza en los acuerdos de Jamaica (1976).",
+      "region": "mundial",
+      "temas": [
+        "tipos de cambio",
+        "sistema monetario",
+        "Bretton Woods"
+      ],
+      "wikipedia_en": "Bretton Woods system",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "currency",
+        "float"
+      ],
+      "verificacion": {
+        "estado": "sin_confirmar",
+        "fecha_comprobacion": "2026-12-08T18:45:35",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Bretton Woods system",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Bretton_Woods_system",
+            "confirma": false,
+            "detalle": "la fecha no aparece escrita en el artículo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1973-10-17_embargo-petroleo",
+      "fecha": "1973-10-17",
+      "precision": "dia",
+      "titulo": "Embargo petrolero árabe: primera crisis del petróleo",
+      "contexto": "Durante la guerra del Yom Kipur, los países árabes exportadores (OPAEP) recortan la producción y declaran un embargo contra EE. UU. y otros aliados de Israel. El precio del crudo se multiplica aproximadamente por cuatro en pocos meses y provoca la estanflación de los años 70.",
+      "region": "mundial",
+      "temas": [
+        "petróleo",
+        "estanflación",
+        "crisis"
+      ],
+      "wikipedia_en": "1973 oil crisis",
+      "wikipedia_es": "Crisis del petróleo de 1973",
+      "prensa_busqueda": [
+        "oil",
+        "embargo"
+      ],
+      "verificacion": {
+        "estado": "sin_confirmar",
+        "fecha_comprobacion": "2026-12-08T18:45:35",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: 1973 oil crisis",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/1973_oil_crisis",
+            "confirma": false,
+            "detalle": "la fecha no aparece escrita en el artículo"
+          },
+          {
+            "fuente": "Wikipedia es: Crisis del petróleo de 1973",
+            "tipo": "enciclopedia",
+            "url": "https://es.wikipedia.org/wiki/Crisis_del_petr%C3%B3leo_de_1973",
+            "confirma": false,
+            "detalle": "la fecha no aparece escrita en el artículo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1976-09_reino-unido-pide-prestamo-fmi",
+      "fecha": "1976-09",
+      "precision": "mes",
+      "titulo": "El Reino Unido pide un préstamo al FMI",
+      "contexto": "Con la libra en caída e inflación muy alta, el gobierno laborista solicita el que entonces fue el mayor préstamo de la historia del FMI, a cambio de recortes del gasto. Se interpreta como el principio del fin del consenso keynesiano en el Reino Unido.",
+      "region": "Reino Unido",
+      "temas": [
+        "FMI",
+        "estanflación",
+        "crisis de balanza de pagos"
+      ],
+      "wikipedia_en": "1976 IMF crisis",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "Britain",
+        "IMF"
+      ],
+      "verificacion": {
+        "estado": "sin_confirmar",
+        "fecha_comprobacion": "2026-12-08T18:45:35",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: 1976 IMF crisis",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/1976_sterling_crisis",
+            "confirma": false,
+            "detalle": "la fecha no aparece escrita en el artículo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1977-10-25_pactos-moncloa",
+      "fecha": "1977-10-25",
+      "precision": "dia",
+      "titulo": "Pactos de la Moncloa",
+      "contexto": "En plena Transición, con inflación por encima del 20%, Gobierno y partidos acuerdan un plan de estabilización: moderación salarial ligada a la inflación prevista (no a la pasada), control monetario, reforma fiscal y medidas sociales.",
+      "region": "España",
+      "temas": [
+        "España",
+        "inflación",
+        "Transición",
+        "concertación social"
+      ],
+      "wikipedia_en": "Moncloa Pacts",
+      "wikipedia_es": "Pactos de la Moncloa",
+      "prensa_busqueda": [
+        "Spain",
+        "pact"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:35",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Moncloa Pacts",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Moncloa_Pacts",
+            "confirma": true,
+            "detalle": "…al Action) were economic and political agreements to address inflation and unemployment during the Spanish transition to democracy and were signed on October 25, 1977 at the Palacio de la Moncloa by representatives of the major labor unions. The objective was to reduce the foreign deficit and reduce…"
+          },
+          {
+            "fuente": "Wikipedia es: Pactos de la Moncloa",
+            "tipo": "enciclopedia",
+            "url": "https://es.wikipedia.org/wiki/Pactos_de_la_Moncloa",
+            "confirma": true,
+            "detalle": "…cuerdo sobre el programa de actuación jurídica y política) fueron los acuerdos firmados en el Palacio de la Moncloa durante la transición española el 25 de octubre de 1977, tomando conocimiento y comprometiéndose a su desarrollo el Congreso de los Diputados dos días después, y el Senado el 11 de nov…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1978-12-18_reforma-china",
+      "fecha": "1978-12-18",
+      "fecha_fin": "1978-12-22",
+      "precision": "dia",
+      "titulo": "Tercer Pleno del XI Comité Central: arranca la reforma económica china",
+      "contexto": "Bajo el liderazgo de Deng Xiaoping, China empieza a desmantelar la planificación: sistema de responsabilidad familiar en el campo, zonas económicas especiales y apertura a la inversión extranjera. Inicio de décadas de crecimiento muy rápido.",
+      "region": "China",
+      "temas": [
+        "China",
+        "reforma",
+        "transición al mercado"
+      ],
+      "wikipedia_en": "Chinese economic reform",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "China",
+        "Deng"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:35",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Chinese economic reform",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Reform_and_opening_up",
+            "confirma": true,
+            "detalle": "…. Guided by Deng Xiaoping, who is often credited as the \"General Architect\", the reforms were launched by the ruling Chinese Communist Party (CCP) on December 18, 1978 at the third plenary session of the 11th CCP Central Committee, during the Boluan Fanzheng period. In 1979, Deng launched the Four M…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1979_segunda-crisis-petroleo",
+      "fecha": "1979",
+      "precision": "año",
+      "titulo": "Segunda crisis del petróleo",
+      "contexto": "La revolución iraní y, después, la guerra entre Irán e Irak reducen la oferta. El precio del crudo se más que duplica entre 1979 y 1980 y reaviva la inflación en Occidente.",
+      "region": "mundial",
+      "temas": [
+        "petróleo",
+        "estanflación"
+      ],
+      "wikipedia_en": "1979 oil crisis",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "oil",
+        "Iran"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:35",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: 1979 oil crisis",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/1979_oil_crisis",
+            "confirma": true,
+            "detalle": "…The 1979 oil crisis, sometimes referred to as the second oil crisis (in reference to the 1973 oil crisis), refers to the drop in oil production in the aft…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1979-05-04_thatcher",
+      "fecha": "1979-05-04",
+      "precision": "dia",
+      "titulo": "Margaret Thatcher llega al Gobierno británico",
+      "contexto": "Inicia un programa de monetarismo, privatizaciones, desregulación y enfrentamiento con los sindicatos que, junto a la política de Reagan, simboliza el giro neoliberal.",
+      "region": "Reino Unido",
+      "temas": [
+        "neoliberalismo",
+        "privatizaciones",
+        "monetarismo"
+      ],
+      "wikipedia_en": "Thatcherism",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "Thatcher",
+        "Prime Minister"
+      ],
+      "verificacion": {
+        "estado": "sin_confirmar",
+        "fecha_comprobacion": "2026-12-08T18:45:35",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Thatcherism",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Thatcherism",
+            "confirma": false,
+            "detalle": "la fecha no aparece escrita en el artículo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1979-10-06_shock-volcker",
+      "fecha": "1979-10-06",
+      "precision": "dia",
+      "titulo": "Shock de Volcker: la Fed declara la guerra a la inflación",
+      "contexto": "En una reunión extraordinaria un sábado, la Reserva Federal de Paul Volcker pasa a controlar las reservas bancarias en lugar del tipo de interés. Los tipos llegan a cerca del 20% en 1981: la inflación cae, pero con una dura recesión y graves efectos sobre los países endeudados en dólares.",
+      "region": "EE. UU. / mundial",
+      "temas": [
+        "política monetaria",
+        "inflación",
+        "monetarismo"
+      ],
+      "wikipedia_en": "Volcker shock",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "Volcker",
+        "Federal Reserve"
+      ],
+      "verificacion": {
+        "estado": "sin_confirmar",
+        "fecha_comprobacion": "2026-12-08T18:45:35",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Volcker shock",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Paul_Volcker",
+            "confirma": false,
+            "detalle": "la fecha no aparece escrita en el artículo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1981-01-20_reagan",
+      "fecha": "1981-01-20",
+      "precision": "dia",
+      "titulo": "Ronald Reagan toma posesión: comienza la 'Reaganomics'",
+      "contexto": "Fuertes bajadas de impuestos, aumento del gasto en defensa, desregulación y apoyo a la política antiinflacionista de Volcker. Los déficits fiscales y exteriores de EE. UU. crecen mucho en los años 80.",
+      "region": "EE. UU.",
+      "temas": [
+        "neoliberalismo",
+        "política fiscal"
+      ],
+      "wikipedia_en": "Reaganomics",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "Reagan",
+        "inaugural"
+      ],
+      "verificacion": {
+        "estado": "sin_confirmar",
+        "fecha_comprobacion": "2026-12-08T18:45:35",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Reaganomics",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Reaganomics",
+            "confirma": false,
+            "detalle": "la fecha no aparece escrita en el artículo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1982-08_crisis-deuda-mexico",
+      "fecha": "1982-08",
+      "precision": "mes",
+      "titulo": "México anuncia que no puede pagar su deuda: crisis de la deuda latinoamericana",
+      "contexto": "Tras endeudarse en los 70 con petrodólares reciclados, la subida de tipos de Volcker y la caída del precio del petróleo hacen imposible el pago. La crisis se extiende a casi toda América Latina y da lugar a la 'década perdida', programas de ajuste del FMI y, en 1989, el Plan Brady.",
+      "region": "América Latina",
+      "temas": [
+        "crisis de deuda",
+        "FMI",
+        "América Latina"
+      ],
+      "wikipedia_en": "Latin American debt crisis",
+      "wikipedia_es": "Crisis de la deuda latinoamericana",
+      "prensa_busqueda": [
+        "Mexico",
+        "debt"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:35",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Latin American debt crisis",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Latin_American_debt_crisis",
+            "confirma": true,
+            "detalle": "…, the debt crisis began when the international capital markets became aware that Latin America would not be able to repay its loans. This occurred in August 1982 when Mexico's Finance Minister, Jesús Silva-Herzog, declared that Mexico would no longer be able to service its debt. Mexico stated that i…"
+          },
+          {
+            "fuente": "Wikipedia es: Crisis de la deuda latinoamericana",
+            "tipo": "enciclopedia",
+            "url": "https://es.wikipedia.org/wiki/Crisis_de_la_deuda_latinoamericana",
+            "confirma": true,
+            "detalle": "…omenzó cuando los mercados internacionales de capitales se dieron cuenta de que América Latina no sería capaz de pagar sus préstamos. Esto ocurrió en agosto de 1982, cuando el secretario de Hacienda de México, Jesús Silva-Herzog Flores, afirmó que el país ya no sería capaz de pagar su deuda.​ México…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1985-09-22_acuerdo-plaza",
+      "fecha": "1985-09-22",
+      "precision": "dia",
+      "titulo": "Acuerdo del Plaza",
+      "contexto": "El G5 (EE. UU., Japón, Alemania occidental, Francia y Reino Unido) acuerda en el Hotel Plaza de Nueva York intervenir para depreciar el dólar, muy apreciado tras la política de Volcker. La fuerte apreciación del yen que siguió suele relacionarse con la burbuja japonesa.",
+      "region": "mundial",
+      "temas": [
+        "tipos de cambio",
+        "coordinación internacional",
+        "dólar"
+      ],
+      "wikipedia_en": "Plaza Accord",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "dollar",
+        "Plaza"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:35",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Plaza Accord",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Plaza_Accord",
+            "confirma": true,
+            "detalle": "…bject of international monetary reform, and preparations for the Plaza meeting began, with preparatory meetings by G5 deputies in July and August. On 22 September 1985, the finance ministers and central bank governors of the United States, France, Germany, Japan and Great Britain met at the Plaza Ho…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1986-01-01_espana-cee",
+      "fecha": "1986-01-01",
+      "precision": "dia",
+      "titulo": "España y Portugal entran en la Comunidad Económica Europea",
+      "contexto": "Tras la firma del tratado de adhesión en 1985, España se integra en la CEE: desarme arancelario, llegada de fondos estructurales e inversión extranjera, y transformación profunda de la economía española.",
+      "region": "España / Europa",
+      "temas": [
+        "España",
+        "integración europea"
+      ],
+      "wikipedia_en": "Economic history of Spain",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "Spain",
+        "Common Market"
+      ],
+      "verificacion": {
+        "estado": "sin_confirmar",
+        "fecha_comprobacion": "2026-12-08T18:45:35",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Economic history of Spain",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Economic_history_of_Spain",
+            "confirma": false,
+            "detalle": "la fecha no aparece escrita en el artículo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1987-02-22_acuerdo-louvre",
+      "fecha": "1987-02-22",
+      "precision": "dia",
+      "titulo": "Acuerdo del Louvre",
+      "contexto": "Tras la fuerte caída del dólar desde el Plaza, las grandes economías (G6) acuerdan estabilizarlo en torno a los niveles de entonces. Último gran intento de coordinación cambiaria del siglo.",
+      "region": "mundial",
+      "temas": [
+        "tipos de cambio",
+        "coordinación internacional"
+      ],
+      "wikipedia_en": "Louvre Accord",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "dollar",
+        "Louvre"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:35",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Louvre Accord",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Louvre_Accord",
+            "confirma": true,
+            "detalle": "…The Louvre Accord (formally, the Statement of the G6 Finance Ministers and Central Bank Governors) was an agreement, signed on February 22, 1987, in Paris, that aimed to stabilize international currency markets and halt the continued decline of the US dollar after 1985 followi…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1987-10-19_lunes-negro",
+      "fecha": "1987-10-19",
+      "precision": "dia",
+      "titulo": "Lunes Negro",
+      "contexto": "El Dow Jones cae un 22,6% en un solo día, la mayor caída porcentual diaria de su historia. La Reserva Federal de Greenspan anunció que daría liquidez al sistema y la economía apenas se resintió.",
+      "region": "EE. UU. / mundial",
+      "temas": [
+        "crac bursátil",
+        "banca central"
+      ],
+      "wikipedia_en": "Black Monday (1987)",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "stock",
+        "market"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:35",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Black Monday (1987)",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Black_Monday_(1987)",
+            "confirma": true,
+            "detalle": "…n as Black Tuesday in some parts of the world due to time zone differences) was a global, severe and largely unexpected stock market crash on Monday, October 19, 1987. Worldwide losses were estimated at US$1.71 trillion. The severity sparked fears of extended economic instability or a reprise of the…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1989-11-09_caida-muro-berlin",
+      "fecha": "1989-11-09",
+      "precision": "dia",
+      "titulo": "Caída del Muro de Berlín",
+      "contexto": "Marca el colapso de las economías de planificación central en Europa del Este y el inicio de su transición al mercado, y abre el camino a la reunificación alemana (unión monetaria en julio de 1990).",
+      "region": "Europa",
+      "temas": [
+        "transición al mercado",
+        "fin del comunismo"
+      ],
+      "wikipedia_en": "Fall of the Berlin Wall",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "Berlin",
+        "Wall"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:36",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Fall of the Berlin Wall",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Fall_of_the_Berlin_Wall",
+            "confirma": true,
+            "detalle": "…The fall of the Berlin Wall along with the fall of the inner German border occurred after a Politburo press conference on 9 November 1989 prematurely announced that East Germans could travel without restrictions after, in the decades before, hundreds had been killed by Bo…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1989-12-29_maximo-nikkei",
+      "fecha": "1989-12-29",
+      "precision": "dia",
+      "titulo": "El Nikkei alcanza su máximo: estalla la burbuja japonesa",
+      "contexto": "La bolsa de Tokio cierra 1989 en su máximo histórico (cerca de 39.000 puntos) tras una burbuja bursátil e inmobiliaria. Su estallido da paso a la 'década perdida' japonesa, deflación y bancos zombis; el índice no recuperó ese nivel hasta 2024.",
+      "region": "Japón",
+      "temas": [
+        "burbuja",
+        "deflación",
+        "Japón"
+      ],
+      "wikipedia_en": "Japanese asset price bubble",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "Tokyo",
+        "stock"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:36",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Japanese asset price bubble",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Japanese_asset_price_bubble",
+            "confirma": true,
+            "detalle": "…Japanese Yen fell against US dollar, falling as low as 145.06JPY/USD by September. Nikkei 225 touched a then-historical all-time high of 38,957.44 on December 29, 1989. Land prices crashed in Tokyo metropolis as residential land on average 1 sq. metre declined by 4.2%, while land prices in commercia…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1991-12-26_disolucion-urss",
+      "fecha": "1991-12-26",
+      "precision": "dia",
+      "titulo": "Disolución de la Unión Soviética",
+      "contexto": "Fin de la mayor economía planificada del mundo. Sus repúblicas inician transiciones al mercado con fuertes caídas de la producción en los años 90.",
+      "region": "URSS / Europa del Este",
+      "temas": [
+        "transición al mercado",
+        "fin del comunismo"
+      ],
+      "wikipedia_en": "Dissolution of the Soviet Union",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "Soviet",
+        "Gorbachev"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:36",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Dissolution of the Soviet Union",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Dissolution_of_the_Soviet_Union",
+            "confirma": true,
+            "detalle": "…On 26 December 1991, the Soviet Union was formally dissolved and ceased to exist as a sovereign state. It also brought an end to the Soviet Union's feder…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1992-01-02_rusia-liberaliza-precios",
+      "fecha": "1992-01-02",
+      "precision": "dia",
+      "titulo": "Rusia liberaliza los precios: 'terapia de choque'",
+      "contexto": "El gobierno de Yeltsin y Gaidar libera de golpe la mayoría de los precios. La inflación supera el 2.000% ese año; siguen privatizaciones masivas (vales y, después, 'préstamos por acciones') que dan origen a los oligarcas.",
+      "region": "Rusia",
+      "temas": [
+        "transición al mercado",
+        "terapia de choque",
+        "inflación"
+      ],
+      "wikipedia_en": "Shock therapy (economics)",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "Russia",
+        "prices"
+      ],
+      "verificacion": {
+        "estado": "sin_confirmar",
+        "fecha_comprobacion": "2026-12-08T18:45:36",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Shock therapy (economics)",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Shock_therapy_(economics)",
+            "confirma": false,
+            "detalle": "la fecha no aparece escrita en el artículo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1992-02-07_tratado-maastricht",
+      "fecha": "1992-02-07",
+      "precision": "dia",
+      "titulo": "Tratado de Maastricht",
+      "contexto": "Crea la Unión Europea y fija el camino hacia la moneda única, con criterios de convergencia: déficit público inferior al 3% del PIB, deuda inferior al 60%, inflación y tipos de interés cercanos a los de los países más estables y estabilidad cambiaria.",
+      "region": "Europa",
+      "temas": [
+        "integración europea",
+        "euro",
+        "unión monetaria"
+      ],
+      "wikipedia_en": "Maastricht Treaty",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "Maastricht"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:36",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Maastricht Treaty",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Maastricht_Treaty",
+            "confirma": true,
+            "detalle": "…egotiation, the Treaty was signed in the Netherlands, in the city of Maastricht. The twelve members of the European Communities signing the Treaty on 7 February 1992 were Belgium, Denmark, France, Germany, Greece, Ireland, Italy, Luxembourg, Portugal, Spain, the Netherlands and the United Kingdom.…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1992-09-16_miercoles-negro",
+      "fecha": "1992-09-16",
+      "precision": "dia",
+      "titulo": "Miércoles Negro: la libra sale del Sistema Monetario Europeo",
+      "contexto": "Ataques especulativos (George Soros, entre otros) obligan al Reino Unido a abandonar el mecanismo de cambios del SME. La crisis del SME de 1992-93 afectó también a la lira y a la peseta, que se devaluó varias veces.",
+      "region": "Reino Unido / Europa",
+      "temas": [
+        "crisis cambiaria",
+        "SME",
+        "especulación"
+      ],
+      "wikipedia_en": "Black Wednesday",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "pound",
+        "ERM"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:36",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Black Wednesday",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Black_Wednesday",
+            "confirma": true,
+            "detalle": "…Black Wednesday, or the 1992 sterling crisis, was a financial crisis that occurred on 16 September 1992 when the UK Government was forced to withdraw pound sterling (GBP) from the (first) European Exchange Rate Mechanism (ERM I), follow…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1994-01-01_tlcan",
+      "fecha": "1994-01-01",
+      "precision": "dia",
+      "titulo": "Entra en vigor el TLCAN (NAFTA)",
+      "contexto": "Zona de libre comercio entre EE. UU., Canadá y México. Símbolo de la globalización de los 90; en 2020 lo sustituye el T-MEC (USMCA).",
+      "region": "América del Norte",
+      "temas": [
+        "comercio",
+        "globalización",
+        "libre comercio"
+      ],
+      "wikipedia_en": "North American Free Trade Agreement",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "trade",
+        "Mexico"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:36",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: North American Free Trade Agreement",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/North_American_Free_Trade_Agreement",
+            "confirma": true,
+            "detalle": "…an agreement signed by Canada, Mexico, and the United States that created a trilateral trade bloc in North America. The agreement came into force on January 1, 1994, and superseded the 1988 Canada–United States Free Trade Agreement between the United States and Canada. The NAFTA trade bloc formed o…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1994-12-20_efecto-tequila",
+      "fecha": "1994-12-20",
+      "precision": "dia",
+      "titulo": "Devaluación del peso mexicano: 'efecto tequila'",
+      "contexto": "México amplía la banda de fluctuación y en dos días deja flotar el peso, que se desploma. Fuga de capitales y contagio a otros emergentes; EE. UU. y el FMI organizan un rescate de unos 50.000 millones de dólares.",
+      "region": "México / América Latina",
+      "temas": [
+        "crisis cambiaria",
+        "mercados emergentes",
+        "FMI"
+      ],
+      "wikipedia_en": "Mexican peso crisis",
+      "wikipedia_es": "Efecto tequila",
+      "prensa_busqueda": [
+        "peso",
+        "Mexico"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:36",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Mexican peso crisis",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Mexican_peso_crisis",
+            "confirma": true,
+            "detalle": "…o depreciate). The central bank's foreign exchange reserves began to dwindle and it completely ran out of U.S. dollars in December 1994. # Crisis On December 20, 1994, nineteen days after his inauguration, President Ernesto Zedillo announced the Mexican central bank's devaluation of the peso betwee…"
+          },
+          {
+            "fuente": "Wikipedia es: Efecto tequila",
+            "tipo": "enciclopedia",
+            "url": "https://es.wikipedia.org/wiki/Crisis_econ%C3%B3mica_en_M%C3%A9xico_de_1994",
+            "confirma": false,
+            "detalle": "la fecha no aparece escrita en el artículo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1995-01-01_omc",
+      "fecha": "1995-01-01",
+      "precision": "dia",
+      "titulo": "Nace la Organización Mundial del Comercio",
+      "contexto": "Resultado de la Ronda Uruguay del GATT. Amplía las reglas a servicios y propiedad intelectual y crea un mecanismo vinculante de solución de diferencias.",
+      "region": "mundial",
+      "temas": [
+        "comercio",
+        "OMC",
+        "globalización"
+      ],
+      "wikipedia_en": "World Trade Organization",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "World Trade Organization"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:36",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: World Trade Organization",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/World_Trade_Organization",
+            "confirma": true,
+            "detalle": "…The World Trade Organization (WTO) is an intergovernmental organization that regulates and facilitates international trade. Established on 1 January 1995, pursuant to the 1994 Marrakesh Agreement, it succeeded the General Agreement on Tariffs and Trade (GATT), which was created in 1948. A…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1997-07-02_crisis-asiatica",
+      "fecha": "1997-07-02",
+      "precision": "dia",
+      "titulo": "Tailandia deja flotar el baht: crisis asiática",
+      "contexto": "Tras agotar sus reservas defendiendo el tipo fijo, Tailandia devalúa. La crisis se contagia a Indonesia, Corea del Sur, Malasia y Filipinas. Los rescates del FMI, con duras condiciones, fueron muy criticados (Stiglitz).",
+      "region": "Asia oriental",
+      "temas": [
+        "crisis cambiaria",
+        "mercados emergentes",
+        "FMI",
+        "contagio"
+      ],
+      "wikipedia_en": "1997 Asian financial crisis",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "baht",
+        "Thailand"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:36",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: 1997 Asian financial crisis",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/1997_Asian_financial_crisis",
+            "confirma": true,
+            "detalle": "…a altogether. This shrink in investments only worsened the financial conditions in Asia (subsequently leading to the depreciation of the Thai baht on 2 July 1997). Several case studies on the topic of the application of network analysis of a financial system help to explain the interconnectivity of…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1998-08-17_crisis-rusa",
+      "fecha": "1998-08-17",
+      "precision": "dia",
+      "titulo": "Rusia devalúa el rublo y suspende pagos de su deuda",
+      "contexto": "Con déficit fiscal, caída del petróleo y contagio asiático, Rusia devalúa, deja de pagar su deuda interna (bonos GKO) y declara una moratoria de pagos a acreedores extranjeros. Provoca turbulencias globales, entre ellas la caída del fondo LTCM.",
+      "region": "Rusia / mundial",
+      "temas": [
+        "crisis de deuda",
+        "mercados emergentes"
+      ],
+      "wikipedia_en": "1998 Russian financial crisis",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "ruble",
+        "Russia"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:36",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: 1998 Russian financial crisis",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/1998_Russian_financial_crisis",
+            "confirma": true,
+            "detalle": "…The Russian financial crisis (also called the ruble crisis or the Russian flu) began in Russia on 17 August 1998. It resulted in the Russian government and the Russian Central Bank devaluing the ruble and defaulting on its debt. The crisis had seve…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1998-09-23_rescate-ltcm",
+      "fecha": "1998-09-23",
+      "precision": "dia",
+      "titulo": "Rescate del fondo Long-Term Capital Management",
+      "contexto": "La Reserva Federal de Nueva York coordina a catorce bancos para recapitalizar el fondo, muy apalancado y con pérdidas tras la crisis rusa, para evitar un colapso desordenado. Precedente del debate sobre el riesgo moral y las entidades 'demasiado grandes para caer'.",
+      "region": "EE. UU.",
+      "temas": [
+        "fondos de inversión",
+        "riesgo sistémico"
+      ],
+      "wikipedia_en": "Long-Term Capital Management",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "Long-Term Capital"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:36",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Long-Term Capital Management",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Long-Term_Capital_Management",
+            "confirma": true,
+            "detalle": "…sis and 1998 Russian financial crisis. The master hedge fund, Long-Term Capital Portfolio L.P., collapsed soon thereafter, leading to an agreement on September 23, 1998, among 14 financial institutions for a $3.65 billion recapitalization under the supervision of the Federal Reserve. The fund was li…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1999-01-01_nace-euro",
+      "fecha": "1999-01-01",
+      "precision": "dia",
+      "titulo": "Nace el euro (moneda escritural)",
+      "contexto": "Once países fijan irrevocablemente sus tipos de cambio y el BCE asume la política monetaria. Los billetes y monedas llegan el 1 de enero de 2002.",
+      "region": "zona euro",
+      "temas": [
+        "euro",
+        "unión monetaria",
+        "BCE"
+      ],
+      "wikipedia_en": "Euro",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "euro",
+        "currency"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:36",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Euro",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Euro",
+            "confirma": true,
+            "detalle": "…. The name euro was officially adopted on 16 December 1995 in Madrid. The euro was introduced to world financial markets as an accounting currency on 1 January 1999, replacing the former European Currency Unit (ECU) at a ratio of 1:1. Physical euro coins and banknotes entered into circulation on 1 J…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2000-03-10_maximo-nasdaq",
+      "fecha": "2000-03-10",
+      "precision": "dia",
+      "titulo": "El Nasdaq alcanza su máximo: estalla la burbuja puntocom",
+      "contexto": "Tras años de euforia con las empresas de internet, el índice tecnológico cierra en su máximo y luego pierde cerca del 78% hasta octubre de 2002. Le sigue una recesión leve en 2001 y bajadas de tipos de la Fed.",
+      "region": "EE. UU.",
+      "temas": [
+        "burbuja",
+        "tecnología",
+        "crac bursátil"
+      ],
+      "wikipedia_en": "Dot-com bubble",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "Nasdaq"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:36",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Dot-com bubble",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Dot-com_bubble",
+            "confirma": true,
+            "detalle": "…The dot-com bubble (or dot-com boom) was a stock market bubble that developed during the late 1990s and peaked on March 10, 2000. This period of market growth coincided with the widespread adoption of the World Wide Web and the Internet, resulting in a dispensatio…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2001-12-01_corralito",
+      "fecha": "2001-12-01",
+      "precision": "dia",
+      "titulo": "Argentina impone el 'corralito'",
+      "contexto": "Para frenar la fuga de depósitos, el ministro Cavallo limita las retiradas de efectivo de los bancos. Siguen el estallido social, la dimisión de De la Rúa, el impago de la deuda (diciembre de 2001) y el fin de la convertibilidad peso-dólar (enero de 2002).",
+      "region": "Argentina",
+      "temas": [
+        "crisis de deuda",
+        "crisis bancaria",
+        "América Latina"
+      ],
+      "wikipedia_en": "Corralito",
+      "wikipedia_es": "Corralito",
+      "prensa_busqueda": [
+        "Argentina",
+        "banks"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:36",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Corralito",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Corralito",
+            "confirma": true,
+            "detalle": "…ransforming pesos to dollars and withdrawing them from the banks in large amounts, usually transferring them to foreign accounts (capital flight). On December 1, 2001, in order to stop this draining from destroying the banking system, the government froze all bank accounts, initially for 90 days. On…"
+          },
+          {
+            "fuente": "Wikipedia es: Corralito",
+            "tipo": "enciclopedia",
+            "url": "https://es.wikipedia.org/wiki/Corralito",
+            "confirma": true,
+            "detalle": "…epública Argentina a la restricción de retiro de efectivo de los bancos a 250 USD semanales, medida impuesta por el gobierno de Fernando de la Rúa el 1 de diciembre de 2001​ ante un pánico financiero. Posteriormente y debido a la popularidad que adquirió el vocablo, este se empezó a usar en todos lo…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2001-12-11_china-omc",
+      "fecha": "2001-12-11",
+      "precision": "dia",
+      "titulo": "China entra en la Organización Mundial del Comercio",
+      "contexto": "Acelera la integración de China en la economía mundial y su papel de 'fábrica del mundo'. Se asocia al 'shock de China' sobre el empleo industrial en EE. UU. y Europa (Autor, Dorn y Hanson).",
+      "region": "China / mundial",
+      "temas": [
+        "comercio",
+        "globalización",
+        "China",
+        "OMC"
+      ],
+      "wikipedia_en": "Accession of China to the World Trade Organization",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "China",
+        "WTO"
+      ],
+      "verificacion": {
+        "estado": "sin_confirmar",
+        "fecha_comprobacion": "2026-12-08T18:45:36",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Accession of China to the World Trade Organization",
+            "tipo": "enciclopedia",
+            "confirma": false,
+            "detalle": "artículo no encontrado"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2002-01-01_billetes-euro",
+      "fecha": "2002-01-01",
+      "precision": "dia",
+      "titulo": "Entran en circulación los billetes y monedas de euro",
+      "contexto": "Doce países sustituyen sus monedas nacionales, entre ellas la peseta, por el euro físico.",
+      "region": "zona euro",
+      "temas": [
+        "euro",
+        "unión monetaria"
+      ],
+      "wikipedia_en": "Euro",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "euro",
+        "notes"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:36",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Euro",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Euro",
+            "confirma": true,
+            "detalle": "…on 1 January 1999, replacing the former European Currency Unit (ECU) at a ratio of 1:1. Physical euro coins and banknotes entered into circulation on 1 January 2002, making it the day-to-day operating currency of its original members, and by March 2002 it had completely replaced the former currencie…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2007-08-09_bnp-paribas",
+      "fecha": "2007-08-09",
+      "precision": "dia",
+      "titulo": "BNP Paribas congela tres fondos: empieza la crisis financiera",
+      "contexto": "El banco francés bloquea los reembolsos de fondos expuestos a hipotecas subprime estadounidenses porque no puede valorarlos. Los mercados interbancarios se tensan y el BCE inyecta liquidez de urgencia ese mismo día. Suele tomarse como el inicio de la crisis financiera global.",
+      "region": "Europa / EE. UU.",
+      "temas": [
+        "crisis financiera 2008",
+        "subprime",
+        "liquidez"
+      ],
+      "wikipedia_en": "2007–2008 financial crisis",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "BNP Paribas"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:37",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: 2007–2008 financial crisis",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/2008_financial_crisis",
+            "confirma": true,
+            "detalle": "…c financial institution KfW. July 31, 2007: Bear Stearns liquidated the two hedge funds. August 6, 2007: American Home Mortgage filed for bankruptcy. August 9, 2007: BNP Paribas blocked withdrawals from three of its hedge funds with a total of $2.2 billion in assets under management, due to \"a compl…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2008-03-16_bear-stearns",
+      "fecha": "2008-03-16",
+      "precision": "dia",
+      "titulo": "JPMorgan compra Bear Stearns con apoyo de la Fed",
+      "contexto": "El quinto banco de inversión de EE. UU., al borde de la quiebra, es vendido a precio de saldo con una garantía de la Reserva Federal sobre parte de sus activos. Primer gran rescate de la crisis.",
+      "region": "EE. UU.",
+      "temas": [
+        "crisis financiera 2008",
+        "rescate bancario"
+      ],
+      "wikipedia_en": "Bear Stearns",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "Bear Stearns"
+      ],
+      "verificacion": {
+        "estado": "sin_confirmar",
+        "fecha_comprobacion": "2026-12-08T18:45:37",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Bear Stearns",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Bear_Stearns",
+            "confirma": false,
+            "detalle": "la fecha no aparece escrita en el artículo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2008-09-07_fannie-freddie",
+      "fecha": "2008-09-07",
+      "precision": "dia",
+      "titulo": "Intervención pública de Fannie Mae y Freddie Mac",
+      "contexto": "El gobierno de EE. UU. toma el control de las dos grandes agencias hipotecarias semipúblicas, que garantizaban buena parte de las hipotecas del país.",
+      "region": "EE. UU.",
+      "temas": [
+        "crisis financiera 2008",
+        "hipotecas"
+      ],
+      "wikipedia_en": "Federal takeover of Fannie Mae and Freddie Mac",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "Fannie Mae"
+      ],
+      "verificacion": {
+        "estado": "sin_confirmar",
+        "fecha_comprobacion": "2026-12-08T18:45:37",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Federal takeover of Fannie Mae and Freddie Mac",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Federal_takeover_of_Fannie_Mae_and_Freddie_Mac",
+            "confirma": false,
+            "detalle": "la fecha no aparece escrita en el artículo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2008-09-15_quiebra-lehman",
+      "fecha": "2008-09-15",
+      "precision": "dia",
+      "titulo": "Quiebra de Lehman Brothers",
+      "contexto": "El cuarto banco de inversión de EE. UU. se declara en quiebra tras no encontrar comprador ni rescate público; es la mayor quiebra de la historia del país. Provoca pánico global, congela los mercados de crédito y convierte la crisis en la Gran Recesión.",
+      "region": "EE. UU. / mundial",
+      "temas": [
+        "crisis financiera 2008",
+        "quiebra",
+        "riesgo sistémico"
+      ],
+      "wikipedia_en": "Bankruptcy of Lehman Brothers",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "Lehman"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:37",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Bankruptcy of Lehman Brothers",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Bankruptcy_of_Lehman_Brothers",
+            "confirma": true,
+            "detalle": "…The bankruptcy of Lehman Brothers, also known as the Crash of '08 and the Lehman Shock, on September 15, 2008, was the climax of the subprime mortgage crisis. After the financial services firm was notified of a pending credit downgrade due t…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2008-09-16_rescate-aig",
+      "fecha": "2008-09-16",
+      "precision": "dia",
+      "titulo": "Rescate de la aseguradora AIG",
+      "contexto": "Un día después de Lehman, la Reserva Federal presta 85.000 millones de dólares a AIG, que había vendido enormes cantidades de seguros contra impagos (CDS) y era demasiado interconectada para caer.",
+      "region": "EE. UU.",
+      "temas": [
+        "crisis financiera 2008",
+        "rescate",
+        "derivados"
+      ],
+      "wikipedia_en": "2007–2008 financial crisis",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "AIG"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:37",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: 2007–2008 financial crisis",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/2008_financial_crisis",
+            "confirma": true,
+            "detalle": "…d by the government. Lehman had been in talks to be sold to either Bank of America or Barclays but neither bank wanted to acquire the entire company. September 16, 2008: The Federal Reserve took over American International Group with $85 billion in debt and equity funding. The Reserve Primary Fund \"…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2008-10-03_tarp",
+      "fecha": "2008-10-03",
+      "precision": "dia",
+      "titulo": "Se aprueba el TARP (rescate de 700.000 millones)",
+      "contexto": "La Emergency Economic Stabilization Act autoriza al Tesoro a gastar hasta 700.000 millones de dólares; acabó usándose sobre todo para recapitalizar bancos.",
+      "region": "EE. UU.",
+      "temas": [
+        "crisis financiera 2008",
+        "rescate bancario",
+        "política fiscal"
+      ],
+      "wikipedia_en": "Troubled Asset Relief Program",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "bailout",
+        "Congress"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:37",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Troubled Asset Relief Program",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Troubled_Asset_Relief_Program",
+            "confirma": true,
+            "detalle": "…authority of the United States Department of the Treasury to establish and manage TARP under a newly created Office of Financial Stability became law October 3, 2008, the result of an initial proposal that ultimately was passed by Congress as H.R. 1424, enacting the Emergency Economic Stabilization…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2008-11-15_cumbre-g20-washington",
+      "fecha": "2008-11-15",
+      "fecha_fin": null,
+      "precision": "dia",
+      "titulo": "Primera cumbre de líderes del G20 (Washington, 14-15 de noviembre)",
+      "contexto": "La crisis lleva a convertir el G20 en el principal foro de coordinación económica mundial, con participación de las grandes economías emergentes.",
+      "region": "mundial",
+      "temas": [
+        "coordinación internacional",
+        "G20",
+        "crisis financiera 2008"
+      ],
+      "wikipedia_en": "2008 G20 Washington summit",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "G20",
+        "summit"
+      ],
+      "verificacion": {
+        "estado": "sin_confirmar",
+        "fecha_comprobacion": "2026-12-08T18:45:37",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: 2008 G20 Washington summit",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/2008_G20_Washington_summit",
+            "confirma": false,
+            "detalle": "la fecha no aparece escrita en el artículo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2008-11-25_qe1",
+      "fecha": "2008-11-25",
+      "precision": "dia",
+      "titulo": "La Fed anuncia la primera expansión cuantitativa (QE1)",
+      "contexto": "Con los tipos cerca de cero, la Reserva Federal anuncia la compra masiva de títulos hipotecarios y deuda de agencias, y después de bonos del Tesoro. Inicio de la era de la política monetaria no convencional.",
+      "region": "EE. UU.",
+      "temas": [
+        "política monetaria",
+        "expansión cuantitativa",
+        "crisis financiera 2008"
+      ],
+      "wikipedia_en": "Quantitative easing",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "Federal Reserve",
+        "mortgage"
+      ],
+      "verificacion": {
+        "estado": "sin_confirmar",
+        "fecha_comprobacion": "2026-12-08T18:45:37",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Quantitative easing",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Quantitative_easing",
+            "confirma": false,
+            "detalle": "la fecha no aparece escrita en el artículo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2009-10_grecia-revisa-deficit",
+      "fecha": "2009-10",
+      "precision": "mes",
+      "titulo": "Grecia revela que su déficit es el doble de lo declarado",
+      "contexto": "El nuevo gobierno de Papandreu revisa el déficit de 2009 de alrededor del 6% a más del 12% del PIB. Desencadena la crisis de deuda soberana de la zona euro.",
+      "region": "Grecia / zona euro",
+      "temas": [
+        "crisis del euro",
+        "deuda soberana"
+      ],
+      "wikipedia_en": "Greek government-debt crisis",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "Greece",
+        "deficit"
+      ],
+      "verificacion": {
+        "estado": "sin_confirmar",
+        "fecha_comprobacion": "2026-12-08T18:45:37",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Greek government-debt crisis",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Greek_government-debt_crisis",
+            "confirma": false,
+            "detalle": "la fecha no aparece escrita en el artículo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2010-05-02_primer-rescate-grecia",
+      "fecha": "2010-05-02",
+      "precision": "dia",
+      "titulo": "Primer rescate de Grecia (110.000 millones de euros)",
+      "contexto": "La zona euro y el FMI ('la troika', con el BCE) acuerdan préstamos a cambio de un duro programa de austeridad. Le seguirán rescates a Irlanda (2010), Portugal (2011), un segundo y un tercer rescate griego y la ayuda a la banca española (2012).",
+      "region": "Grecia / zona euro",
+      "temas": [
+        "crisis del euro",
+        "rescate",
+        "austeridad",
+        "FMI"
+      ],
+      "wikipedia_en": "Greek government-debt crisis",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "Greece",
+        "bailout"
+      ],
+      "verificacion": {
+        "estado": "sin_confirmar",
+        "fecha_comprobacion": "2026-12-08T18:45:37",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Greek government-debt crisis",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Greek_government-debt_crisis",
+            "confirma": false,
+            "detalle": "la fecha no aparece escrita en el artículo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2012-06-09_rescate-banca-espanola",
+      "fecha": "2012-06-09",
+      "precision": "dia",
+      "titulo": "España pide ayuda europea para recapitalizar su banca",
+      "contexto": "El Eurogrupo acuerda hasta 100.000 millones de euros para sanear las cajas de ahorros afectadas por el estallido de la burbuja inmobiliaria. Se usaron unos 41.000 millones, condicionados a un memorando de entendimiento.",
+      "region": "España",
+      "temas": [
+        "España",
+        "crisis del euro",
+        "crisis bancaria",
+        "burbuja inmobiliaria"
+      ],
+      "wikipedia_en": "2008–2014 Spanish financial crisis",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "Spain",
+        "banks"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:37",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: 2008–2014 Spanish financial crisis",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/2008%E2%80%932014_Spanish_financial_crisis",
+            "confirma": true,
+            "detalle": "…nt forecast a 1.7% drop for 2012. The provision of up to €100 billion of rescue loans from eurozone funds was agreed by eurozone finance ministers on 9 June 2012. As of October 2012, the so-called Troika (European Commission, ECB and IMF) was in negotiations with Spain to establish an economic recov…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2012-07-26_draghi-whatever-it-takes",
+      "fecha": "2012-07-26",
+      "precision": "dia",
+      "titulo": "Draghi: 'el BCE hará lo que sea necesario para preservar el euro'",
+      "contexto": "En un discurso en Londres, el presidente del BCE promete defender el euro. El anuncio del programa OMT (septiembre de 2012), que nunca llegó a usarse, bastó para reducir las primas de riesgo de España e Italia.",
+      "region": "zona euro",
+      "temas": [
+        "crisis del euro",
+        "BCE",
+        "política monetaria"
+      ],
+      "wikipedia_en": "European debt crisis",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "Draghi",
+        "euro"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:37",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: European debt crisis",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Eurozone_crisis",
+            "confirma": true,
+            "detalle": "…f 10-year government bonds has fallen from its record high at 12% in mid July 2011 to below 4% in 2013 (see the graph \"Long-term Interest Rates\"). On 26 July 2012, for the first time since September 2010, Ireland was able to return to the financial markets, selling over €5 billion in long-term gover…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2015-07-05_referendum-grecia",
+      "fecha": "2015-07-05",
+      "precision": "dia",
+      "titulo": "Referéndum griego: gana el 'no' a las condiciones del rescate",
+      "contexto": "Con los bancos cerrados y control de capitales, alrededor del 61% de los griegos rechaza las condiciones de los acreedores. Aun así, el gobierno de Tsipras acepta días después un tercer rescate con condiciones similares.",
+      "region": "Grecia / zona euro",
+      "temas": [
+        "crisis del euro",
+        "austeridad"
+      ],
+      "wikipedia_en": "Greek government-debt crisis",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "Greece",
+        "referendum"
+      ],
+      "verificacion": {
+        "estado": "sin_confirmar",
+        "fecha_comprobacion": "2026-12-08T18:45:37",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Greek government-debt crisis",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Greek_government-debt_crisis",
+            "confirma": false,
+            "detalle": "la fecha no aparece escrita en el artículo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2016-06-23_referendum-brexit",
+      "fecha": "2016-06-23",
+      "precision": "dia",
+      "titulo": "Referéndum del Brexit",
+      "contexto": "El 51,9% de los votantes británicos elige salir de la UE. La libra cae con fuerza; la salida efectiva llega el 31 de enero de 2020 y el acuerdo comercial entra en vigor en 2021.",
+      "region": "Reino Unido / UE",
+      "temas": [
+        "integración europea",
+        "comercio",
+        "desglobalización"
+      ],
+      "wikipedia_en": "Brexit",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "Brexit",
+        "referendum"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:37",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Brexit",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Brexit",
+            "confirma": true,
+            "detalle": "…d unexpected Conservative majority, the government renegotiated terms of EU membership and held the promised referendum on continued EU membership on 23 June 2016. Supporters of the Remain campaign included Cameron, the future prime ministers Theresa May, Liz Truss, Keir Starmer and Andy Burnham, an…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2018-07-06_guerra-comercial-eeuu-china",
+      "fecha": "2018-07-06",
+      "precision": "dia",
+      "titulo": "Primeros aranceles de la guerra comercial entre EE. UU. y China",
+      "contexto": "EE. UU. impone aranceles del 25% a unos 34.000 millones de dólares de importaciones chinas y China responde con medidas equivalentes. Escalada durante 2018-2019 y acuerdo de 'fase uno' en enero de 2020.",
+      "region": "EE. UU. / China",
+      "temas": [
+        "proteccionismo",
+        "comercio",
+        "desglobalización"
+      ],
+      "wikipedia_en": "China–United States trade war",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "tariffs",
+        "China"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:37",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: China–United States trade war",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/China%E2%80%93United_States_trade_war",
+            "confirma": true,
+            "detalle": "…trade sanctions.\" June 15: Trump declared that the United States would impose a 25% tariff on $50 billion of Chinese exports. $34 billion would start July 6, 2018, with a further $16 billion to begin at a later date. China's Commerce Ministry accused the United States of launching a trade war and sa…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2020-03-11_oms-pandemia",
+      "fecha": "2020-03-11",
+      "precision": "dia",
+      "titulo": "La OMS declara la pandemia de COVID-19",
+      "contexto": "Los confinamientos provocan la caída del PIB mundial más brusca desde la Segunda Guerra Mundial en 2020, seguida de una recuperación rápida impulsada por estímulos fiscales y monetarios sin precedentes.",
+      "region": "mundial",
+      "temas": [
+        "COVID-19",
+        "recesión"
+      ],
+      "wikipedia_en": "COVID-19 recession",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "pandemic",
+        "WHO"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:37",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: COVID-19 recession",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/COVID-19_recession",
+            "confirma": true,
+            "detalle": "…Public Health Emergency of International Concern from 30 January 2020 to 5 May 2023, and recognized as a pandemic by the World Health Organization on 11 March 2020. The response to the pandemic led to severe global economic disruption, the postponement or cancellation of sporting, religious, politic…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2020-03-15_fed-tipos-cero",
+      "fecha": "2020-03-15",
+      "precision": "dia",
+      "titulo": "La Fed baja los tipos a cero y relanza la expansión cuantitativa",
+      "contexto": "En una reunión de emergencia un domingo, la Reserva Federal recorta los tipos al 0-0,25% y anuncia compras de activos por 700.000 millones de dólares, después ampliadas sin límite. Los bancos centrales de todo el mundo actúan de forma similar.",
+      "region": "EE. UU. / mundial",
+      "temas": [
+        "COVID-19",
+        "política monetaria",
+        "expansión cuantitativa"
+      ],
+      "wikipedia_en": "COVID-19 recession",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "Federal Reserve",
+        "rates"
+      ],
+      "verificacion": {
+        "estado": "sin_confirmar",
+        "fecha_comprobacion": "2026-12-08T18:45:37",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: COVID-19 recession",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/COVID-19_recession",
+            "confirma": false,
+            "detalle": "la fecha no aparece escrita en el artículo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2020-03-27_cares-act",
+      "fecha": "2020-03-27",
+      "precision": "dia",
+      "titulo": "Ley CARES: estímulo fiscal de unos 2,2 billones de dólares",
+      "contexto": "El mayor paquete de estímulo de la historia de EE. UU. hasta entonces: cheques a los hogares, ampliación del seguro de desempleo y préstamos a empresas. Parte del debate posterior sobre el papel del estímulo en la inflación de 2021-2022.",
+      "region": "EE. UU.",
+      "temas": [
+        "COVID-19",
+        "política fiscal"
+      ],
+      "wikipedia_en": "CARES Act",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "stimulus",
+        "CARES"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:37",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: CARES Act",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/CARES_Act",
+            "confirma": true,
+            "detalle": "…the CARES Act, is a $2.2 trillion economic stimulus bill passed by the 116th United States Congress and signed into law by President Donald Trump on March 27, 2020, in response to the economic fallout of the COVID-19 pandemic in the United States. The spending primarily includes $300 billion in one…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2020-07-21_next-generation-eu",
+      "fecha": "2020-07-21",
+      "precision": "dia",
+      "titulo": "La UE aprueba el fondo NextGenerationEU",
+      "contexto": "El Consejo Europeo acuerda un fondo de recuperación de 750.000 millones de euros financiado con deuda emitida en común por la Comisión Europea, algo sin precedentes. España es uno de los principales beneficiarios.",
+      "region": "UE",
+      "temas": [
+        "COVID-19",
+        "política fiscal",
+        "integración europea"
+      ],
+      "wikipedia_en": "NextGenerationEU",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "recovery fund",
+        "EU"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:37",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: NextGenerationEU",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Next_Generation_EU",
+            "confirma": true,
+            "detalle": "…times styled NextGenerationEU and Next Gen EU, and also called the European Union Recovery Instrument. Agreed in principle by the European Council on 21 July 2020 and adopted on 14 December 2020, the instrument is worth €750 billion roughly equally split between grants and loans. NGEU will operate f…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2022-02-24_invasion-ucrania",
+      "fecha": "2022-02-24",
+      "precision": "dia",
+      "titulo": "Rusia invade Ucrania: crisis energética y de materias primas",
+      "contexto": "Las sanciones y el recorte del gas ruso disparan los precios de la energía en Europa, así como los de cereales y fertilizantes, y agravan la inflación que ya había empezado en 2021.",
+      "region": "Europa / mundial",
+      "temas": [
+        "energía",
+        "inflación",
+        "sanciones"
+      ],
+      "wikipedia_en": "Economic impact of the Russian invasion of Ukraine",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "Russia",
+        "Ukraine"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:37",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Economic impact of the Russian invasion of Ukraine",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Economic_consequences_of_the_Russo-Ukrainian_war_(2022%E2%80%93present)",
+            "confirma": true,
+            "detalle": "…ssessment from the United Nations Development Program and World Bank, released in April 2023, estimated that the Russian attacks from the invasion of 24 February 2022, through 31 December 2022, had inflicted more than US$10 billion in damages and cut off power to 12 million people. Russian missile a…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2022-03-16_fed-primera-subida",
+      "fecha": "2022-03-16",
+      "precision": "dia",
+      "titulo": "La Fed inicia el ciclo de subidas de tipos",
+      "contexto": "Primera subida desde 2018, con la inflación en máximos de cuatro décadas. Le sigue el endurecimiento monetario más rápido desde los años 80.",
+      "region": "EE. UU.",
+      "temas": [
+        "inflación",
+        "política monetaria"
+      ],
+      "wikipedia_en": "2021–2023 inflation surge",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "Federal Reserve",
+        "rates"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:37",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: 2021–2023 inflation surge",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/2021%E2%80%932023_inflation_surge",
+            "confirma": true,
+            "detalle": "…oss the world. In response, the Federal Reserve begin imposing interest rate hikes, seven of which would occur throughout 2022. The first occurred on March 16, 2022, by 0.25 points, targeting an effective federal funds rate of 0.25% to 0.50%. The second occurred on May 5, 2022, this time by 0.50 poi…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2022-07-21_bce-primera-subida",
+      "fecha": "2022-07-21",
+      "precision": "dia",
+      "titulo": "El BCE sube los tipos por primera vez en 11 años",
+      "contexto": "Subida de 50 puntos básicos que pone fin a la era de tipos negativos en la zona euro y abre un ciclo de endurecimiento frente a la inflación.",
+      "region": "zona euro",
+      "temas": [
+        "inflación",
+        "política monetaria",
+        "BCE"
+      ],
+      "wikipedia_en": "European Central Bank",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "ECB",
+        "rates"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:37",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: European Central Bank",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/European_Central_Bank",
+            "confirma": true,
+            "detalle": "…strument (TPI) is a tool the ECB could use to ensure monetary policy decisions are smoothly transmitted across all euro area countries, introduced on 21 July 2022. Under the TPI, the ECB would be able to purchase securities in the secondary market, to counter against \"unwanted, disorderly market dyn…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2023-03-10_quiebra-svb",
+      "fecha": "2023-03-10",
+      "precision": "dia",
+      "titulo": "Quiebra de Silicon Valley Bank",
+      "contexto": "Un pánico bancario digital hunde al banco, con pérdidas en bonos por la subida de tipos y muchos depósitos no asegurados. Las autoridades garantizan todos los depósitos y la Fed crea un programa de liquidez; caen también Signature Bank y, en mayo, First Republic.",
+      "region": "EE. UU.",
+      "temas": [
+        "crisis bancaria",
+        "política monetaria"
+      ],
+      "wikipedia_en": "Collapse of Silicon Valley Bank",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "Silicon Valley Bank"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:37",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Collapse of Silicon Valley Bank",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Collapse_of_Silicon_Valley_Bank",
+            "confirma": true,
+            "detalle": "…On March 10, 2023, Silicon Valley Bank (SVB) failed after a bank run, marking the third-largest bank failure in United States history and the largest sin…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2023-03-19_ubs-credit-suisse",
+      "fecha": "2023-03-19",
+      "precision": "dia",
+      "titulo": "UBS compra Credit Suisse en una operación forzada por las autoridades suizas",
+      "contexto": "Para evitar la quiebra de un banco sistémico global, Suiza organiza su venta a UBS por unos 3.000 millones de francos. La anulación de unos 16.000 millones en bonos AT1 generó gran polémica.",
+      "region": "Suiza / Europa",
+      "temas": [
+        "crisis bancaria",
+        "riesgo sistémico"
+      ],
+      "wikipedia_en": "Acquisition of Credit Suisse by UBS",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "Credit Suisse",
+        "UBS"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:37",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Acquisition of Credit Suisse by UBS",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Acquisition_of_Credit_Suisse_by_UBS",
+            "confirma": true,
+            "detalle": "…On 19 March 2023, Swiss bank UBS Group AG agreed to buy Credit Suisse for CHF 3 billion (US$3.2 billion) in an all-stock deal brokered by the government…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2025-04-02_aranceles-liberation-day",
+      "fecha": "2025-04-02",
+      "precision": "dia",
+      "titulo": "Aranceles del 'Liberation Day' de Trump",
+      "contexto": "EE. UU. anuncia un arancel mínimo del 10% a casi todas las importaciones y tipos 'recíprocos' mucho más altos para decenas de países. Fuertes caídas bursátiles; el 9 de abril se suspenden 90 días los tipos más altos (salvo para China). El mayor giro proteccionista desde los años 30.",
+      "region": "EE. UU. / mundial",
+      "temas": [
+        "proteccionismo",
+        "comercio",
+        "desglobalización"
+      ],
+      "wikipedia_en": "Liberation Day tariffs",
+      "wikipedia_es": null,
+      "prensa_busqueda": [
+        "tariffs",
+        "Trump"
+      ],
+      "verificacion": {
+        "estado": "parcial",
+        "fecha_comprobacion": "2026-12-08T18:45:37",
+        "evidencias": [
+          {
+            "fuente": "Wikipedia en: Liberation Day tariffs",
+            "tipo": "enciclopedia",
+            "url": "https://en.wikipedia.org/wiki/Liberation_Day_tariffs",
+            "confirma": true,
+            "detalle": "…United States president Donald Trump announced a broad package of import duties on April 2, 2025—a date he called \"Liberation Day\". In a White House Rose Garden ceremony, Trump signed Executive Order 14257, Regulating Imports With a…"
+          }
+        ]
+      }
+    }
+  ]
+}

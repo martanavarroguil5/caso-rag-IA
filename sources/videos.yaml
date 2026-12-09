@@ -1,0 +1,14 @@
+# Vídeos a transcribir. Mejor clases universitarias completas y conferencias serias
+# que vídeos divulgativos cortos.
+# - Si el vídeo de YouTube tiene subtítulos, se descargan directamente (rápido y gratis).
+# - Si no tiene, ejecuta el script con --whisper para transcribir el audio (lento; necesita ffmpeg).
+#
+# Ideas de dónde buscar: Open Yale Courses, MIT OpenCourseWare, canales del FMI,
+# del Banco Mundial, de la Reserva Federal, de la LSE o de universidades españolas.
+#
+# Formato:
+# - url: https://www.youtube.com/watch?v=XXXXXXXXXXX
+#   lang: en              # idioma del vídeo
+#   tema: "Gran Depresión" # opcional, se guarda como metadato
+
+videos: []
