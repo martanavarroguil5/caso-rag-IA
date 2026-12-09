@@ -4,8 +4,9 @@ Lee data/processed/chunks.jsonl y genera:
   data/chroma/        -> base vectorial persistente
   data/processed/bm25.pkl
 
-La primera vez descarga el modelo de embeddings (BGE-M3, ~2,3 GB).
-Con CPU, indexar unos miles de fragmentos tarda minutos; con GPU, segundos.
+La primera vez descarga el modelo de embeddings (Qwen3-Embedding-0.6B, ~1,2 GB).
+Con ~26.000 fragmentos, en la CPU de un portátil tarda días; con una GPU NVIDIA, minutos.
+Para indexar en otro equipo y copiar el resultado: docs/indexar_en_gpu.md.
 
 Uso:
     python -m src.build_index            # reconstruye desde cero
@@ -41,6 +42,11 @@ def main() -> None:
     # --- Vectorial ---
     emb_cfg = cfg["embeddings"]
     modelo = SentenceTransformer(emb_cfg["modelo"])
+    if modelo.device.type == "cuda":
+        modelo.half()  # media precisión en GPU: más rápido; vectores prácticamente idénticos
+        log.info("GPU: %s", __import__("torch").cuda.get_device_name(0))
+    else:
+        log.warning("Sin GPU: indexar en CPU puede tardar muchas horas (ver docs/indexar_en_gpu.md)")
     client = chromadb.PersistentClient(path=str(ROOT / cfg["indice"]["carpeta_chroma"]))
     nombre = cfg["indice"]["coleccion"]
     # Caché: si ya existe la colección con el mismo modelo, se reutilizan los vectores de los
