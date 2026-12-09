@@ -239,3 +239,6 @@ data/hechos/embeddings.npz
 
 # Copia antigua del kit de partida que quedó anidada al descomprimir (no es el proyecto)
 /rag-historia-economica/
+
+# Copias de seguridad locales del índice antes de reindexar
+*_copia_*

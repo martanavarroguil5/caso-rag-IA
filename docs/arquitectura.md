@@ -236,6 +236,13 @@ coloquial o en inglés). Abstenerse en ellas es un error.
 
 ## 7. Limitaciones conocidas ✏️
 
+- **Notas al pie separadas del texto en los PDF.** El troceado lee página a página y las notas quedan al
+  final de la página, a menudo en otro fragmento que la frase que las cita. Ejemplo (9-dic): el Banco de
+  España atribuye el impulso al buen gobierno corporativo a «los escándalos financieros recientes²» y la
+  nota 2 («Enron (2001) y WorldCom (2002)») cae en el fragmento siguiente; si solo se recupera uno, el
+  modelo no puede afirmar la relación (y no lo hace).
+- **La fecha de publicación de los PDF no llega a las evidencias** (está en `sources/pdfs.yaml`, pero
+  `ingest_pdfs` no la copia al inventario): el modelo solo la ve si está en el título o en el texto.
 - Cobertura numérica anterior a 1960 limitada (Maddison, FRED para EE. UU. y series manuales).
 - Los agregados de distintas fuentes no son comparables entre sí (p. ej. EMU del Banco Mundial
   frente a EA20 de Eurostat): se muestran por separado.
