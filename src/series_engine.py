@@ -175,6 +175,10 @@ def calcular(r: ResultadoSerie, desde: int, hasta: int) -> None:
 
 # ------------------------------------------------------------------ formato de evidencia
 
+def _dato(o: dict) -> str:
+    return f"{o['periodo']}: {fmt(o['valor'])}" + (f" ({o['nota']})" if o.get("nota") else "")
+
+
 def evidencia_texto(r: ResultadoSerie, max_puntos: int = 40) -> str:
     s, a = r.serie, r.ambito
     cab = [f"Serie: {s['indicador_nombre']} — {a.get('nombre')} ({a['ambito_id']})",
@@ -193,10 +197,17 @@ def evidencia_texto(r: ResultadoSerie, max_puntos: int = 40) -> str:
         if s["frecuencia"] != "A" and medias:
             datos = "; ".join(f"{y}: {fmt(v, 2)}" for y, v in medias) + " (medias anuales calculadas por la aplicación)"
         else:
+            # Submuestreo para no saturar el prompt. La nota va DELANTE (si va al final, el LLM la
+            # confunde con una marca del último dato), se conserva siempre el último periodo y las
+            # notas de cada dato (p. ej. «previsión del FMI»). Los cálculos usan la serie completa.
             paso = math.ceil(len(obs) / max_puntos)
-            datos = "; ".join(f"{o['periodo']}: {fmt(o['valor'])}" for o in obs[::paso]) + f" (1 de cada {paso} datos)"
+            idx = list(range(0, len(obs), paso))
+            if idx[-1] != len(obs) - 1:
+                idx.append(len(obs) - 1)
+            datos = (f"[se muestra 1 de cada {paso} periodos, más el último, para abreviar; los cálculos de la "
+                     f"aplicación usan los {len(obs)} datos] " + "; ".join(_dato(obs[i]) for i in idx))
     else:
-        datos = "; ".join(f"{o['periodo']}: {fmt(o['valor'])}" + (f" ({o['nota']})" if o.get("nota") else "") for o in obs)
+        datos = "; ".join(_dato(o) for o in obs)
     lineas = cab + [f"Datos: {datos}"]
     if r.calculos:
         lineas.append("Cálculos de la aplicación (Python): " + " ".join(r.calculos))
