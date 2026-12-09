@@ -6,7 +6,7 @@ Contexto para Claude Code. Léelo entero antes de tocar nada. Responde siempre e
 
 Trabajo en grupo del caso 03 de Machine Learning (UAX, Ingeniería Matemática, 2026-27):
 un asistente RAG que responde preguntas de historia económica de 1900 a hoy. El profesor hará
-preguntas difíciles en directo. Enunciado y guía docente en `docs/enunciado/`; repositorio del
+preguntas difíciles en directo. Enunciado y guía docente en `docs/assignment/`; repositorio del
 profesor con un ejemplo: https://github.com/UAX-VCMT-26-27/aa-case-03-economic-rag
 
 ## Reglas del enunciado (no negociables)

@@ -1,0 +1,13 @@
+{
+  "indicadores": {
+    "pib_real_crecimiento": {
+      "nombre": "Crecimiento del PIB real",
+      "unidad": "Porcentaje"
+    }
+  },
+  "fuentes": {
+    "simulada": {
+      "nombre": "Datos simulados para la práctica"
+    }
+  }
+}

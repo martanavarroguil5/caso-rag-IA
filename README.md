@@ -7,7 +7,9 @@ cada afirmación, resuelve las cifras con código reproducible y responde
 
 - Documentación técnica: [`docs/arquitectura.md`](docs/arquitectura.md)
 - Inventario de fuentes: [`docs/inventario_fuentes.md`](docs/inventario_fuentes.md) (se genera con `python -m src.inventario`)
-- Enunciado y guía docente: [`docs/enunciado/`](docs/enunciado/)
+- Enunciado y guía docente: [`docs/assignment/`](docs/assignment/) (repositorio del profesor, del que parte este; su README original está en [`docs/assignment/README.md`](docs/assignment/README.md))
+- Ejemplo básico de RAG del profesor (material de apoyo, no forma parte de la solución): [`examples/basic-rag/`](examples/basic-rag/)
+- Indexar en un equipo con GPU y copiar el índice: [`docs/indexar_en_gpu.md`](docs/indexar_en_gpu.md)
 - Contexto para Claude Code: [`CLAUDE.md`](CLAUDE.md) y [`PROMPT_CLAUDE_CODE.md`](PROMPT_CLAUDE_CODE.md)
 - Configuración del único LLM utilizado: [`config.yaml`](config.yaml), sección `llm`
 

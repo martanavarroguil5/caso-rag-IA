@@ -5,7 +5,7 @@ ejecuta `claude` y pega esto:
 
 ---
 
-Lee CLAUDE.md, README.md y docs/arquitectura.md, y los documentos de docs/enunciado/, antes de hacer nada.
+Lee CLAUDE.md, README.md y docs/arquitectura.md, y los documentos de docs/assignment/, antes de hacer nada.
 
 Objetivo de esta sesión: dejar el sistema construido y funcionando con las fuentes reales.
 

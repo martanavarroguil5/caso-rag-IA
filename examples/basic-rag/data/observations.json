@@ -1,0 +1,16 @@
+[
+  {
+    "indicador_id": "pib_real_crecimiento",
+    "fuente_id": "simulada",
+    "ambito": "Mundo",
+    "anio": 2022,
+    "valor": 3.1
+  },
+  {
+    "indicador_id": "pib_real_crecimiento",
+    "fuente_id": "simulada",
+    "ambito": "Europa",
+    "anio": 2022,
+    "valor": 2.8
+  }
+]
