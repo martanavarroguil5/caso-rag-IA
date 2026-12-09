@@ -1,6 +1,6 @@
 # Prompt para empezar en Claude Code
 
-Abre una terminal en la carpeta del proyecto (`C:\Users\Marta\Code\rag-historia-economica`),
+Abre una terminal en la carpeta del proyecto (p. ej. `C:\Users\<usuario>\Code\rag-historia-economica`),
 ejecuta `claude` y pega esto:
 
 ---
