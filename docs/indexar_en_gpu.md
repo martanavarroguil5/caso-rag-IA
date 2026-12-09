@@ -9,7 +9,7 @@ se convierte en vector con el mismo modelo, en local.
 ## En el equipo con GPU
 
 ```powershell
-git clone <URL del repositorio>
+git clone https://github.com/martanavarroguil5/caso-rag-IA.git rag-historia-economica
 cd rag-historia-economica
 python -m venv .venv; .\.venv\Scripts\Activate.ps1
 ```
