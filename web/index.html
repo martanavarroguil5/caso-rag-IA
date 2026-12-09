@@ -18,7 +18,8 @@
     </div>
     <div class="estado">
       <span class="pildora" id="pildora-llm"><i class="punto"></i><span id="nombre-llm">Cargando…</span></span>
-      <button class="boton-fantasma" id="exportar" title="Exporta las 5 últimas respuestas al Excel de la demo">⇩ Excel demo</button>
+      <button class="boton-fantasma" id="ver-fuentes" title="Todo lo que ha incorporado el sistema: documentos y series">📚 Fuentes</button>
+      <button class="boton-fantasma" id="exportar"title="Exporta las 5 últimas respuestas al Excel de la demo">⇩ Excel demo</button>
       <button class="boton-fantasma" id="nueva" title="Empezar una conversación nueva">＋ Nueva</button>
     </div>
   </header>
@@ -67,6 +68,30 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6"/></svg>
     </button>
   </form>
+
+  <section class="pagina-fuentes" id="pagina-fuentes" aria-label="Fuentes del sistema" hidden>
+    <div class="pf-marco">
+      <header class="pf-cabecera">
+        <div>
+          <p class="antetitulo">Corpus incorporado</p>
+          <h2>Las fuentes del sistema</h2>
+          <p class="pf-intro">El asistente solo puede responder con lo que hay aquí. Cada documento lleva la URL
+            de origen y la fecha de descarga; las cifras salen de las series de la base de datos SQLite.</p>
+        </div>
+        <button class="cerrar" id="cerrar-fuentes" aria-label="Cerrar la página de fuentes">×</button>
+      </header>
+      <div class="pf-resumen" id="pf-resumen"></div>
+      <div class="pf-controles">
+        <div class="pf-pestanas" role="tablist">
+          <button class="pf-pestana on" data-vista="documentos" role="tab">Documentos</button>
+          <button class="pf-pestana" data-vista="series" role="tab">Series</button>
+        </div>
+        <input type="search" id="pf-buscar" placeholder="Buscar por título, editor, indicador…" aria-label="Buscar fuentes">
+      </div>
+      <div class="pf-chips" id="pf-chips"></div>
+      <div class="pf-lista" id="pf-lista"><p class="vacio">Cargando…</p></div>
+    </div>
+  </section>
 
   <div class="tostada" id="tostada" role="status"></div>
   <div class="tarjeta-cita" id="tarjeta-cita" role="tooltip"></div>
