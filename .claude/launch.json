@@ -2,10 +2,39 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "chatbot-html",
+      "runtimeExecutable": ".venv/Scripts/python.exe",
+      "runtimeArgs": [
+        "-m",
+        "src.web",
+        "--puerto",
+        "8000"
+      ],
+      "env": {
+        "PYTHONUTF8": "1",
+        "HF_HUB_OFFLINE": "1"
+      },
+      "port": 8000
+    },
+    {
       "name": "chatbot",
       "runtimeExecutable": ".venv/Scripts/python.exe",
-      "runtimeArgs": ["-m", "streamlit", "run", "app.py", "--server.port", "8501", "--server.headless", "true", "--browser.gatherUsageStats", "false"],
-      "env": {"PYTHONUTF8": "1", "HF_HUB_OFFLINE": "1"},
+      "runtimeArgs": [
+        "-m",
+        "streamlit",
+        "run",
+        "app.py",
+        "--server.port",
+        "8501",
+        "--server.headless",
+        "true",
+        "--browser.gatherUsageStats",
+        "false"
+      ],
+      "env": {
+        "PYTHONUTF8": "1",
+        "HF_HUB_OFFLINE": "1"
+      },
       "port": 8501
     }
   ]

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La memoria económica · RAG de historia económica</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0f17'/%3E%3Cpath d='M5 22 L11 15 L16 19 L22 9 L27 13' fill='none' stroke='%23e9b949' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/estilo.css">
+</head>
+<body>
+  <canvas id="fondo" aria-hidden="true"></canvas>
+  <div class="halo" aria-hidden="true"></div>
+
+  <header class="barra">
+    <div class="marca">
+      <svg viewBox="0 0 32 32" class="logo" aria-hidden="true"><path d="M4 23 L10 15 L16 19 L22 8 L28 12"/></svg>
+      <span>La memoria <em>económica</em></span>
+    </div>
+    <div class="estado">
+      <span class="pildora" id="pildora-llm"><i class="punto"></i><span id="nombre-llm">Cargando…</span></span>
+      <button class="boton-fantasma" id="exportar" title="Exporta las 5 últimas respuestas al Excel de la demo">⇩ Excel demo</button>
+      <button class="boton-fantasma" id="nueva" title="Empezar una conversación nueva">＋ Nueva</button>
+    </div>
+  </header>
+
+  <main id="principal">
+    <section class="portada" id="portada">
+      <p class="antetitulo">Asistente RAG · 1900 – hoy</p>
+      <h1 class="titulo">¿Puede una IA <span class="brillo">explicar un siglo</span> de crisis?</h1>
+      <p class="subtitulo">Responde solo con evidencias de sus fuentes, cita cada afirmación, calcula las cifras con
+        código y, si no hay respaldo, lo dice: <q>No dispongo de evidencia suficiente para responder</q>.</p>
+
+      <div class="cifras" id="cifras">
+        <div class="cifra"><b data-n="fragmentos">–</b><span>fragmentos indexados</span></div>
+        <div class="cifra"><b data-n="documentos">–</b><span>documentos</span></div>
+        <div class="cifra"><b data-n="series">–</b><span>series estadísticas</span></div>
+        <div class="cifra"><b data-n="observaciones">–</b><span>observaciones</span></div>
+      </div>
+
+      <div class="carril" id="carril">
+        <div class="linea-tiempo" id="linea-tiempo" aria-label="Momentos clave: pulsa uno para preguntar">
+          <div class="eje"></div>
+          <div class="hitos" id="hitos"></div>
+          <div class="decadas" id="decadas"></div>
+        </div>
+      </div>
+      <p class="pista">Pulsa un hito de la línea de tiempo o escribe tu pregunta</p>
+    </section>
+
+    <section class="conversacion" id="conversacion" aria-live="polite"></section>
+  </main>
+
+  <aside class="panel" id="panel" aria-label="Evidencias de la respuesta">
+    <div class="panel-cabecera">
+      <h2>Evidencias</h2>
+      <div class="filtros" id="filtros"></div>
+      <button class="cerrar" id="cerrar-panel" aria-label="Cerrar panel">×</button>
+    </div>
+    <div class="panel-cuerpo" id="panel-cuerpo">
+      <p class="vacio">Aquí aparecerán los fragmentos y series en los que se basa cada respuesta.</p>
+    </div>
+  </aside>
+
+  <form class="entrada" id="formulario" autocomplete="off">
+    <textarea id="pregunta" rows="1" placeholder="Pregunta sobre historia económica…" maxlength="1000" aria-label="Pregunta"></textarea>
+    <button type="submit" id="enviar" aria-label="Enviar pregunta">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+  </form>
+
+  <div class="tostada" id="tostada" role="status"></div>
+  <div class="tarjeta-cita" id="tarjeta-cita" role="tooltip"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -22,6 +22,8 @@ anthropic>=1.0
 
 # Interfaz web
 streamlit>=1.36
+starlette>=0.37         # interfaz web HTML (src/web.py)
+uvicorn>=0.29
 
 # Pruebas
 pytest>=8.0

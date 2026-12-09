@@ -88,10 +88,16 @@ python -m src.inventario
 ## 2. Usar la aplicación
 
 ```powershell
-streamlit run app.py               # interfaz web (recomendada para la demo)
+python -m src.web                  # interfaz web HTML (recomendada para la demo): http://127.0.0.1:8000
+streamlit run app.py               # interfaz Streamlit (alternativa)
 python -m src.chat                 # versión de terminal
 python -m src.chat "¿Cómo evolucionó el desempleo en España entre 2008 y 2015?"
 ```
+
+La interfaz HTML enseña el proceso en directo (plan, fragmentos y series), las citas [n] se pueden
+pulsar para ver el fragmento en el panel de evidencias, las series salen en gráficos interactivos y
+el botón «Excel demo» exporta las 5 últimas respuestas. En la portada, cada hito de la línea de
+tiempo lanza una pregunta de ejemplo.
 
 En la terminal: `/evidencias` muestra todo lo recuperado, `/prompt` lo que se envió al LLM,
 `/plan` el plan de búsqueda y `/excel 5` exporta las 5 últimas respuestas.
@@ -108,7 +114,8 @@ python -m src.query "Bretton Woods" -k 5   # solo recuperación, para depurar
 ## Estructura
 
 ```text
-app.py                     Interfaz web (Streamlit)
+app.py                     Interfaz Streamlit
+web/                       Interfaz web HTML (index.html, estilo.css, app.js); la sirve src/web.py
 config.yaml                LLM, embeddings, troceado, umbrales
 sources/                   QUÉ se descarga (listas editables)
   wikipedia.yaml web.yaml videos.yaml pdfs.yaml series.yaml descargas_manuales.yaml
@@ -130,6 +137,7 @@ src/
   series_engine.py         SQL + cálculos deterministas
   llm.py                   cliente del único LLM (Ollama / Anthropic / OpenAI)
   pipeline.py, diagnostico.py   construcción completa con un comando + informe de estado
+  web.py                   servidor de la interfaz HTML (Starlette, progreso en NDJSON)
   chat.py, evaluate.py, export_excel.py, inventario.py, verify_dates.py
 tests/                     pruebas automáticas (pytest)
 eval/preguntas.yaml        batería de pruebas

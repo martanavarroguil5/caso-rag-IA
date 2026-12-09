@@ -264,21 +264,37 @@ class Asistente:
         return resultados[: self.rcfg["max_series"]]
 
     # ---------------------------------------------------------------- flujo completo
-    def responder(self, pregunta: str) -> Respuesta:
+    def responder(self, pregunta: str, progreso=None) -> Respuesta:
+        """Flujo completo. `progreso(etapa, datos)` (opcional) recibe cada etapa en cuanto ocurre:
+        la usa la interfaz web para mostrar el avance en directo. No altera el resultado."""
+        def avisar(etapa: str, **datos) -> None:
+            if progreso:
+                try:
+                    progreso(etapa, datos)
+                except Exception:  # noqa: BLE001 - un fallo de la interfaz no debe romper la respuesta
+                    pass
+
         t0 = time.perf_counter()
         r = Respuesta(pregunta=pregunta, texto="", llm=self.llm.descripcion)
+        avisar("plan")
         plan = self.planificar(pregunta, r)
         r.plan, r.tipo = plan, plan["tipo"]
+        avisar("plan_listo", tipo=plan["tipo"], busquedas=plan["busquedas"], series=plan["series"])
 
         if plan["tipo"] == "fuera_de_alcance":
             return self.cerrar(r, NO_EVIDENCIA, "total", t0, "Pregunta fuera del alcance del sistema.")
 
         t1 = time.perf_counter()
+        avisar("documentos")
         docs = self.documentos(plan, pregunta, r) if plan["busquedas"] else []
         r.latencias["recuperacion_documentos"] = round(time.perf_counter() - t1, 2)
+        avisar("documentos_listos", fuentes=[{"titulo": d["metadata"].get("title"), "editor": d["metadata"].get("editor"),
+                                              "similitud": d["similitud"]} for d in docs])
         t1 = time.perf_counter()
+        avisar("series")
         series = self.series(plan, r) if plan["series"] else []
         r.latencias["consulta_series"] = round(time.perf_counter() - t1, 2)
+        avisar("series_listas", series=[series_engine.referencia_corta(s) for s in series])
 
         n = 0
         for d in docs:
@@ -315,6 +331,7 @@ class Asistente:
                                f"{self.rcfg['umbral_similitud']}) y no hay series para la pregunta.")
 
         # 4. generación
+        avisar("redaccion", evidencias=len(r.evidencias))
         etiqueta = {"documento": "DOCUMENTO", "serie": "SERIE ESTADÍSTICA", "contraste": "CONTRASTE DE FUENTES"}
         bloques = [f"[{e.n}] {etiqueta[e.tipo]} · {e.referencia}\n{e.texto}" for e in r.evidencias]
         user = f"Pregunta: {pregunta}\n\nEvidencias:\n\n" + "\n\n".join(bloques)
@@ -329,6 +346,7 @@ class Asistente:
             return self.cerrar(r, f"Error del modelo de lenguaje: {e}", "total", t0)
 
         # 5. validación
+        avisar("validacion")
         return self.cerrar(r, *self.validar(texto, r), t0)
 
     def validar(self, texto: str, r: Respuesta) -> tuple[str, str]:
