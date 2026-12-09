@@ -78,14 +78,14 @@ El LLM **nunca** recibe el corpus completo, ni herramientas, ni acceso a la web.
 |---|---|---|---|
 | Idioma del corpus | Mayoría en inglés + fuentes en español | Mucha más cobertura y calidad institucional en inglés | Traducir el corpus (caro, errores) |
 | Embeddings | `Qwen/Qwen3-Embedding-0.6B` (multilingüe, con instrucción en la pregunta) | Pregunta en español ↔ texto en inglés. En el MMTEB multilingüe (mayo 2025) saca 64,3 de media frente a 59,6 de bge-m3, con el mismo tamaño (~0,6 B parámetros), así que cabe y cuesta lo mismo en CPU. Los de 4 B y 8 B no caben en un portátil de 16 GB sin GPU | `BAAI/bge-m3`; `paraphrase-multilingual-MiniLM-L12-v2` (el del ejemplo; más ligero, peor) |
-| Reranking ✏️ | `Qwen/Qwen3-Reranker-0.6B` sobre los 20 primeros candidatos, contra la pregunta original (`src/reranker.py`) | La búsqueda híbrida compara pregunta y fragmento por separado; el cross-encoder los lee juntos y ordena mejor. En una prueba con la pregunta sobre la hiperinflación de 1923, los fragmentos de Weimar sacaron 1,0 y 0,99 y los aleatorios ≈0. Pendiente: medir la latencia en CPU sin otros procesos | `BAAI/bge-reranker-v2-m3` (gana en MIRACL; Qwen gana en el informe de Qwen y en HAKARI-Bench); sin reranking |
+| Reranking ✏️ | `Qwen/Qwen3-Reranker-0.6B` sobre los 20 primeros candidatos, contra la pregunta original (`src/reranker.py`) | La búsqueda híbrida compara pregunta y fragmento por separado; el cross-encoder los lee juntos y ordena mejor. En una prueba con la pregunta sobre la hiperinflación de 1923, los fragmentos de Weimar sacaron 1,0 y 0,99 y los aleatorios ≈0. **Desactivado en el portátil**: en CPU (float32) tarda ~3,6 s por fragmento, más de 1 min por pregunta con 20 candidatos. Solo compensa si la app corre en un equipo con GPU | `BAAI/bge-reranker-v2-m3` (gana en MIRACL; Qwen gana en el informe de Qwen y en HAKARI-Bench); sin reranking |
 | Motor vectorial | ChromaDB persistente | El índice se construye una vez; arranque rápido en la demo | FAISS (en memoria, recalcula) |
 | Recuperación | Híbrida: vectorial + BM25, fusión RRF | BM25 acierta con nombres exactos (Smoot-Hawley, Volcker); la vectorial, con el significado | Solo vectorial |
 | Consultas en dos idiomas | El plan genera la búsqueda en español e inglés | Mejora el BM25 sobre textos en inglés | Solo pregunta original |
 | Fragmentos | ~1.200 caracteres, solape 200, cortes por párrafo y frase | Los textos históricos encadenan causa y consecuencia; 75 palabras partían argumentos | 75 palabras (ejemplo) |
 | Datos numéricos | SQLite relacional, no en el índice vectorial | Los embeddings no recuperan bien cifras; SQL es exacto y reproducible | Indexar filas como texto (ejemplo) |
 | Cálculos | Python determinista (variación, p.p., crecimiento compuesto, medias) | El LLM no debe calcular (requisito) | — |
-| LLM ✏️ | `config.yaml > llm` | Local (Ollama): sin coste, lento en CPU. API: más rápido y mejor siguiendo reglas | — |
+| LLM ✏️ | Pruebas con **Claude Haiku 5.5** por API (`config.yaml > llm`, esfuerzo `medium`); elección final pendiente de confirmar con el profesor | Por API: rápido (plan 1-3 s, respuesta 10-15 s) y sigue bien las reglas (51/51 sin citas inventadas; corrige premisas falsas). Solo interpreta y redacta: no tiene acceso a web ni herramientas | Local con Ollama (`qwen2.5:7b`): sin coste, pero lento en este portátil sin GPU |
 | Abstención | Umbral de similitud + reglas del prompt + respuesta sin citas = abstención | Requisito prioritario del enunciado | Solo prompt (menos fiable) |
 | Fechas clave | JSON contrastado automáticamente; solo se indexan las verificadas citando la fuente | El contexto escrito por el equipo no es una fuente | — |
 
@@ -208,6 +208,7 @@ fidelidad y completitud (0-2) para puntuar a mano.
 
 | Fecha | Versión / cambio | Abstención correcta | Recall medio | Latencia media | Observaciones |
 |---|---|---|---|---|---|
+| 9-dic-2026 | Claude Haiku 5.5 + Qwen3-Embedding-0.6B (índice construido en GPU), sin reranker, umbral 0,45 | 50/51 | 0,92 | 16,9 s (máx. 39 s) | El único fallo (H23, informe del BPI de 2009) es un hueco del corpus: ese PDF no se pudo descargar y abstenerse es lo correcto. Las 4 trampas corrigen la premisa con evidencias. Parte del recall perdido era de la métrica (no casaba «chinese-economic-reform» con «Chinese economic reform»; corregido). Similitud máxima: 0,68-0,86 con respuesta y 0,52-0,67 en abstenciones con texto parecido → el umbral no puede separarlas y lo hace el LLM. Validación: 0 citas inventadas; 12/51 con avisos de cifras no literales (redondeos y cambios de escala como «billion» → «millones»; estos últimos ya se aceptan) |
 | ✏️ | | | | | |
 
 ## 7. Limitaciones conocidas ✏️
@@ -218,6 +219,13 @@ fidelidad y completitud (0-2) para puntuar a mano.
 - Las previsiones del FMI se marcan como tales, pero conviven en la misma serie que los datos observados.
 - La comprobación de cifras es literal: un redondeo del LLM genera un aviso aunque sea correcto.
 - El umbral de similitud se calibra empíricamente y puede producir abstenciones injustas o respuestas
-  con evidencia débil.
+  con evidencia débil. Con Qwen3-Embedding las preguntas sin respuesta pero con texto parecido
+  (0,52-0,67) se solapan con las que sí la tienen (desde 0,68): el umbral solo filtra lo claramente
+  ajeno y la abstención fina depende del LLM.
+- La validación comprueba que las citas existan y que las cifras estén en las evidencias, pero no
+  detecta que el LLM invierta el sentido de una frase (en una prueba, Haiku escribió que la OECE fue
+  sucesora de la OCDE, cuando es al revés). Por eso conviene revisar las respuestas de la demo.
+- Los modelos de Qwen vienen en bfloat16; en CPUs sin soporte nativo hay que cargarlos en float32
+  (`src/common.py > dtype_modelo`) o el cálculo es varias veces más lento.
 - PDF escaneados sin OCR no se pueden leer.
 - Wikipedia es una fuente secundaria: priorizad informes institucionales y artículos académicos.

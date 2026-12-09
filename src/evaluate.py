@@ -29,8 +29,10 @@ COLUMNAS = ["ID", "Pregunta", "Tipo", "Respuesta esperada", "Fuentes esperadas",
 def recall(esperadas: list[str], r) -> float | None:
     if not esperadas:
         return None
-    texto = " ".join(f"{e.referencia} {e.meta}" for e in r.evidencias).lower()
-    return round(sum(1 for x in esperadas if x.lower() in texto) / len(esperadas), 2)
+    def norm(t: str) -> str:  # «chinese-economic-reform.txt» y «Chinese economic reform» deben coincidir
+        return " ".join(t.lower().replace("-", " ").replace("_", " ").split())
+    texto = norm(" ".join(f"{e.referencia} {e.meta}" for e in r.evidencias))
+    return round(sum(1 for x in esperadas if norm(x) in texto) / len(esperadas), 2)
 
 
 def similitud_max(r) -> float | None:
