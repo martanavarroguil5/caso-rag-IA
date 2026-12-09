@@ -92,6 +92,25 @@ pdfs:
   - {archivo: cepal_problema_deuda.pdf, titulo: "El problema de la deuda: gestación, desarrollo, crisis y perspectivas", organismo: CEPAL, lang: es,
      url: "https://repositorio.cepal.org/server/api/core/bitstreams/3fd92d51-9900-4828-84a1-646897304f01/content"}
 
+  # ------------------------------------------------------------ Enron y España (añadidos el 2026-12-09)
+  # Conectan el caso Enron con la economía española. Comprobados a mano: los tres mencionan Enron.
+  # El Banco de España atribuye «en gran medida» a escándalos como Enron (2001) el impulso al buen
+  # gobierno corporativo y enumera las reformas españolas (Leyes 44/2002, 26/2003 y 62/2003,
+  # códigos Olivencia y Aldama). Los dos de la CNE documentan la actividad de Enron en España: la
+  # central de ciclo combinado de Arcos de la Frontera y su conflicto de acceso a la red de Enagás.
+  # No encontrado: el informe de competencia sobre la compra de Enron España Generación por
+  # Iberdrola (2002); la URL que da el buscador (cnmc.es/sites/default/files/15600_7.pdf) da 404.
+  - {archivo: bde_gobierno_corporativo_2004.pdf, titulo: "El gobierno corporativo de entidades emisoras de valores cotizados en mercados oficiales. Un resumen del informe anual del ejercicio 2004 (Estabilidad Financiera n.º 10)",
+     organismo: Banco de España, autor: "Paulino García Suárez", lang: es,
+     url: "https://repositorio.bde.es/bitstream/123456789/23063/1/05_Gobierno_corporativo.pdf",
+     descargar: false, fecha_descarga: 2026-12-09}   # el repositorio rechaza el User-Agent del script (400): descargado a mano
+  - {archivo: cne_enron_arcos_autorizacion_2000.pdf, titulo: "CNE: Informe sobre la propuesta de autorización a Enron España Generación de una central de ciclo combinado en Arcos de la Frontera (Cádiz)",
+     organismo: Comisión Nacional de Energía, fecha_publicacion: 2000-05, lang: es,
+     url: "https://www.cnmc.es/sites/default/files/1576817_8.pdf"}
+  - {archivo: cne_enron_enagas_conflicto_2001.pdf, titulo: "CNE: Resolución del conflicto de acceso a la red de transporte C.A.T.R. 2/2001 (Enron España Energía frente a Enagás)",
+     organismo: Comisión Nacional de Energía, fecha_publicacion: 2001-05, lang: es,
+     url: "https://cnmc.es/sites/default/files/1574234_9.pdf"}
+
   # ------------------------------------------------------------ Añadid aquí los vuestros
   # - archivo: mi_informe.pdf
   #   titulo: "..."

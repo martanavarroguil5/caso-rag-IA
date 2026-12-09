@@ -1,4 +1,15 @@
 {
+ "data/documentos/pdf/bde_gobierno_corporativo_2004.pdf": {
+  "title": "El gobierno corporativo de entidades emisoras de valores cotizados en mercados oficiales. Un resumen del informe anual del ejercicio 2004 (Estabilidad Financiera n.º 10)",
+  "url": "https://repositorio.bde.es/bitstream/123456789/23063/1/05_Gobierno_corporativo.pdf",
+  "lang": "es",
+  "editor": "Banco de España",
+  "autor": "Paulino García Suárez",
+  "tipo_fuente": "pdf",
+  "paginas": 22,
+  "fecha_descarga": "2026-12-09",
+  "formato": "pdf"
+ },
  "data/documentos/pdf/bde_ief_noviembre_2012.pdf": {
   "title": "Banco de España, Informe de Estabilidad Financiera, noviembre 2012",
   "url": "https://www.bde.es/f/webbde/Secciones/Publicaciones/InformesBoletinesRevistas/InformesEstabilidadFinancera/12/IEF_noviembre2012.pdf",
@@ -196,6 +207,28 @@
   "tipo_fuente": "pdf",
   "paginas": 80,
   "fecha_descarga": "2026-12-08T18:49:47",
+  "formato": "pdf"
+ },
+ "data/documentos/pdf/cne_enron_arcos_autorizacion_2000.pdf": {
+  "title": "CNE: Informe sobre la propuesta de autorización a Enron España Generación de una central de ciclo combinado en Arcos de la Frontera (Cádiz)",
+  "url": "https://www.cnmc.es/sites/default/files/1576817_8.pdf",
+  "lang": "es",
+  "editor": "Comisión Nacional de Energía",
+  "fecha_publicacion": "2000-05",
+  "tipo_fuente": "pdf",
+  "paginas": 10,
+  "fecha_descarga": "2026-12-09T18:49:45",
+  "formato": "pdf"
+ },
+ "data/documentos/pdf/cne_enron_enagas_conflicto_2001.pdf": {
+  "title": "CNE: Resolución del conflicto de acceso a la red de transporte C.A.T.R. 2/2001 (Enron España Energía frente a Enagás)",
+  "url": "https://cnmc.es/sites/default/files/1574234_9.pdf",
+  "lang": "es",
+  "editor": "Comisión Nacional de Energía",
+  "fecha_publicacion": "2001-05",
+  "tipo_fuente": "pdf",
+  "paginas": 47,
+  "fecha_descarga": "2026-12-09T18:49:46",
   "formato": "pdf"
  },
  "data/documentos/pdf/ecb_mb_2014_05_spreads.pdf": {

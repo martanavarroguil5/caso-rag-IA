@@ -21,6 +21,7 @@ import queue
 import re
 import sqlite3
 import threading
+from pathlib import Path
 
 from starlette.applications import Starlette
 from starlette.requests import Request
@@ -133,6 +134,53 @@ async def info(_: Request):
     })
 
 
+_fragmentos_cache: dict = {}
+
+
+def fragmentos_por_archivo() -> dict[str, int]:
+    """Fragmentos de cada archivo en chunks.jsonl (se relee solo si el archivo cambia)."""
+    path = DATA / "processed" / "chunks.jsonl"
+    try:
+        marca = path.stat().st_mtime
+    except OSError:
+        return {}
+    if _fragmentos_cache.get("marca") != marca:
+        cuenta: dict[str, int] = {}
+        with open(path, encoding="utf-8") as f:
+            for linea in f:
+                archivo = json.loads(linea)["metadata"].get("archivo", "")
+                cuenta[archivo] = cuenta.get(archivo, 0) + 1
+        _fragmentos_cache.update(marca=marca, cuenta=cuenta)
+    return _fragmentos_cache["cuenta"]
+
+
+async def fuentes(_: Request):
+    """Catálogo de lo incorporado: documentos (con URL y fecha de descarga) y series de SQLite."""
+    try:
+        inventario = json.loads((DATA / "inventario_fuentes.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        inventario = {}
+    frags = fragmentos_por_archivo()
+    documentos = [{
+        "archivo": k, "titulo": v.get("title") or Path(k).stem, "editor": v.get("editor"), "autor": v.get("autor"),
+        "tipo": v.get("tipo_fuente"), "lang": v.get("lang"), "url": v.get("url"), "paginas": v.get("paginas"),
+        "fecha_descarga": (v.get("fecha_descarga") or "")[:10], "fragmentos": frags.get(k, 0),
+    } for k, v in inventario.items() if k.startswith("data/documentos/")]
+    documentos.sort(key=lambda d: (d["tipo"] or "", (d["titulo"] or "").lower()))
+    series = []
+    con = series_engine.conexion()
+    for s in con.execute(
+            "SELECT s.serie_id, i.nombre indicador, f.nombre fuente, f.licencia, s.unidad, s.anio_base, s.frecuencia, "
+            "s.codigo_original, s.url_descarga, s.fecha_descarga, COUNT(o.valor) observaciones, "
+            "COUNT(DISTINCT o.ambito_id) ambitos, MIN(o.anio) desde, MAX(o.anio) hasta "
+            "FROM series s JOIN indicadores i USING(indicador_id) JOIN fuentes f USING(fuente_id) "
+            "LEFT JOIN observaciones o USING(serie_id) GROUP BY s.serie_id ORDER BY i.nombre, f.nombre"):
+        d = dict(s)
+        d["fecha_descarga"] = (d["fecha_descarga"] or "")[:10]
+        series.append(d)
+    return JSONResponse({"documentos": documentos, "series": series})
+
+
 async def preguntar(request: Request):
     cuerpo = await request.json()
     pregunta = str(cuerpo.get("pregunta", "")).strip()[:1000]
@@ -183,6 +231,7 @@ class SinCache(StaticFiles):
 app = Starlette(routes=[
     Route("/", inicio),
     Route("/api/info", info),
+    Route("/api/fuentes", fuentes),
     Route("/api/preguntar", preguntar, methods=["POST"]),
     Route("/api/exportar", exportar, methods=["POST"]),
     Mount("/static", SinCache(directory=WEB), name="static"),

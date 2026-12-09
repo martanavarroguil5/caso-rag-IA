@@ -355,3 +355,48 @@ body.con-panel .entrada { left: calc((100vw - var(--panel)) / 2); width: min(860
 .aviso-panel { margin: 0 0 14px; padding: 10px 12px; border-radius: 10px; font-size: 13px; line-height: 1.5;
   color: var(--texto-2); background: rgba(255, 122, 107, .08); border: 1px solid rgba(255, 122, 107, .3); }
 .abstencion small { max-width: 540px; line-height: 1.55; }
+
+/* ================================================================== página de fuentes */
+.pagina-fuentes { position: fixed; inset: 0; z-index: 60; display: grid; place-items: start center; overflow-y: auto;
+  padding: 40px 20px 60px; background: rgba(6, 9, 15, .82); backdrop-filter: blur(14px); animation: aparecer .3s ease; }
+.pagina-fuentes[hidden] { display: none; }
+.pf-marco { width: min(1080px, 100%); }
+.pf-cabecera { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; }
+.pf-cabecera h2 { font: 600 clamp(28px, 4vw, 40px)/1.1 var(--serif); margin: 6px 0 10px; color: var(--texto); }
+.pf-intro { color: var(--texto-2); max-width: 680px; margin: 0; line-height: 1.6; }
+.pf-cabecera .antetitulo { text-align: left; margin: 0; }
+.pf-resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 26px 0 22px; }
+.pf-cifra { padding: 14px 16px; border-radius: 14px; background: var(--vidrio); border: 1px solid var(--borde); }
+.pf-cifra b { display: block; font: 600 24px var(--mono); color: var(--texto); }
+.pf-cifra span { font-size: 12.5px; color: var(--texto-3); }
+.pf-cifra.oro b { color: var(--oro); }
+.pf-controles { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.pf-pestanas { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--vidrio); border: 1px solid var(--borde); }
+.pf-pestana { padding: 7px 16px; border-radius: 9px; border: 0; background: none; color: var(--texto-2); font: 500 13.5px var(--sans); cursor: pointer; }
+.pf-pestana.on { background: rgba(233, 185, 73, .16); color: var(--oro-2); }
+#pf-buscar { flex: 1; min-width: 220px; max-width: 420px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--borde);
+  background: rgba(0, 0, 0, .25); color: var(--texto); font: 14px var(--sans); outline: none; }
+#pf-buscar:focus { border-color: rgba(233, 185, 73, .5); }
+.pf-chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 18px; }
+.pf-chip { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--borde); background: var(--vidrio); color: var(--texto-2);
+  font: 12.5px var(--sans); cursor: pointer; transition: all .2s; }
+.pf-chip b { font-family: var(--mono); font-weight: 500; color: var(--texto-3); margin-left: 4px; }
+.pf-chip.on { border-color: rgba(79, 209, 197, .55); color: var(--turquesa); background: rgba(79, 209, 197, .1); }
+.pf-lista { display: grid; gap: 8px; }
+.pf-fila { display: grid; grid-template-columns: 34px 1fr auto; gap: 14px; align-items: center; padding: 12px 16px; border-radius: 12px;
+  background: var(--vidrio); border: 1px solid var(--borde); animation: subir .35s both; transition: border-color .2s; }
+.pf-fila:hover { border-color: rgba(233, 185, 73, .35); }
+.pf-ico { font-size: 20px; text-align: center; }
+.pf-fila h3 { margin: 0 0 3px; font: 500 14.5px/1.35 var(--sans); color: var(--texto); }
+.pf-meta { font-size: 12.5px; color: var(--texto-3); line-height: 1.5; }
+.pf-meta .nuevo { color: var(--ambar); }
+.pf-lado { text-align: right; font: 12px var(--mono); color: var(--texto-3); white-space: nowrap; }
+.pf-lado b { display: block; font-size: 15px; color: var(--texto-2); font-weight: 500; }
+.pf-lado a { color: var(--turquesa); text-decoration: none; font-family: var(--sans); font-size: 12.5px; }
+.pf-lado a:hover { text-decoration: underline; }
+.pf-mas { justify-self: center; margin-top: 8px; }
+@media (max-width: 720px) {
+  .pf-fila { grid-template-columns: 1fr; }
+  .pf-ico { display: none; }
+  .pf-lado { text-align: left; }
+}

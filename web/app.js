@@ -535,5 +535,95 @@ $("#exportar").addEventListener("click", async () => {
 });
 addEventListener("keydown", (e) => { if (e.key === "Escape") { ocultarCita(); document.body.classList.remove("panel-abierto"); } });
 
+/* ================================================================== página de fuentes */
+const TIPOS_DOC = {
+  pdf: ["📕", "Informes PDF"], wikipedia_en: ["🌐", "Wikipedia (inglés)"], wikipedia_es: ["🌐", "Wikipedia (español)"],
+  web_federalreservehistory: ["🏛", "Federal Reserve History"], prensa: ["📰", "Prensa histórica"], video: ["🎞", "Vídeos"],
+};
+const FRECUENCIA = { A: "anual", Q: "trimestral", M: "mensual" };
+const IDIOMA = { es: "español", en: "inglés" };
+const pf = { datos: null, vista: "documentos", filtro: null, texto: "" };
+
+async function abrirFuentes() {
+  const sec = $("#pagina-fuentes");
+  sec.hidden = false;
+  document.body.style.overflow = "hidden";
+  $("#pf-buscar").focus();
+  if (!pf.datos) {
+    try { pf.datos = await (await fetch("/api/fuentes")).json(); }
+    catch (e) { $("#pf-lista").replaceChildren(h("p", { class: "error" }, `No se pudieron cargar las fuentes: ${e.message}`)); return; }
+  }
+  pintarFuentes();
+}
+function cerrarFuentes() {
+  $("#pagina-fuentes").hidden = true;
+  document.body.style.overflow = "";
+}
+const tipoDoc = (t) => TIPOS_DOC[t] || ["📄", t || "otros"];
+
+function pintarFuentes() {
+  const { documentos: docs, series } = pf.datos;
+  const sumar = (xs, k) => xs.reduce((a, x) => a + (x[k] || 0), 0);
+  const cifra = (n, t, oro) => h("div", { class: `pf-cifra ${oro ? "oro" : ""}` }, h("b", {}, ENT.format(n)), h("span", {}, t));
+  $("#pf-resumen").replaceChildren(
+    cifra(docs.length, "documentos", true),
+    cifra(docs.filter((d) => d.tipo === "pdf").length, "informes en PDF"),
+    cifra(docs.filter((d) => (d.tipo || "").startsWith("wikipedia")).length, "artículos de Wikipedia"),
+    cifra(sumar(docs, "fragmentos"), "fragmentos indexados"),
+    cifra(series.length, "series estadísticas", true),
+    cifra(sumar(series, "observaciones"), "observaciones"));
+
+  $$(".pf-pestana").forEach((b) => b.classList.toggle("on", b.dataset.vista === pf.vista));
+  const esDocs = pf.vista === "documentos";
+  const items = esDocs ? docs : series;
+  const clave = esDocs ? (d) => d.tipo : (s) => s.fuente;
+  const grupos = new Map();
+  items.forEach((x) => grupos.set(clave(x), (grupos.get(clave(x)) || 0) + 1));
+  if (pf.filtro && !grupos.has(pf.filtro)) pf.filtro = null;
+  const chip = (valor, texto, n) => h("button", { class: `pf-chip ${pf.filtro === valor ? "on" : ""}`, type: "button",
+    onclick: () => { pf.filtro = valor; pintarFuentes(); } }, texto, h("b", {}, String(n)));
+  $("#pf-chips").replaceChildren(chip(null, "Todas", items.length),
+    ...[...grupos].sort((a, b) => b[1] - a[1]).map(([g, n]) => chip(g, esDocs ? tipoDoc(g)[1] : g.split(" – ")[0], n)));
+
+  const q = pf.texto.toLowerCase();
+  const visibles = items.filter((x) => (!pf.filtro || clave(x) === pf.filtro) &&
+    (!q || Object.values(x).some((v) => typeof v === "string" && v.toLowerCase().includes(q))));
+  const lista = $("#pf-lista");
+  lista.replaceChildren();
+  if (!visibles.length) { lista.append(h("p", { class: "vacio" }, "Ninguna fuente coincide con la búsqueda.")); return; }
+  visibles.forEach((x, k) => lista.append(esDocs ? filaDocumento(x, k) : filaSerie(x, k)));
+}
+
+function filaDocumento(d, k) {
+  const [ico, nombreTipo] = tipoDoc(d.tipo);
+  return h("div", { class: "pf-fila", style: `animation-delay:${Math.min(k * 12, 400)}ms` },
+    h("span", { class: "pf-ico" }, ico),
+    h("div", {}, h("h3", {}, d.titulo),
+      h("div", { class: "pf-meta" }, [d.editor || nombreTipo, d.autor, IDIOMA[d.lang] || d.lang, d.paginas && `${d.paginas} páginas`,
+        d.fecha_descarga && `descargado el ${d.fecha_descarga}`].filter(Boolean).join(" · "),
+        d.fragmentos ? null : h("span", { class: "nuevo" }, " · pendiente de indexar"))),
+    h("div", { class: "pf-lado" }, h("b", {}, ENT.format(d.fragmentos)), "fragmentos",
+      d.url ? h("div", {}, h("a", { href: d.url, target: "_blank", rel: "noopener noreferrer", title: d.url }, "origen ↗")) : null));
+}
+
+function filaSerie(s, k) {
+  return h("div", { class: "pf-fila", style: `animation-delay:${Math.min(k * 25, 400)}ms` },
+    h("span", { class: "pf-ico" }, "📈"),
+    h("div", {}, h("h3", {}, `${s.indicador} — ${s.fuente}`),
+      h("div", { class: "pf-meta" }, [s.unidad, FRECUENCIA[s.frecuencia] || s.frecuencia, s.anio_base && `año base ${s.anio_base}`,
+        s.codigo_original && `código ${s.codigo_original}`, s.licencia, s.fecha_descarga && `descargado el ${s.fecha_descarga}`]
+        .filter(Boolean).join(" · "))),
+    h("div", { class: "pf-lado" }, h("b", {}, `${s.desde ?? "…"}–${s.hasta ?? "…"}`),
+      `${ENT.format(s.observaciones)} obs · ${s.ambitos} ámbitos`,
+      s.url_descarga ? h("div", {}, h("a", { href: s.url_descarga, target: "_blank", rel: "noopener noreferrer", title: s.url_descarga }, "descarga ↗")) : null));
+}
+
+$("#ver-fuentes").addEventListener("click", abrirFuentes);
+$("#cerrar-fuentes").addEventListener("click", cerrarFuentes);
+$("#pagina-fuentes").addEventListener("click", (e) => { if (e.target.id === "pagina-fuentes") cerrarFuentes(); });
+$$(".pf-pestana").forEach((b) => b.addEventListener("click", () => { pf.vista = b.dataset.vista; pf.filtro = null; pintarFuentes(); }));
+$("#pf-buscar").addEventListener("input", (e) => { pf.texto = e.target.value.trim(); if (pf.datos) pintarFuentes(); });
+addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#pagina-fuentes").hidden) cerrarFuentes(); });
+
 cargarInfo();
 area.focus();
