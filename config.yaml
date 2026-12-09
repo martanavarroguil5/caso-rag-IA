@@ -59,7 +59,9 @@ recuperacion:
   # Similitud coseno mínima para considerar que hay evidencia documental.
   # Por debajo (y sin series) la app se abstiene sin llamar al LLM. Calíbralo con
   # python -m src.evaluate: demasiado alto = abstenciones injustas; bajo = respuestas flojas.
-  umbral_similitud: 0.45         # ⚠ calibrado a ojo para bge-m3: recalibrar con Qwen3-Embedding
+  # Primera prueba con Qwen3-Embedding (9-dic): preguntas del temario 0,66-0,86; pregunta ajena
+  # (receta de cocina) 0,34. 0,45 queda en medio; afinar con python -m src.evaluate.
+  umbral_similitud: 0.45
 
 # --------------------------------------------------------------------------- hechos contrastados
 hechos:

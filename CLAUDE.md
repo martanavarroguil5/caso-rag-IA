@@ -32,7 +32,8 @@ profesor con un ejemplo: https://github.com/UAX-VCMT-26-27/aa-case-03-economic-r
   `data/inventario_fuentes.json`. Series → `data/series/descargas/` → SQLite `data/economia.db`
   (`src/load_series.py`; modelo indicador → serie por fuente → observaciones).
 - Índices: `src/chunk.py` (fragmentos con procedencia) → `src/build_index.py` (Chroma + BM25,
-  embeddings `BAAI/bge-m3` multilingües).
+  embeddings `Qwen/Qwen3-Embedding-0.6B` multilingües; el índice se construye en un equipo con
+  GPU y se copia: `docs/indexar_en_gpu.md`).
 - Hechos contrastados: `src/hechos/` (frases con fecha o cifra → verificación de cita literal →
   agrupación entre fuentes → consenso/discrepancia → revisión humana en Excel → evidencia de
   contraste en la app). El extractor con LLM está **desactivado a propósito** hasta que el
