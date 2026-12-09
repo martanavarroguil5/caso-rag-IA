@@ -46,9 +46,12 @@ def similitud_max(r) -> float | None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--ids", nargs="*")
+    ap.add_argument("--archivo", default="eval/preguntas.yaml",
+                    help="batería YAML (p. ej. eval/preguntas_limite.yaml)")
     args = ap.parse_args()
 
-    preguntas = load_yaml(ROOT / "eval" / "preguntas.yaml")["preguntas"]
+    archivo = ROOT / args.archivo
+    preguntas = load_yaml(archivo)["preguntas"]
     if args.ids:
         preguntas = [p for p in preguntas if p["id"] in args.ids]
     asistente = Asistente()
@@ -71,7 +74,7 @@ def main() -> None:
         log.info("  -> abstención=%s (%s) recall=%s sim_max=%s %.1fs", r.abstencion, "ok" if ok else "MAL", rc,
                  similitud_max(r), r.latencias.get("total", 0))
 
-    path = escribir(filas, ROOT / "eval" / f"resultados_{datetime.now():%Y%m%d_%H%M}.xlsx", COLUMNAS)
+    path = escribir(filas, ROOT / "eval" / f"resultados{archivo.stem.removeprefix('preguntas')}_{datetime.now():%Y%m%d_%H%M}.xlsx", COLUMNAS)
     log.info("Abstención correcta: %d/%d · Recall medio de fuentes: %s",
              aciertos_abst, len(preguntas), round(sum(recalls) / len(recalls), 2) if recalls else "-")
     log.info("Resultados: %s", path)

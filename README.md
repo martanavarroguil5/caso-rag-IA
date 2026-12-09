@@ -107,6 +107,7 @@ En la terminal: `/evidencias` muestra todo lo recuperado, `/prompt` lo que se en
 ```powershell
 python -m pytest -q                # pruebas automáticas de cálculos y extracción (sin red ni LLM)
 python -m src.evaluate             # batería eval/preguntas.yaml -> eval/resultados_*.xlsx
+python -m src.evaluate --archivo eval/preguntas_limite.yaml   # 20 preguntas límite (falsas abstenciones)
 python -m src.export_excel 5       # últimas 5 respuestas -> entregables/respuestas_demo_*.xlsx
 python -m src.query "Bretton Woods" -k 5   # solo recuperación, para depurar
 ```

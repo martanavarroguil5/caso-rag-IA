@@ -221,9 +221,16 @@ de abstención y preguntas difíciles) y genera un Excel con:
 Recall de fuentes esperadas, abstención correcta, avisos, latencias y columnas de corrección,
 fidelidad y completitud (0-2) para puntuar a mano.
 
+`python -m src.evaluate --archivo eval/preguntas_limite.yaml` ejecuta 20 preguntas **límite**: todas
+tienen respuesta en las fuentes (comprobado antes en `chunks.jsonl` y `economia.db`), pero son del
+tipo que puede provocar una falsa abstención (cifras que solo están en textos, temas periféricos,
+carga política, hechos de 2023-2025, datos dentro de un PDF largo, texto + serie, redacción
+coloquial o en inglés). Abstenerse en ellas es un error.
+
 | Fecha | Versión / cambio | Abstención correcta | Recall medio | Latencia media | Observaciones |
 |---|---|---|---|---|---|
 | 9-dic-2026 | Claude Haiku 5.5 + Qwen3-Embedding-0.6B (índice construido en GPU), sin reranker, umbral 0,45 | 50/51 | 0,92 | 16,9 s (máx. 39 s) | El único fallo (H23, informe del BPI de 2009) es un hueco del corpus: ese PDF no se pudo descargar y abstenerse es lo correcto. Las 4 trampas corrigen la premisa con evidencias. Parte del recall perdido era de la métrica (no casaba «chinese-economic-reform» con «Chinese economic reform»; corregido). Similitud máxima: 0,68-0,86 con respuesta y 0,52-0,67 en abstenciones con texto parecido → el umbral no puede separarlas y lo hace el LLM. Validación: 0 citas inventadas; 12/51 con avisos de cifras no literales (redondeos y cambios de escala como «billion» → «millones»; estos últimos ya se aceptan) |
+| 9-dic-2026 | Igual, batería límite (`eval/preguntas_limite.yaml`) | 20/20 (ninguna falsa abstención) | 0,92 | 17,7 s | Todas dan el dato clave: petróleo ×4 en 1973-74, 1,0 % de la ONU para 2009 enterrado en un PDF de 687 fragmentos, pruebas de resistencia de 2012 del Banco de España, Argentina 1989 (texto) frente a 2023 (serie), Grecia −27,0 % calculado por el motor de series, y preguntas coloquiales o en inglés. Puntos débiles: en L02 (rublo, 1998) no recupera los artículos con el 34 % y el 60 % y responde con tipos de cambio y «dos tercios»; en L13 (Truss) es demasiado prudente con la causalidad. 4/20 con avisos de cifras (falsos positivos, p. ej. «se contraerá un 0,5 %» → «-0,5») |
 | ✏️ | | | | | |
 
 ## 7. Limitaciones conocidas ✏️

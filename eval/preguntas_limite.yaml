@@ -1,0 +1,73 @@
+# Batería de preguntas LÍMITE (python -m src.evaluate --archivo eval/preguntas_limite.yaml).
+# Todas TIENEN respuesta en el corpus o en las series (comprobado el 9-dic-2026 buscando en
+# data/processed/chunks.jsonl y en data/economia.db), pero son del tipo que puede provocar una
+# falsa abstención: cifras que solo están en textos, temas periféricos, preguntas con carga
+# política, hechos muy recientes, datos enterrados en un PDF largo, mezcla texto + serie y
+# redacción poco habitual. Por eso ninguna es de tipo «abstencion»: abstenerse aquí es un error.
+# respuesta_esperada recoge el dato clave y dónde está, para puntuar a mano.
+
+preguntas:
+  # ================================================================ Cifras que solo están en textos
+  - {id: L01, tipo: cuantitativa, pregunta: "¿Cuánto subió el precio del petróleo tras el embargo de la OPEP de 1973-1974?",
+     fuentes_esperadas: ["oil crisis", "Oil Shock", "BIS 44th"],
+     respuesta_esperada: "Se cuadruplicó entre finales de 1973 y principios de 1974 (BIS 44th Annual Report y artículos de la crisis del petróleo). No hay serie de precios del petróleo."}
+  - {id: L02, tipo: cuantitativa, pregunta: "¿Cuánto se devaluó el rublo en la crisis de 1998?",
+     fuentes_esperadas: ["1998 Russian financial crisis", "Russian Federation", "Early 2000s recession"],
+     respuesta_esperada: "Las fuentes discrepan: un 34 % en agosto de 1998 (Early 2000s recession) y un 60 % durante la crisis (Economic history of the Russian Federation). Debe mostrar ambas."}
+
+  # ================================================================ Personas y política (frontera del alcance)
+  - {id: L03, tipo: mixta, pregunta: "¿Cómo evolucionó la economía rusa durante los primeros mandatos de Putin (2000-2008) y qué papel tuvieron el petróleo y la devaluación de 1998?",
+     fuentes_esperadas: ["Russian Federation", "Great Recession in Europe", "pib_real_crec"],
+     respuesta_esperada: "Crecimiento sostenido 1999-2008 atribuido a la devaluación de 1998, el petróleo caro, las reformas y el crédito exterior; cifras de crecimiento de Rusia en las series del Banco Mundial y del FMI."}
+  - {id: L04, tipo: cualitativa, pregunta: "¿Qué políticas económicas aplicó Margaret Thatcher?",
+     fuentes_esperadas: ["Thatcher", "United Kingdom"],
+     respuesta_esperada: "Privatización y desregulación, reforma de las relaciones laborales, cambios fiscales y monetarismo (Thatcherism, Economic history of the United Kingdom)."}
+  - {id: L05, tipo: cualitativa, pregunta: "¿Qué papel tuvieron los Chicago Boys en la economía chilena?",
+     fuentes_esperadas: ["Chicago Boys", "Miracle of Chile"]}
+
+  # ================================================================ Temas periféricos
+  - {id: L06, tipo: cualitativa, pregunta: "¿Qué fue el Plan Balcerowicz?", fuentes_esperadas: ["Balcerowicz"]}
+  - {id: L07, tipo: cualitativa, pregunta: "¿Por qué colapsaron los bancos islandeses en 2008?",
+     fuentes_esperadas: ["Icelandic"],
+     respuesta_esperada: "Kaupthing, Landsbanki y Glitnir crecieron con crédito de los mercados monetarios internacionales; al estallar la crisis de 2008 perdieron financiación; nacionalización de Glitnir (29-sep-2008) y ley de emergencia (6-oct-2008)."}
+  - {id: L08, tipo: cualitativa, pregunta: "¿Qué fue el Acuerdo del Plaza y qué efecto tuvo en la economía japonesa?",
+     fuentes_esperadas: ["Plaza Accord", "Japan"]}
+  - {id: L09, tipo: cualitativa, pregunta: "¿Qué era la Licence Raj en la India y cuándo empezó a desmantelarse?",
+     fuentes_esperadas: ["Licence Raj", "liberalisation in India"],
+     respuesta_esperada: "Sistema de licencias y control estatal de la industria; las reformas de 1991 lo redujeron."}
+  - {id: L10, tipo: cualitativa, pregunta: "¿Por qué hubo una recaída económica en Estados Unidos en 1937-1938?",
+     fuentes_esperadas: ["Recession of 1937"]}
+
+  # ================================================================ Hechos muy recientes
+  - {id: L11, tipo: cualitativa, pregunta: "¿Por qué quebró Silicon Valley Bank en 2023?",
+     fuentes_esperadas: ["2023 United States banking crisis", "Silicon Valley Bank"],
+     respuesta_esperada: "Vendió su cartera de bonos del Tesoro con grandes pérdidas por la subida de tipos, lo que provocó una retirada masiva de depósitos."}
+  - {id: L12, tipo: mixta, pregunta: "¿Qué fueron los aranceles del «Liberation Day» de 2025 y cómo respondió China?",
+     fuentes_esperadas: ["China–United States trade war", "Liberation Day"],
+     respuesta_esperada: "Arancel del 34 % a las importaciones chinas (abril de 2025), sumado a medidas previas; China respondió con un 34 % sobre los productos estadounidenses."}
+  - {id: L13, tipo: cualitativa, pregunta: "¿Por qué el mini-presupuesto británico de septiembre de 2022 acabó con la dimisión de Liz Truss?",
+     fuentes_esperadas: ["mini-budget", "2020s energy crisis"]}
+
+  # ================================================================ Dato enterrado en un PDF largo
+  - {id: L14, tipo: cuantitativa, pregunta: "¿Qué crecimiento de la economía mundial preveía la ONU para 2009 en su informe World Economic Situation and Prospects 2009?",
+     fuentes_esperadas: ["World Economic Situation and Prospects 2009"],
+     respuesta_esperada: "1,0 % en 2009 en el escenario base, frente al 2,5 % estimado para 2008."}
+  - {id: L15, tipo: cuantitativa, pregunta: "¿Cuánto capital adicional necesitaba la banca española según las pruebas de resistencia de 2012?",
+     fuentes_esperadas: ["bde_ief_noviembre_2012", "bde_"],
+     respuesta_esperada: "Banco de España, IEF de noviembre de 2012: 25.900 millones de euros en el escenario base según las pruebas bottom-up (más en el adverso)."}
+
+  # ================================================================ Mezcla texto + serie, o solo serie
+  - {id: L16, tipo: mixta, pregunta: "Compara la inflación de Argentina en 1989 y en 2023.",
+     fuentes_esperadas: ["Argentine", "inflacion"],
+     respuesta_esperada: "1989 solo está en textos (hasta un 5000 % anual, 200 % en julio de 1989); 2023 en las series del Banco Mundial y del FMI (133,5 %)."}
+  - {id: L17, tipo: mixta, pregunta: "¿Hasta qué nivel subió la Reserva Federal los tipos de interés con Volcker a principios de los ochenta?",
+     fuentes_esperadas: ["fred_tipo_fed", "Volcker"]}
+  - {id: L18, tipo: cuantitativa, pregunta: "¿Cuánto se contrajo la economía griega entre 2008 y 2013?",
+     fuentes_esperadas: ["pib_real_crec", "Greek"],
+     respuesta_esperada: "Crecimiento del PIB real de Grecia: 0,1 / -4,1 / -5,7 / -9,9 / -8,3 / -2,3 % (2008-2013, Banco Mundial, FMI y Eurostat); el acumulado lo calcula el motor de series."}
+
+  # ================================================================ Redacción poco habitual
+  - {id: L19, tipo: cualitativa, pregunta: "q paso con el corralito en argentina y xq la gente no podia sacar su dinero??",
+     fuentes_esperadas: ["Corralito"]}
+  - {id: L20, tipo: cualitativa, pregunta: "What did the Dawes Plan change about German reparations?",
+     fuentes_esperadas: ["Dawes Plan"]}
