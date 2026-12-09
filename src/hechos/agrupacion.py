@@ -50,10 +50,10 @@ def embeddings(hechos: list[dict]) -> np.ndarray:
             cache = dict(zip(z["ids"].tolist(), z["vec"]))
     faltan = [h for h in hechos if h["hecho_id"] not in cache]
     if faltan:
-        from sentence_transformers import SentenceTransformer
+        from src.common import modelo_embeddings
 
         log.info("Calculando embeddings de %d hechos nuevos (%d en caché)...", len(faltan), len(cache))
-        modelo = SentenceTransformer(cfg["modelo"])
+        modelo = modelo_embeddings(cfg["modelo"])
         vec = modelo.encode([cfg.get("prefijo_documento", "") + h["cita"] for h in faltan],
                             batch_size=cfg.get("lote", 16), normalize_embeddings=True, show_progress_bar=True)
         cache.update(zip((h["hecho_id"] for h in faltan), vec))

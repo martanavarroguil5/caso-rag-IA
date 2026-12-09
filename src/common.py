@@ -44,6 +44,22 @@ log = logging.getLogger("rag")
 
 # ---------------------------------------------------------------- configuración
 
+def dtype_modelo():
+    """Precisión con la que cargar los modelos locales (embeddings y reranker).
+
+    Los pesos de Qwen3 vienen en bfloat16. En CPUs sin soporte nativo de bfloat16 (p. ej. un i5
+    de 11.ª generación) esa precisión se emula y el cálculo es muchísimo más lento: en CPU se fuerza
+    float32. En GPU NVIDIA, float16 (más rápido; vectores prácticamente idénticos)."""
+    import torch
+    return torch.float16 if torch.cuda.is_available() else torch.float32
+
+
+def modelo_embeddings(nombre: str):
+    """SentenceTransformer con la precisión adecuada al equipo (ver dtype_modelo)."""
+    from sentence_transformers import SentenceTransformer
+    return SentenceTransformer(nombre, model_kwargs={"dtype": dtype_modelo()})
+
+
 def load_env() -> None:
     try:
         from dotenv import load_dotenv

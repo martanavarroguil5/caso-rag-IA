@@ -35,7 +35,10 @@ class Reranker:
         self.cfg = cfg
         self.torch = torch
         self.tok = AutoTokenizer.from_pretrained(cfg["modelo"], padding_side="left")
-        self.modelo = AutoModelForCausalLM.from_pretrained(cfg["modelo"]).eval()
+        from src.common import dtype_modelo
+        self.modelo = AutoModelForCausalLM.from_pretrained(cfg["modelo"], dtype=dtype_modelo()).eval()
+        if torch.cuda.is_available():
+            self.modelo = self.modelo.to("cuda")
         self.id_si = self.tok.convert_tokens_to_ids("yes")
         self.id_no = self.tok.convert_tokens_to_ids("no")
         self.max_len = cfg.get("max_tokens", 1024)
@@ -54,8 +57,9 @@ class Reranker:
                            return_attention_mask=False, max_length=cuerpo_max)
             enc["input_ids"] = [self._pre + ids + self._suf for ids in enc["input_ids"]]
             enc = self.tok.pad(enc, padding=True, return_tensors="pt", max_length=self.max_len)
+            enc = {k: v.to(self.modelo.device) for k, v in enc.items()}
             with self.torch.no_grad():
-                logits = self.modelo(**enc).logits[:, -1, :]
+                logits = self.modelo(**enc).logits[:, -1, :].float()
             par = self.torch.stack([logits[:, self.id_no], logits[:, self.id_si]], dim=1)
             salida += self.torch.nn.functional.log_softmax(par, dim=1)[:, 1].exp().tolist()
         return salida

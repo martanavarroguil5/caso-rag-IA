@@ -141,6 +141,25 @@ def numeros(texto: str) -> set[float]:
     return {v for v in (canon(m.group(0)) for m in RE_NUM.finditer(sin_citas)) if v is not None}
 
 
+# «$13.3 billion» en la fuente se redacta en español como «13.300 millones»: es la misma cifra
+# con otra escala, no un cálculo. Se aceptan esas equivalencias (y solo esas) al validar.
+RE_ESCALA = re.compile(r"(\d[\d.,]*)\s*(?:(billion|bn|mil millones|millardos?)|(trillion|billones|billón))\b",
+                       re.IGNORECASE)
+
+
+def numeros_con_escala(texto: str) -> set[float]:
+    salida = numeros(texto)
+    for m in RE_ESCALA.finditer(re.sub(r"\[\d+\]", " ", texto)):
+        v = canon(m.group(1))
+        if v is None:
+            continue
+        if m.group(2):  # miles de millones -> millones
+            salida.add(round(v * 1_000, 2))
+        else:           # billones (10^12) -> miles de millones y millones
+            salida.update({round(v * 1_000, 2), round(v * 1_000_000, 2)})
+    return salida
+
+
 # ------------------------------------------------------------------ asistente
 
 class Asistente:
@@ -326,7 +345,7 @@ class Asistente:
             r.avisos.append("La respuesta del modelo no citaba ninguna evidencia: se sustituye por la abstención.")
             r.mensajes_llm[-1]["respuesta_descartada"] = texto
             return NO_EVIDENCIA, "total"
-        en_evidencias = numeros("\n".join(e.texto + " " + e.referencia for e in r.evidencias) + " " + r.pregunta)
+        en_evidencias = numeros_con_escala("\n".join(e.texto + " " + e.referencia for e in r.evidencias) + " " + r.pregunta)
         sospechosas = sorted(x for x in numeros(texto) - en_evidencias if abs(x) not in range(0, 11))
         if sospechosas:
             r.avisos.append("Cifras de la respuesta que no aparecen literalmente en las evidencias "

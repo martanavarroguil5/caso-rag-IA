@@ -22,7 +22,7 @@ from src.orchestrator import Asistente, formatear_fuentes
 
 COLUMNAS = ["ID", "Pregunta", "Tipo", "Respuesta esperada", "Fuentes esperadas", "Respuesta obtenida",
             "Fuentes citadas", "Recall fuentes esperadas", "Abstención", "Abstención correcta",
-            "Avisos", "Latencia total (s)", "Latencia LLM (s)", "Corrección (0-2)", "Fidelidad (0-2)",
+            "Avisos", "Similitud máx.", "Latencia total (s)", "Latencia LLM (s)", "Corrección (0-2)", "Fidelidad (0-2)",
             "Completitud (0-2)", "Observaciones"]
 
 
@@ -31,6 +31,14 @@ def recall(esperadas: list[str], r) -> float | None:
         return None
     texto = " ".join(f"{e.referencia} {e.meta}" for e in r.evidencias).lower()
     return round(sum(1 for x in esperadas if x.lower() in texto) / len(esperadas), 2)
+
+
+def similitud_max(r) -> float | None:
+    """Mayor similitud coseno pregunta-fragmento entre las evidencias (para calibrar el umbral).
+    None si no quedó ningún fragmento (todos por debajo del 80 % del umbral)."""
+    sims = [e.meta.get("similitud") for e in r.evidencias if e.tipo == "documento"]
+    sims = [s for s in sims if s is not None]
+    return round(max(sims), 3) if sims else None
 
 
 def main() -> None:
@@ -42,6 +50,7 @@ def main() -> None:
     if args.ids:
         preguntas = [p for p in preguntas if p["id"] in args.ids]
     asistente = Asistente()
+    _ = asistente.retriever  # carga los índices antes de medir latencias
     filas, aciertos_abst, recalls = [], 0, []
     for p in preguntas:
         log.info("%s  %s", p["id"], p["pregunta"])
@@ -56,9 +65,9 @@ def main() -> None:
         filas.append([p["id"], p["pregunta"], p["tipo"], p.get("respuesta_esperada", ""),
                       ", ".join(p.get("fuentes_esperadas") or []), r.texto, formatear_fuentes(r),
                       rc, r.abstencion, "Sí" if ok else "NO", "\n".join(r.avisos),
-                      r.latencias.get("total"), lat_llm, None, None, None, None])
-        log.info("  -> abstención=%s (%s) recall=%s %.1fs", r.abstencion, "ok" if ok else "MAL", rc,
-                 r.latencias.get("total", 0))
+                      similitud_max(r), r.latencias.get("total"), lat_llm, None, None, None, None])
+        log.info("  -> abstención=%s (%s) recall=%s sim_max=%s %.1fs", r.abstencion, "ok" if ok else "MAL", rc,
+                 similitud_max(r), r.latencias.get("total", 0))
 
     path = escribir(filas, ROOT / "eval" / f"resultados_{datetime.now():%Y%m%d_%H%M}.xlsx", COLUMNAS)
     log.info("Abstención correcta: %d/%d · Recall medio de fuentes: %s",
