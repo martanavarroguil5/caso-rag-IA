@@ -349,3 +349,9 @@ body.con-panel .entrada { left: calc((100vw - var(--panel)) / 2); width: min(860
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Abstención: explicación de lo recuperado y descartado */
+.abstencion .accion { margin-top: 14px; }
+.aviso-panel { margin: 0 0 14px; padding: 10px 12px; border-radius: 10px; font-size: 13px; line-height: 1.5;
+  color: var(--texto-2); background: rgba(255, 122, 107, .08); border: 1px solid rgba(255, 122, 107, .3); }
+.abstencion small { max-width: 540px; line-height: 1.55; }
