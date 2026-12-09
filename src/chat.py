@@ -36,6 +36,7 @@ def mostrar(r: Respuesta) -> None:
 def main() -> None:
     print("Cargando modelos e índices...")
     asistente = Asistente()
+    _ = asistente.retriever  # carga ya el modelo de embeddings e índices (si no, la 1.ª pregunta tarda ~30 s más)
     ultima: Respuesta | None = None
     if len(sys.argv) > 1:
         mostrar(asistente.responder(" ".join(sys.argv[1:])))
