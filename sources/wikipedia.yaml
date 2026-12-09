@@ -1,0 +1,340 @@
+# Artículos de Wikipedia a descargar (fuente secundaria: da cobertura amplia; las fuentes
+# institucionales y académicas en PDF dan solidez).
+# Si un título no existe o ha cambiado, el script lo avisa en el log y en entregables/diagnostico.md:
+# corrígelo aquí. Las redirecciones se resuelven solas.
+
+en:
+  articulos:
+    # ---------------------------------------------------------------- 1900-1918
+    - Panic of 1907
+    - Federal Reserve Act
+    - Federal Reserve
+    - Gold standard
+    - Economic history of World War I
+    - World War I reparations
+    # ---------------------------------------------------------------- Entreguerras
+    - Roaring Twenties
+    - Hyperinflation in the Weimar Republic
+    - German rentenmark
+    - Occupation of the Ruhr
+    - Dawes Plan
+    - Young Plan
+    - Wall Street Crash of 1929
+    - Great Depression
+    - Causes of the Great Depression
+    - Great Depression in the United States
+    - Great Depression in the United Kingdom
+    - Smoot–Hawley Tariff Act
+    - Creditanstalt
+    - Hoover Moratorium
+    - Beggar thy neighbour
+    - London Economic Conference
+    - Bank for International Settlements
+    - New Deal
+    - Emergency Banking Act of 1933
+    - Glass–Steagall legislation
+    - Federal Deposit Insurance Corporation
+    - Executive Order 6102
+    - Gold Reserve Act
+    - National Industrial Recovery Act of 1933
+    - Agricultural Adjustment Act
+    - Social Security Act
+    - Recession of 1937–1938
+    - The General Theory of Employment, Interest and Money
+    - John Maynard Keynes
+    - Keynesian economics
+    - Economy of Nazi Germany
+    - Mefo bills
+    - Economy of the Soviet Union
+    - New Economic Policy
+    - Five-year plans of the Soviet Union
+    - Collectivization in the Soviet Union
+    - Soviet-type economic planning
+    # ---------------------------------------------------------------- II Guerra Mundial y posguerra
+    - Economic history of World War II
+    - Lend-Lease
+    - Bretton Woods Conference
+    - Bretton Woods system
+    - Harry Dexter White
+    - International Monetary Fund
+    - World Bank
+    - General Agreement on Tariffs and Trade
+    - Morgenthau Plan
+    - Marshall Plan
+    - Organisation for European Economic Co-operation
+    - European Payments Union
+    - OECD
+    - Post–World War II economic expansion
+    - Trente Glorieuses
+    - Wirtschaftswunder
+    - Deutsche Mark
+    - Italian economic miracle
+    - Japanese economic miracle
+    - European Coal and Steel Community
+    - Treaty of Rome
+    - European Economic Community
+    - Triffin dilemma
+    - Eurodollar
+    - London Gold Pool
+    - Comecon
+    - Great Leap Forward
+    - Import substitution industrialization
+    - Dependency theory
+    - Economic Commission for Latin America and the Caribbean
+    - Raúl Prebisch
+    - Spanish miracle
+    - Brazilian economic miracle
+    - Miracle on the Han River
+    - Taiwan Miracle
+    - Four Asian Tigers
+    - Decolonization
+    # ---------------------------------------------------------------- Años 70
+    - Nixon shock
+    - Smithsonian Agreement
+    - Snake in the tunnel
+    - Jamaica Accords
+    - Floating exchange rate
+    - OPEC
+    - 1973 oil crisis
+    - 1979 oil crisis
+    - 1980s oil glut
+    - Petrodollar recycling
+    - Stagflation
+    # (8-dic-2026) 'Great Inflation' no existe en en.wikipedia; lo cubre el ensayo de Federal Reserve History (web.yaml)
+    - Phillips curve
+    - 1973–1975 recession
+    - 1976 IMF crisis
+    - Winter of Discontent
+    - Monetarism
+    - Milton Friedman
+    - Friedrich Hayek
+    - Chicago Boys
+    - Miracle of Chile
+    - Chinese economic reform
+    - Deng Xiaoping
+    - Special economic zones of China
+    - European Monetary System
+    # ---------------------------------------------------------------- Años 80
+    - Volcker shock
+    - Paul Volcker
+    - Early 1980s recession
+    - Early 1980s recession in the United States
+    - Reaganomics
+    - Supply-side economics
+    - Laffer curve
+    - Thatcherism
+    # (8-dic-2026) 'Privatisation in the United Kingdom' no existe; cubierto por Thatcherism
+    - Big Bang (financial markets)
+    - Latin American debt crisis
+    # (8-dic-2026) 'Lost decade (Latin America)' no existe; cubierto por Latin American debt crisis
+    - Baker Plan
+    - Brady Plan
+    - Structural adjustment
+    - Washington Consensus
+    - Plaza Accord
+    - Louvre Accord
+    - Black Monday (1987)
+    - Savings and loan crisis
+    - Japanese asset price bubble
+    - Lost Decades
+    - Single European Act
+    - Perestroika
+    # ---------------------------------------------------------------- Años 90
+    - Revolutions of 1989
+    - German reunification
+    - Treuhandanstalt
+    - Dissolution of the Soviet Union
+    - Shock therapy (economics)
+    - Balcerowicz Plan
+    - Loans for shares scheme
+    - Economy of Russia
+    - Maastricht Treaty
+    - Euro convergence criteria
+    - European Exchange Rate Mechanism
+    - Black Wednesday
+    # (8-dic-2026) '1992–1993 ERM crisis' no existe; cubierto por Black Wednesday
+    - Early 1990s recession
+    - Economic liberalisation in India
+    - License Raj
+    - North American Free Trade Agreement
+    - Mexican peso crisis
+    - Uruguay Round
+    - World Trade Organization
+    - Globalization
+    - 1997 Asian financial crisis
+    - 1998 Russian financial crisis
+    - Long-Term Capital Management
+    - Great Moderation
+    - Dot-com bubble
+    - Gramm–Leach–Bliley Act
+    - Commodity Futures Modernization Act of 2000
+    - Heavily indebted poor countries
+    # ---------------------------------------------------------------- 2000-2007
+    - Euro
+    - Eurozone
+    - European Central Bank
+    - Economic and Monetary Union of the European Union
+    - Stability and Growth Pact
+    - Early 2000s recession
+    - Enron scandal
+    - 1998–2002 Argentine great depression
+    - Corralito
+    - Argentine debt restructuring
+    - 2001 Turkish economic crisis
+    - China and the World Trade Organization
+    - China shock
+    - Doha Development Round
+    - BRICS
+    - Global imbalances
+    - 2000s commodities boom
+    - United States housing bubble
+    - Spanish property bubble
+    # ---------------------------------------------------------------- Crisis financiera 2007-2009
+    - Subprime mortgage crisis
+    - 2007–2008 financial crisis
+    - Causes of the Great Recession
+    - Northern Rock
+    - Bear Stearns
+    - Federal takeover of Fannie Mae and Freddie Mac
+    - Bankruptcy of Lehman Brothers
+    - American International Group
+    - Troubled Asset Relief Program
+    - Emergency Economic Stabilization Act of 2008
+    - American Recovery and Reinvestment Act of 2009
+    - 2008 G20 Washington summit
+    - Great Recession
+    - Great Recession in Europe
+    - 2008–2011 Icelandic financial crisis
+    - Quantitative easing
+    - Zero interest-rate policy
+    - Shadow banking system
+    - Securitization
+    - Collateralized debt obligation
+    - Credit default swap
+    - Too big to fail
+    - Dodd–Frank Wall Street Reform and Consumer Protection Act
+    - Basel III
+    # ---------------------------------------------------------------- Crisis del euro
+    - European debt crisis
+    - Greek government-debt crisis
+    - Post-2008 Irish economic downturn
+    - 2010–2014 Portuguese financial crisis
+    - 2008–2014 Spanish financial crisis
+    - 2012–2013 Cypriot financial crisis
+    - European Financial Stability Facility
+    - European Stability Mechanism
+    - Outright Monetary Transactions
+    - Austerity
+    - Banking union of the European Union
+    - Negative interest rate
+    # ---------------------------------------------------------------- 2013-2019
+    - Abenomics
+    - 2015–2016 Chinese stock market turbulence
+    - Belt and Road Initiative
+    - Secular stagnation
+    - Brexit
+    - Economic effects of Brexit
+    - China–United States trade war
+    - United States–Mexico–Canada Agreement
+    # ---------------------------------------------------------------- 2020-actualidad
+    - COVID-19 recession
+    - Economic impact of the COVID-19 pandemic
+    - CARES Act
+    - Paycheck Protection Program
+    - NextGenerationEU
+    - American Rescue Plan Act of 2021
+    - 2021–2023 global supply chain crisis
+    - 2021–2023 inflation surge
+    - 2021–2023 global energy crisis
+    - Economic impact of the Russian invasion of Ukraine
+    - International sanctions during the Russian invasion of Ukraine
+    - 2022 Russia–European Union gas dispute
+    - September 2022 United Kingdom mini-budget
+    - Inflation Reduction Act
+    - 2023 United States banking crisis
+    - Collapse of Silicon Valley Bank
+    - Acquisition of Credit Suisse by UBS
+    - Evergrande Group
+    - Tariffs in the second Trump administration
+    - Liberation Day tariffs
+    # ---------------------------------------------------------------- Conceptos
+    - Gross domestic product
+    - Real gross domestic product
+    - Inflation
+    - Hyperinflation
+    - Deflation
+    - Unemployment
+    - Recession
+    - Depression (economics)
+    - Business cycle
+    - Central bank
+    - Lender of last resort
+    - Monetary policy
+    - Fiscal policy
+    - Inflation targeting
+    - Bank run
+    - Moral hazard
+    - Sovereign default
+    - Currency crisis
+    - Fixed exchange rate system
+    - Balance of payments
+    - Purchasing power parity
+    - Protectionism
+    - Free trade
+    - Neoliberalism
+    - Financial crisis
+    - List of economic crises
+    - List of recessions in the United States
+    # ---------------------------------------------------------------- Historia económica por país
+    - Economic history of the United States
+    - Economic history of the United Kingdom
+    - Economic history of Germany
+    - Economic history of France
+    - Economic history of Italy
+    - Economic history of Spain
+    - Economic history of Japan
+    - Economic history of China (1949–present)
+    - Economic history of India
+    - Economic history of Russia
+    - Economic history of Argentina
+    - Economic history of Brazil
+    - Economic history of Mexico
+    - Economy of the European Union
+
+  # Opcional: descargar categorías enteras (puede traer cientos de artículos).
+  categorias: []
+  #  - nombre: "Financial crises"
+  #    profundidad: 1
+  #    max_paginas: 150
+
+es:
+  articulos:
+    - Historia económica de España
+    - Crac del 29
+    - Gran Depresión
+    # (8-dic-2026) 'Gran Depresión en España' no existe en es.wikipedia
+    - Economía de España durante el período de autarquía
+    - Plan de Estabilización de 1959
+    - Milagro económico español
+    - Planes de desarrollo
+    - Crisis del petróleo de 1973
+    - Pactos de la Moncloa
+    - Reconversión industrial en España
+    - Adhesión de España a las Comunidades Europeas
+    - Peseta
+    - Banco de España
+    - Crisis de la deuda latinoamericana
+    - Década perdida de América Latina
+    - Efecto tequila
+    - Corralito
+    - Industrialización por sustitución de importaciones
+    - Comisión Económica para América Latina y el Caribe
+    - Crisis financiera de 2008
+    - Burbuja inmobiliaria en España
+    - Crisis económica española (2008-2014)
+    - Rescate bancario español
+    - Crisis de la deuda soberana europea
+    - Prima de riesgo
+    - Reforma laboral española de 2012
+    - Pandemia de COVID-19 en España
+  categorias: []

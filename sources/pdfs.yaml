@@ -1,0 +1,101 @@
+# Informes en PDF (fuentes institucionales y académicas).
+#
+# - Con "url": python -m src.ingest_pdfs lo DESCARGA solo (si no existe ya) a
+#   data/documentos/pdf/<archivo> y anota la fecha de descarga.
+# - Sin "url" (o con descargar: false): descárgalo a mano a esa carpeta y anota aquí la URL
+#   de origen y la fecha_descarga (lo exige el enunciado).
+# - Si una URL falla (las webs cambian), el script lo avisa: busca el informe en la web del
+#   organismo y corrige la URL.
+#
+# Las URL se comprobaron una a una el 2026-12-08 (200 + %PDF); las que fallan llevan un comentario
+
+pdfs:
+  # ------------------------------------------------------------ BPI / BIS: informes anuales desde 1931
+  - {archivo: bis_ar1932_en.pdf, titulo: "BIS Second Annual Report (1931-1932)", organismo: BIS, fecha_publicacion: 1932-05, lang: en,
+     url: "https://www.bis.org/publ/arpdf/archive/ar1932_en.pdf"}   # URL no encontrada (2026-12-08): el BIS migró su web y el 2nd Annual Report no figura en bis.org/about/annual-report ni en el sitemap
+  - {archivo: bis_ar1933_en.pdf, titulo: "BIS Third Annual Report (1932-1933)", organismo: BIS, fecha_publicacion: 1933-05, lang: en,
+     url: "https://www.bis.org/publications/annual-report-1933.pdf"}
+  - {archivo: bis_ar1934_en.pdf, titulo: "BIS Fourth Annual Report (1933-1934)", organismo: BIS, fecha_publicacion: 1934-05, lang: en,
+     url: "https://www.bis.org/publications/annual-report-1934.pdf"}
+  - {archivo: bis_ar1937_en.pdf, titulo: "BIS Seventh Annual Report (1936-1937)", organismo: BIS, fecha_publicacion: 1937, lang: en,
+     url: "https://www.bis.org/publications/annual-report-1937.pdf"}
+  - {archivo: bis_ar1947_en.pdf, titulo: "BIS 17th Annual Report (1946-1947)", organismo: BIS, fecha_publicacion: 1947, lang: en,
+     url: "https://www.bis.org/publications/annual-report-1947.pdf"}
+  - {archivo: bis_ar1959_en.pdf, titulo: "BIS 29th Annual Report (1958-1959)", organismo: BIS, fecha_publicacion: 1959, lang: en,
+     url: "https://www.bis.org/publications/annual-report-1959.pdf"}
+  - {archivo: bis_ar1972_en.pdf, titulo: "BIS 42nd Annual Report (1971-1972)", organismo: BIS, fecha_publicacion: 1972, lang: en,
+     url: "https://www.bis.org/publications/annual-report-1972.pdf"}
+  - {archivo: bis_ar1974_en.pdf, titulo: "BIS 44th Annual Report (1973-1974)", organismo: BIS, fecha_publicacion: 1974, lang: en,
+     url: "https://www.bis.org/publications/annual-report-1974.pdf"}
+  - {archivo: bis_ar1980_en.pdf, titulo: "BIS 50th Annual Report (1979-1980)", organismo: BIS, fecha_publicacion: 1980, lang: en,
+     url: "https://www.bis.org/publications/annual-report-1980.pdf"}
+  - {archivo: bis_ar1983_en.pdf, titulo: "BIS 53rd Annual Report (1982-1983)", organismo: BIS, fecha_publicacion: 1983, lang: en,
+     url: "https://www.bis.org/publications/annual-report-1983.pdf"}
+  - {archivo: bis_ar1988_en.pdf, titulo: "BIS 58th Annual Report (1987-1988)", organismo: BIS, fecha_publicacion: 1988, lang: en,
+     url: "https://www.bis.org/publications/annual-report-1988.pdf"}
+  - {archivo: bis_ar1993_en.pdf, titulo: "BIS 63rd Annual Report (1992-1993)", organismo: BIS, fecha_publicacion: 1993, lang: en,
+     url: "https://www.bis.org/publications/annual-report-1993.pdf"}
+  - {archivo: bis_intro_1930_1945.pdf, titulo: "Introductory note on the Bank for International Settlements 1930-1945", organismo: BIS, fecha_publicacion: 1997-05, lang: en,
+     url: "https://www.bis.org/publ/bisp02a.pdf"}   # URL no encontrada (2026-12-08): 404 tras la migración de bis.org; publ/bisp02.htm redirige a la nota de prensa de 12-05-1997 sin PDF enlazado
+  - {archivo: bis_ar2009_en.pdf, titulo: "BIS 79th Annual Report 2008/09: Rescue, recovery, reform", organismo: BIS, fecha_publicacion: 2009-06, lang: en,
+     url: "https://www.bis.org/publ/arpdf/ar2009e.pdf"}   # URL no encontrada (2026-12-08): devuelve HTML; /publications/annual-report-2009.pdf es solo el capítulo de organización (pp. 141-242), no el informe económico
+
+  # ------------------------------------------------------------ FMI: World Economic Outlook
+  - {archivo: imf_weo_2008_oct.pdf, titulo: "IMF World Economic Outlook, October 2008: Financial Stress, Downturns, and Recoveries", organismo: FMI, fecha_publicacion: 2008-10, lang: en,
+     url: "https://www.imf.org/-/media/websites/imf/imported-full-text-pdf/external/pubs/ft/weo/2008/02/pdf/_text.pdf"}   # bloquea descarga automática: descargar a mano
+  - {archivo: imf_weo_2009_apr.pdf, titulo: "IMF World Economic Outlook, April 2009: Crisis and Recovery", organismo: FMI, fecha_publicacion: 2009-04, lang: en,
+     url: "https://www.imf.org/-/media/websites/imf/imported-full-text-pdf/external/pubs/ft/weo/2009/01/pdf/_text.pdf"}   # bloquea descarga automática: descargar a mano
+  - {archivo: imf_weo_2020_oct.pdf, titulo: "IMF World Economic Outlook, October 2020: A Long and Difficult Ascent", organismo: FMI, fecha_publicacion: 2020-10, lang: en,
+     url: "https://www.imf.org/-/media/files/publications/weo/2020/october/english/text.pdf"}
+
+  # ------------------------------------------------------------ ONU (DESA)
+  - {archivo: un_wesp_2009.pdf, titulo: "World Economic Situation and Prospects 2009", organismo: ONU DESA, fecha_publicacion: 2009-01, lang: en,
+     url: "https://desapublications.un.org/file/515/download"}
+  - {archivo: un_wesp_2010.pdf, titulo: "World Economic Situation and Prospects 2010", organismo: ONU DESA, fecha_publicacion: 2010-01, lang: en,
+     url: "https://desapublications.un.org/file/516/download"}
+  - {archivo: un_wesp_2005_2009_review.pdf, titulo: "World Economic Situation and Prospects 2005-2009: On the Global Financial and Economic Crisis", organismo: ONU DESA, fecha_publicacion: 2009, lang: en,
+     url: "https://www.un.org/en/development/desa/policy/wesp/wesp_archive/2009_2005wesp_review.pdf"}   # URL no encontrada (2026-12-08): el archivo antiguo de un.org da 404 y no aparece en desapublications.un.org; policy.desa.un.org responde 403
+
+  # ------------------------------------------------------------ Banco Mundial y NBER
+  - {archivo: wb_east_asian_miracle_1993.pdf, titulo: "The East Asian Miracle: Economic Growth and Public Policy (World Bank Policy Research Report)", organismo: Banco Mundial, fecha_publicacion: 1993-09, lang: en,
+     url: "https://documents1.worldbank.org/curated/en/975081468244550798/pdf/multi-page.pdf"}
+  - {archivo: nber_page_1994_east_asian_miracle.pdf, titulo: "The East Asian Miracle: Four Lessons for Development Policy (NBER Macroeconomics Annual 1994)", organismo: NBER, autor: John Page, fecha_publicacion: 1994, lang: en,
+     url: "https://www.nber.org/system/files/chapters/c11011/c11011.pdf"}   # URL no encontrada (2026-12-08): la URL oficial es correcta, pero nber.org responde 502/504 (caída temporal); reintentar
+
+  # ------------------------------------------------------------ BCE
+  - {archivo: ecb_op109_2010.pdf, titulo: "ECB Occasional Paper No 109 (2010)", organismo: BCE, fecha_publicacion: 2010, lang: en,
+     url: "https://www.ecb.europa.eu/pub/pdf/scpops/ecbocp109.pdf"}
+  - {archivo: ecb_op144_2013.pdf, titulo: "The mutating euro area crisis: is the balance between sceptics and advocates shifting? (ECB OP 144)", organismo: BCE, autor: Francesco Paolo Mongelli, fecha_publicacion: 2013-02, lang: en,
+     url: "https://www.ecb.europa.eu/pub/pdf/scpops/ecbocp144.pdf"}
+  - {archivo: ecb_op173_2016.pdf, titulo: "Safeguarding the euro as a currency beyond the state (ECB OP 173)", organismo: BCE, autor: Ad van Riet, fecha_publicacion: 2016-05, lang: en,
+     url: "https://www.ecb.europa.eu/pub/pdf/scpops/ecbop173.en.pdf"}
+  - {archivo: ecb_mb_2014_05_spreads.pdf, titulo: "The determinants of euro area sovereign bond yield spreads during the crisis (ECB Monthly Bulletin, May 2014)", organismo: BCE, fecha_publicacion: 2014-05, lang: en,
+     url: "https://www.ecb.europa.eu/pub/pdf/other/art1_mb201405en_pp67-83en.pdf"}
+
+  # ------------------------------------------------------------ Banco de España (español)
+  - {archivo: bde_informe_anual_2012.pdf, titulo: "Banco de España, Informe Anual 2012", organismo: Banco de España, fecha_publicacion: 2013-05, lang: es,
+     url: "https://ddd.uab.cat/pub/infanu/47244/iaBANESPa2012ispa.pdf"}
+  - {archivo: bde_ief_noviembre_2012.pdf, titulo: "Banco de España, Informe de Estabilidad Financiera, noviembre 2012", organismo: Banco de España, fecha_publicacion: 2012-11, lang: es,
+     url: "https://www.bde.es/f/webbde/Secciones/Publicaciones/InformesBoletinesRevistas/InformesEstabilidadFinancera/12/IEF_noviembre2012.pdf"}
+  - {archivo: bde_informe_anual_2011_cap6.pdf, titulo: "Banco de España, Informe Anual 2011, cap. 6: La evolución financiera en España", organismo: Banco de España, fecha_publicacion: 2012, lang: es,
+     url: "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesAnuales/InformesAnuales/11/Fich/cap6.pdf"}
+  - {archivo: bde_discurso_linde_2013.pdf, titulo: "Discurso de presentación del Informe Anual 2012 (Luis M. Linde)", organismo: Banco de España, fecha_publicacion: 2013-05, lang: es,
+     url: "https://repositorio.bde.es/bitstream/123456789/22362/1/IIPP-2013-009.pdf"}   # bloquea descarga automática: descargar a mano
+
+  # ------------------------------------------------------------ CEPAL (español)
+  - {archivo: cepal_crisis_deuda_perspectiva_historica_2014.pdf, titulo: "La crisis latinoamericana de la deuda desde la perspectiva histórica", organismo: CEPAL, autor: "Ocampo, Stallings, Bustillo, Velloso, Frenkel", fecha_publicacion: 2014-05, lang: es,
+     url: "https://repositorio.cepal.org/bitstream/handle/11362/37070/S20131019_es.pdf"}
+  - {archivo: cepal_evolucion_deuda_externa_1988.pdf, titulo: "La evolución del problema de la deuda externa en América Latina y el Caribe (Estudios e Informes de la CEPAL 72)", organismo: CEPAL, fecha_publicacion: 1988-09, lang: es,
+     url: "https://repositorio.cepal.org/server/api/core/bitstreams/d9bdfbc7-2ac6-42d0-b266-b3fb30604028/content"}
+  - {archivo: cepal_proceso_ajuste_1981_1986.pdf, titulo: "El proceso de ajuste en América Latina 1981-1986", organismo: CEPAL, autor: "Bianchi, Devlin, Ramos", fecha_publicacion: 1986, lang: es,
+     url: "https://repositorio.cepal.org/server/api/core/bitstreams/8afb4109-b590-40d2-8b41-731ce6a2ec75/content"}
+  - {archivo: cepal_problema_deuda.pdf, titulo: "El problema de la deuda: gestación, desarrollo, crisis y perspectivas", organismo: CEPAL, lang: es,
+     url: "https://repositorio.cepal.org/server/api/core/bitstreams/3fd92d51-9900-4828-84a1-646897304f01/content"}
+
+  # ------------------------------------------------------------ Añadid aquí los vuestros
+  # - archivo: mi_informe.pdf
+  #   titulo: "..."
+  #   organismo: ...
+  #   url: https://...          (o sin url si lo habéis descargado a mano)
+  #   fecha_descarga: 2026-12-06 (solo si lo descargáis a mano)
+  #   lang: es

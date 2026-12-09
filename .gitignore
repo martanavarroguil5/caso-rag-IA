@@ -1,0 +1,20 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+logs/
+
+# Índice vectorial y BM25: se regeneran con build_index (el vectorial se pasa a mano, pesa demasiado para git)
+data/chroma/
+data/processed/bm25.pkl
+# data/processed/chunks.jsonl SÍ se sube: es la entrada de build_index y permite indexar en otro equipo
+# (p. ej. con GPU) con los mismos identificadores de fragmento.
+
+# Descargas pesadas o regenerables
+data/documentos/pdf/*.pdf
+data/series/descargas/maddison/*.xlsx
+data/economia.db
+data/hechos/embeddings.npz
+
+# Copia antigua del kit de partida que quedó anidada al descomprimir (no es el proyecto)
+/rag-historia-economica/

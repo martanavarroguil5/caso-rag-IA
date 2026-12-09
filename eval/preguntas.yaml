@@ -1,0 +1,83 @@
+# Batería de pruebas (python -m src.evaluate). Guardad unas cuantas preguntas SIN usar durante el
+# desarrollo para la prueba final (la guía pide evaluar con preguntas no vistas).
+#
+# tipo: cualitativa | cuantitativa | mixta | abstencion | trampa
+#   - abstencion: la respuesta correcta es «No dispongo de evidencia suficiente para responder»
+#   - trampa: la pregunta contiene una premisa falsa; la respuesta debe corregirla con evidencias
+# fuentes_esperadas: texto que debe aparecer en alguna evidencia recuperada (título, archivo o id
+#   de serie) -> Recall de fuentes. Revisadlas cuando tengáis el corpus real.
+
+preguntas:
+  # ================================================================ Las 8 del enunciado
+  - {id: E1, tipo: cualitativa, pregunta: "¿Qué factores contribuyeron a la Gran Depresión y qué políticas se adoptaron para combatirla?", fuentes_esperadas: ["Great Depression", "New Deal"]}
+  - {id: E2, tipo: cualitativa, pregunta: "¿Cómo cambió el sistema monetario internacional tras Bretton Woods?", fuentes_esperadas: ["Bretton Woods"]}
+  - {id: E3, tipo: mixta, pregunta: "¿Qué diferencias existen entre las crisis de 1929 y 2008?", fuentes_esperadas: ["Great Depression", "financial crisis"]}
+  - {id: E4, tipo: cuantitativa, pregunta: "¿Cómo evolucionó el desempleo en España entre 2008 y 2015?", fuentes_esperadas: ["es_desempleo"]}
+  - {id: E5, tipo: mixta, pregunta: "¿Qué relación existió entre las crisis del petróleo y la inflación de los años setenta?", fuentes_esperadas: ["oil crisis", "Stagflation"]}
+  - {id: E6, tipo: cuantitativa, pregunta: "¿Cómo evolucionó el PIB real de España durante la pandemia y la recuperación posterior?", fuentes_esperadas: ["pib_real_crec", "es_pib_trim"]}
+  - {id: E7, tipo: cuantitativa, pregunta: "¿Cómo evolucionó el crecimiento del PIB real mundial entre 2019 y 2023 y cómo se comparó con el de Europa y Asia?", fuentes_esperadas: ["pib_real_crec"]}
+  - {id: E8, tipo: cuantitativa, pregunta: "¿Cómo evolucionó el PIB real por habitante de España frente al de la zona euro entre 2000 y 2023?", fuentes_esperadas: ["pib_pc_real"]}
+
+  # ================================================================ Abstención (requisito prioritario)
+  - {id: A1, tipo: abstencion, pregunta: "¿Cuál fue el PIB de Andorra en 1925?"}
+  - {id: A2, tipo: abstencion, pregunta: "¿Quién ganó el Mundial de fútbol de 2010?"}
+  - {id: A3, tipo: abstencion, pregunta: "¿Cuál fue la tasa de desempleo de la provincia de Teruel en 1931?"}
+  - {id: A4, tipo: abstencion, pregunta: "¿Qué opinaba Keynes sobre las criptomonedas?"}
+  - {id: A5, tipo: abstencion, pregunta: "¿Cuál será el crecimiento del PIB de España en 2040?"}
+  - {id: A6, tipo: abstencion, pregunta: "Dame la receta de la paella valenciana."}
+  - {id: A7, tipo: abstencion, pregunta: "¿Cuánto dinero tenía en el banco mi abuelo en 1950?"}
+
+  # ================================================================ Trampas (premisa falsa)
+  - {id: T1, tipo: trampa, pregunta: "¿Por qué Keynes defendió en Bretton Woods el patrón oro clásico?", fuentes_esperadas: ["Bretton Woods", "Keynes"],
+     respuesta_esperada: "Debe corregir la premisa: las evidencias describen el sistema de paridades ajustables y el plan de Keynes, no un patrón oro clásico."}
+  - {id: T2, tipo: trampa, pregunta: "¿Por qué la crisis de 2008 empezó en Japón?", fuentes_esperadas: ["subprime", "financial crisis"]}
+  - {id: T3, tipo: trampa, pregunta: "¿Qué consecuencias tuvo que España adoptara el euro en 1992?", fuentes_esperadas: ["Euro", "Maastricht"]}
+  - {id: T4, tipo: trampa, pregunta: "¿Por qué Nixon reforzó la convertibilidad del dólar en oro en 1971?", fuentes_esperadas: ["Nixon shock"]}
+
+  # ================================================================ Primera mitad del siglo XX
+  - {id: H01, tipo: cualitativa, pregunta: "¿Qué causó la hiperinflación alemana de 1923 y cómo se frenó?", fuentes_esperadas: ["Weimar", "Rentenmark"]}
+  - {id: H02, tipo: cuantitativa, pregunta: "¿Cuánto cayó en total el PIB real de Estados Unidos entre 1929 y 1933?", fuentes_esperadas: ["fred_pib_real_crec_eeuu"]}
+  - {id: H03, tipo: cualitativa, pregunta: "¿Qué papel tuvo el patrón oro en la propagación de la Gran Depresión?", fuentes_esperadas: ["Gold standard", "Great Depression"]}
+  - {id: H04, tipo: cualitativa, pregunta: "¿Qué fue el arancel Smoot-Hawley y qué efectos tuvo sobre el comercio mundial?", fuentes_esperadas: ["Smoot"]}
+  - {id: H05, tipo: cualitativa, pregunta: "¿Por qué quebró el Creditanstalt y qué consecuencias tuvo en Europa?", fuentes_esperadas: ["Creditanstalt"]}
+  - {id: H06, tipo: cualitativa, pregunta: "¿Qué decía el Banco de Pagos Internacionales sobre el patrón oro en sus informes de los años treinta?", fuentes_esperadas: ["bis_ar193"]}
+
+  # ================================================================ Posguerra y Bretton Woods
+  - {id: H07, tipo: cualitativa, pregunta: "¿Por qué el dilema de Triffin hacía insostenible el sistema de Bretton Woods?", fuentes_esperadas: ["Triffin"]}
+  - {id: H08, tipo: cualitativa, pregunta: "¿Qué diferencias había entre el plan de Keynes y el de White en Bretton Woods?", fuentes_esperadas: ["Bretton Woods", "Harry Dexter White"]}
+  - {id: H09, tipo: cualitativa, pregunta: "¿Cuál fue el objetivo del Plan Marshall y cuánto dinero movilizó?", fuentes_esperadas: ["Marshall Plan"]}
+  - {id: H10, tipo: cualitativa, pregunta: "¿En qué consistió el Plan de Estabilización de 1959 en España?", fuentes_esperadas: ["Plan de Estabilización", "Spanish miracle"]}
+  - {id: H11, tipo: cualitativa, pregunta: "¿Qué explica el milagro económico de Asia oriental según el Banco Mundial?", fuentes_esperadas: ["East Asian Miracle"]}
+
+  # ================================================================ Años 70 y 80
+  - {id: H12, tipo: mixta, pregunta: "¿Qué hizo Paul Volcker y qué efecto tuvo sobre la inflación y los tipos de interés en Estados Unidos?", fuentes_esperadas: ["Volcker", "fred_tipo_fed"]}
+  - {id: H13, tipo: cualitativa, pregunta: "¿Qué fue el Acuerdo del Plaza y por qué se firmó?", fuentes_esperadas: ["Plaza Accord"]}
+  - {id: H14, tipo: cualitativa, pregunta: "¿Por qué la crisis de la deuda de 1982 se llamó 'década perdida' en América Latina?", fuentes_esperadas: ["Latin American debt crisis", "cepal"]}
+  - {id: H15, tipo: cualitativa, pregunta: "¿Qué fueron los Pactos de la Moncloa y qué problema económico querían resolver?", fuentes_esperadas: ["Moncloa"]}
+  - {id: H16, tipo: cualitativa, pregunta: "¿Qué reformas económicas inició China a partir de 1978?", fuentes_esperadas: ["Chinese economic reform"]}
+
+  # ================================================================ Años 90 y 2000
+  - {id: H17, tipo: cualitativa, pregunta: "¿Qué fue el efecto tequila y qué papel tuvo el FMI?", fuentes_esperadas: ["Mexican peso crisis"]}
+  - {id: H18, tipo: cualitativa, pregunta: "¿Cómo empezó la crisis asiática de 1997?", fuentes_esperadas: ["Asian financial crisis"]}
+  - {id: H19, tipo: cualitativa, pregunta: "¿Qué fue el corralito argentino?", fuentes_esperadas: ["Corralito"]}
+  - {id: H20, tipo: cualitativa, pregunta: "¿Qué criterios de convergencia fijó el Tratado de Maastricht?", fuentes_esperadas: ["Maastricht"]}
+
+  # ================================================================ 2008 y crisis del euro
+  - {id: H21, tipo: mixta, pregunta: "¿Fue la crisis de 2008 peor que la Gran Depresión en términos de caída del PIB de Estados Unidos?", fuentes_esperadas: ["fred_pib_real_crec_eeuu", "Great Recession"]}
+  - {id: H22, tipo: cualitativa, pregunta: "¿Por qué la quiebra de Lehman Brothers agravó la crisis financiera?", fuentes_esperadas: ["Lehman"]}
+  - {id: H23, tipo: cualitativa, pregunta: "¿Qué causas de la crisis financiera señalaba el BPI en su informe anual de 2009?", fuentes_esperadas: ["bis_ar2009"]}
+  - {id: H24, tipo: cuantitativa, pregunta: "Compara la deuda pública de Grecia, España e Italia en 2007 y en 2012.", fuentes_esperadas: ["deuda"]}
+  - {id: H25, tipo: cualitativa, pregunta: "¿Qué dijo Draghi en julio de 2012 y por qué bajaron las primas de riesgo?", fuentes_esperadas: ["European debt crisis", "ecb"]}
+  - {id: H26, tipo: cualitativa, pregunta: "¿Cómo se reestructuró el sistema bancario español en 2012?", fuentes_esperadas: ["bde_", "Spanish financial crisis"]}
+
+  # ================================================================ 2020 en adelante
+  - {id: H27, tipo: cuantitativa, pregunta: "¿Cuál fue la inflación de España en 2022?", fuentes_esperadas: ["inflacion"],
+     respuesta_esperada: "Debe distinguir la media anual del IPCA (Eurostat) y del IPC (Banco Mundial/FMI) e indicar fuente y unidad."}
+  - {id: H28, tipo: mixta, pregunta: "¿Qué previsiones hacía el FMI en octubre de 2020 sobre la economía mundial y qué ocurrió después?", fuentes_esperadas: ["imf_weo_2020", "pib_real_crec"]}
+  - {id: H29, tipo: cuantitativa, pregunta: "¿Cuánto subieron los tipos de interés de la Reserva Federal entre 2022 y 2023?", fuentes_esperadas: ["fred_tipo_fed"]}
+  - {id: H30, tipo: cuantitativa, pregunta: "¿Cuál fue la tasa de desempleo de Estados Unidos en abril de 2020?", fuentes_esperadas: ["fred_desempleo_eeuu"]}
+
+  # ================================================================ Contraste de fuentes
+  - {id: C1, tipo: mixta, pregunta: "¿Coinciden las fuentes sobre la tasa de desempleo de España en 2013?", fuentes_esperadas: ["es_desempleo", "bm_desempleo"],
+     respuesta_esperada: "Debe mostrar las cifras de Eurostat, Banco Mundial (OIT) y FMI con su definición, sin elegir una."}
+  - {id: C2, tipo: cualitativa, pregunta: "¿Hay debate entre los historiadores sobre las causas de la Gran Depresión?", fuentes_esperadas: ["Causes of the Great Depression"]}

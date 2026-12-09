@@ -1,0 +1,33 @@
+# Python 3.10 o superior
+
+# Núcleo
+requests>=2.31
+pyyaml>=6.0
+python-dotenv>=1.0
+tqdm>=4.66
+pandas>=2.1
+
+# Lectura de formatos (PDF, Excel, HTML)
+pypdf>=4.0
+openpyxl>=3.1
+beautifulsoup4>=4.12
+
+# Índice vectorial y búsqueda
+chromadb>=0.5
+sentence-transformers>=3.0
+rank-bm25>=0.2.2
+
+# LLM por API (solo si config.yaml > llm > proveedor es anthropic)
+anthropic>=1.0
+
+# Interfaz web
+streamlit>=1.36
+
+# Pruebas
+pytest>=8.0
+
+# Ingesta de vídeos (solo para descargar transcripciones)
+youtube-transcript-api>=0.6
+yt-dlp>=2024.1.1
+# Opcional: transcribir vídeos SIN subtítulos (necesita ffmpeg instalado)
+# faster-whisper
