@@ -164,7 +164,7 @@ async def fuentes(_: Request):
     documentos = [{
         "archivo": k, "titulo": v.get("title") or Path(k).stem, "editor": v.get("editor"), "autor": v.get("autor"),
         "tipo": v.get("tipo_fuente"), "lang": v.get("lang"), "url": v.get("url"), "paginas": v.get("paginas"),
-        "fecha_descarga": (v.get("fecha_descarga") or "")[:10], "fragmentos": frags.get(k, 0),
+        "fecha_publicacion": str(v.get("fecha_publicacion") or "")[:10], "fecha_descarga": (v.get("fecha_descarga") or "")[:10], "fragmentos": frags.get(k, 0),
     } for k, v in inventario.items() if k.startswith("data/documentos/")]
     documentos.sort(key=lambda d: (d["tipo"] or "", (d["titulo"] or "").lower()))
     series = []

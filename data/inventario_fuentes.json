@@ -8,7 +8,8 @@
   "tipo_fuente": "pdf",
   "paginas": 22,
   "fecha_descarga": "2026-12-09",
-  "formato": "pdf"
+  "formato": "pdf",
+  "fecha_publicacion": "2006"
  },
  "data/documentos/pdf/bde_ief_noviembre_2012.pdf": {
   "title": "Banco de España, Informe de Estabilidad Financiera, noviembre 2012",
@@ -195,7 +196,8 @@
   "tipo_fuente": "pdf",
   "paginas": 60,
   "fecha_descarga": "2026-12-08T18:49:51",
-  "formato": "pdf"
+  "formato": "pdf",
+  "fecha_publicacion": "1986-03"
  },
  "data/documentos/pdf/cepal_proceso_ajuste_1981_1986.pdf": {
   "title": "El proceso de ajuste en América Latina 1981-1986",

@@ -2,7 +2,7 @@
 
 Salida: data/processed/chunks.jsonl (un fragmento por línea) con:
   id, text, metadata{archivo, title, url, lang, tipo_fuente, editor, fecha_descarga,
-                     ubicacion, anio_min, anio_max, chunk_index}
+                     [fecha_publicacion], ubicacion, anio_min, anio_max, chunk_index}
 
 `ubicacion` es lo que se cita: "página 12", "sección Causes", "minuto 34:10"...
 
@@ -86,6 +86,8 @@ def fragmentos_de_archivo(path: Path, meta: dict, tamano: int, solape: int) -> l
             "url": meta.get("url") or "", "lang": meta.get("lang", "es"),
             "tipo_fuente": meta.get("tipo_fuente", ""), "editor": meta.get("editor") or "",
             "fecha_descarga": meta.get("fecha_descarga") or "", "tipo": "documento"}
+    if meta.get("fecha_publicacion"):   # de sources/*.yaml vía el inventario; Chroma no admite None
+        base["fecha_publicacion"] = str(meta["fecha_publicacion"])
     salida, i = [], 0
     for pagina, texto in bloques(path):
         anios_bloque = [int(a) for a in RE_ANIO.findall(texto)]

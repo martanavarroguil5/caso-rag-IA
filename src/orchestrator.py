@@ -310,7 +310,8 @@ class Asistente:
         for d in docs:
             n += 1
             m = d["metadata"]
-            ref = " · ".join(x for x in [m.get("title"), m.get("editor"), m.get("ubicacion"), m.get("url"),
+            publicado = f"publicado en {m['fecha_publicacion']}" if m.get("fecha_publicacion") else None
+            ref = " · ".join(x for x in [m.get("title"), m.get("editor"), publicado, m.get("ubicacion"), m.get("url"),
                                          f"archivo {m.get('archivo')}"] if x)
             r.evidencias.append(Evidencia(n, "documento", ref, d["texto"],
                                           {**m, "similitud": d["similitud"], "puntuacion": d["puntuacion"],

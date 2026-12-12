@@ -600,7 +600,7 @@ function filaDocumento(d, k) {
     h("span", { class: "pf-ico" }, ico),
     h("div", {}, h("h3", {}, d.titulo),
       h("div", { class: "pf-meta" }, [d.editor || nombreTipo, d.autor, IDIOMA[d.lang] || d.lang, d.paginas && `${d.paginas} páginas`,
-        d.fecha_descarga && `descargado el ${d.fecha_descarga}`].filter(Boolean).join(" · "),
+        d.fecha_publicacion && `publicado en ${d.fecha_publicacion}`, d.fecha_descarga && `descargado el ${d.fecha_descarga}`].filter(Boolean).join(" · "),
         d.fragmentos ? null : h("span", { class: "nuevo" }, " · pendiente de indexar"))),
     h("div", { class: "pf-lado" }, h("b", {}, ENT.format(d.fragmentos)), "fragmentos",
       d.url ? h("div", {}, h("a", { href: d.url, target: "_blank", rel: "noopener noreferrer", title: d.url }, "origen ↗")) : null));
