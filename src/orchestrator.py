@@ -50,7 +50,9 @@ Reglas:
   códigos de agregado de la lista). Para una región (mundo, Europa, Asia, zona euro, UE...)
   incluye TODOS los agregados equivalentes de las distintas fuentes de la lista.
   Si piden "PIB real" en evolución, usa pib_real_crecimiento (y pib_real si existe); por trimestres,
-  pib_real_trimestral; "por habitante" → pib_pc_real.
+  pib_real_trimestral; "por habitante" → pib_pc_real. Para comparar el tamaño total de economías
+  (incluso antes de 1960, p. ej. la URSS) usa pib_real. Bolsa, crisis bancarias, vivienda, tipo de
+  cambio, salarios, población e ingresos o gasto públicos tienen sus propios indicadores.
 - "desde"/"hasta": años (enteros). Si la pregunta nombra un episodio sin años, usa el periodo
   habitual del episodio con un año de margen. Si no aplica, usa null.
 - "tipo" = "mixta" si hacen falta documentos y cifras. "fuera_de_alcance" si no trata de economía
@@ -208,7 +210,9 @@ class Asistente:
     def validar_plan(self, plan: dict, pregunta: str, r: Respuesta) -> dict:
         tipo = plan.get("tipo") if plan.get("tipo") in ("cualitativa", "cuantitativa", "mixta", "fuera_de_alcance") else "cualitativa"
         busquedas = [b for b in (plan.get("busquedas") or []) if isinstance(b, dict) and b.get("es")][:3]
-        if not busquedas and tipo in ("cualitativa", "mixta"):
+        # también en las cuantitativas: si la serie no existe (p. ej. Argentina antes de 1960) los
+        # documentos pueden dar la cifra citada; sin búsquedas se abstenía sin mirarlos
+        if not busquedas and tipo != "fuera_de_alcance":
             busquedas = [{"es": pregunta, "en": ""}]
         series = []
         if self.hay_series:

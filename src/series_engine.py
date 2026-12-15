@@ -127,14 +127,25 @@ def anuales(r: ResultadoSerie) -> list[tuple[int, float]]:
 
 
 def calcular(r: ResultadoSerie, desde: int, hasta: int) -> None:
-    s, obs = r.serie, r.obs
-    unidad, tipo = s["unidad"], (s.get("tipo_magnitud") or "")
+    s, unidad, tipo = r.serie, r.serie["unidad"], (r.serie.get("tipo_magnitud") or "")
+    if tipo == "evento":   # solo se guardan los años en que ocurre (p. ej. inicio de crisis bancaria)
+        r.calculos.append(f"Años con el evento en el periodo pedido: {', '.join(o['periodo'] for o in r.obs)} "
+                          f"({len(r.obs)} en total). " + (s.get("definicion") or
+                          "Los años no listados del periodo cubierto por la fuente no lo registran."))
+        return
+    # agregados calculados con menos territorios de lo habitual: se muestran, pero no entran en los cálculos
+    incompletos = [o["periodo"] for o in r.obs if (o.get("nota") or "").startswith("cobertura incompleta")]
+    obs = [o for o in r.obs if o["periodo"] not in incompletos] or r.obs
+    if incompletos:
+        r.avisos.append(f"Agregado con cobertura incompleta en {', '.join(incompletos)} (menos países con dato que en "
+                        f"años anteriores): esos valores no son comparables con el resto y se excluyen de los cálculos.")
     primero, ultimo = obs[0], obs[-1]
     vmax = max(obs, key=lambda o: o["valor"])
     vmin = min(obs, key=lambda o: o["valor"])
     r.calculos.append(f"Máximo: {fmt(vmax['valor'])} ({vmax['periodo']}); mínimo: {fmt(vmin['valor'])} ({vmin['periodo']}).")
 
-    es_tasa_crecimiento = "%" in unidad and ("variación" in unidad or "anual" in unidad) and tipo == "real"
+    # tasas de crecimiento que se componen: PIB real y variaciones nominales (p. ej. precio de las acciones)
+    es_tasa_crecimiento = "%" in unidad and ("variación" in unidad or "anual" in unidad) and tipo in ("real", "variacion")
     if s["frecuencia"] == "A":
         anios = [o["anio"] for o in obs]
         faltan = [a for a in range(max(desde, anios[0]), min(hasta, anios[-1]) + 1) if a not in anios]
@@ -153,6 +164,10 @@ def calcular(r: ResultadoSerie, desde: int, hasta: int) -> None:
             f"Variación acumulada del nivel entre {primero['periodo']} y {ultimo['periodo']}: {fmt(100 * (factor - 1), 1)} % "
             f"(método: se componen las tasas de {obs[1]['periodo']} a {ultimo['periodo']}: producto de (1 + tasa/100) "
             f"menos 1; no es la suma de tasas).")
+        n = len(obs) - 1
+        r.calculos.append(f"Tasa anual media compuesta {primero['periodo']}-{ultimo['periodo']}: "
+                          f"{fmt(100 * (factor ** (1 / n) - 1), 2)} % (método: (producto de (1 + tasa/100))^(1/{n}) − 1, "
+                          f"sobre las {n} tasas de {obs[1]['periodo']} a {ultimo['periodo']}).")
         r.calculos.append(f"Media aritmética de las tasas anuales {primero['periodo']}-{ultimo['periodo']} "
                           f"({len(obs)} años): {fmt(sum(o['valor'] for o in obs) / len(obs), 2)} %.")
     elif "%" in unidad and tipo in ("tasa", "ratio"):

@@ -29,6 +29,14 @@ indicadores:
   tipo_interes_corto: {nombre: "Tipo de interés a corto plazo", descripcion: "Tipo nominal del mercado monetario o de letras a corto plazo."}
   tipo_interes_largo: {nombre: "Tipo de interés a largo plazo", descripcion: "Rentabilidad nominal de la deuda pública a largo plazo."}
   precio_petroleo: {nombre: "Precio del petróleo", descripcion: "Precio al contado del crudo de referencia, en dólares corrientes por barril."}
+  poblacion: {nombre: "Población", descripcion: "Número de habitantes."}
+  precio_vivienda: {nombre: "Precio de la vivienda", descripcion: "Índice de precios nominales de la vivienda."}
+  tipo_cambio_dolar: {nombre: "Tipo de cambio frente al dólar", descripcion: "Unidades de moneda nacional por dólar estadounidense."}
+  salarios: {nombre: "Salarios nominales", descripcion: "Índice de salarios nominales."}
+  ingresos_publicos: {nombre: "Ingresos públicos", descripcion: "Ingresos del Estado en % del PIB."}
+  gasto_publico: {nombre: "Gasto público", descripcion: "Gasto del Estado en % del PIB."}
+  bolsa: {nombre: "Bolsa (precio de las acciones)", descripcion: "Variación anual del precio de las acciones; también rentabilidad total con dividendos."}
+  crisis_bancaria: {nombre: "Crisis bancarias y financieras sistémicas", descripcion: "Años de inicio de una crisis financiera sistémica."}
 
 fuentes:
   banco_mundial: {nombre: "Banco Mundial – World Development Indicators", url: "https://data.worldbank.org/", licencia: "CC BY 4.0"}
@@ -94,6 +102,9 @@ series:
   # Descarga el Excel "mpd2023_web.xlsx" (o la edición vigente) y guárdalo en
   # data/series/descargas/maddison/. Anota URL y fecha en sources/descargas_manuales.yaml
   - {id: md_pib_pc, indicador: pib_pc_real, fuente: maddison, archivo: "maddison/*.xlsx", unidad: "US$ internacionales de 2011 (PPA) por habitante", anio_base: "2011", tipo_magnitud: real}
+  # Población (columna pop, en miles) y PIB total = gdppc · pop / 1000, calculado por la aplicación
+  - {id: md_poblacion, indicador: poblacion, fuente: maddison, archivo: "maddison/*.xlsx", columna: pop, codigo: pop, unidad: "miles de habitantes", tipo_magnitud: nominal}
+  - {id: md_pib_total, indicador: pib_real, fuente: maddison, archivo: "maddison/*.xlsx", columna: gdppc, columna2: pop, factor: 0.001, codigo: "gdppc · pop / 1000", unidad: "millones de US$ internacionales de 2011 (PPA) (PIB total = PIB por habitante × población, calculado por la aplicación)", anio_base: "2011", tipo_magnitud: real}
 
   # ---------------------------------------------------------------- Jordà-Schularick-Taylor (1870-2020, descarga manual)
   # 18 economías avanzadas (AUS BEL CAN CHE DEU DNK ESP FIN FRA GBR IRL ITA JPN NLD NOR PRT SWE USA).
@@ -111,3 +122,13 @@ series:
   - {id: jst_pib_pc, indicador: pib_pc_real, fuente: jst, columna: rgdpmad, codigo: rgdpmad, unidad: "US$ internacionales de 1990 por habitante (serie de Maddison incluida en JST)", anio_base: "1990", tipo_magnitud: real}
   - {id: jst_tipo_corto, indicador: tipo_interes_corto, fuente: jst, columna: stir, codigo: stir, unidad: "% anual (nominal)", tipo_magnitud: tasa}
   - {id: jst_tipo_largo, indicador: tipo_interes_largo, fuente: jst, columna: ltrate, codigo: ltrate, unidad: "% anual (rentabilidad nominal de la deuda pública a largo plazo)", tipo_magnitud: tasa}
+  # Añadidas el 15-dic tras probar preguntas sin serie (vivienda, peseta, salarios, bolsa de 1929, crisis bancarias).
+  # Ingresos y gastos: Estado central según JST (no administraciones públicas), por eso son menores que los de Eurostat.
+  - {id: jst_vivienda, indicador: precio_vivienda, fuente: jst, columna: hpnom, codigo: hpnom, unidad: "índice nominal 1990=100", anio_base: "1990", tipo_magnitud: indice}
+  - {id: jst_tipo_cambio, indicador: tipo_cambio_dolar, fuente: jst, columna: xrusd, codigo: xrusd, unidad: "unidades de moneda nacional por dólar (los países del euro siguen en su antigua moneda también después de 1999: España en pesetas por dólar)", tipo_magnitud: nominal}
+  - {id: jst_salarios, indicador: salarios, fuente: jst, columna: wage, codigo: wage, unidad: "índice de salarios nominales 1990=100", anio_base: "1990", tipo_magnitud: indice}
+  - {id: jst_ingresos, indicador: ingresos_publicos, fuente: jst, columnas: [revenue], calculo: ratio_pib, codigo: "100·revenue/gdp", unidad: "% del PIB (ingresos del Estado central, calculado por la aplicación)", tipo_magnitud: ratio}
+  - {id: jst_gasto, indicador: gasto_publico, fuente: jst, columnas: [expenditure], calculo: ratio_pib, codigo: "100·expenditure/gdp", unidad: "% del PIB (gasto del Estado central, calculado por la aplicación)", tipo_magnitud: ratio}
+  - {id: jst_bolsa_precio, indicador: bolsa, fuente: jst, columna: eq_capgain, factor: 100, codigo: "100·eq_capgain", unidad: "% variación anual del precio de las acciones (índice bursátil nacional, sin dividendos; datos anuales, no máximos ni mínimos dentro del año)", tipo_magnitud: variacion}
+  - {id: jst_bolsa_total, indicador: bolsa, fuente: jst, columna: eq_tr, factor: 100, codigo: "100·eq_tr", unidad: "% rentabilidad total anual nominal de las acciones (precio más dividendos)", tipo_magnitud: variacion}
+  - {id: jst_crisis, indicador: crisis_bancaria, fuente: jst, columna: crisisJST, solo_valor: 1, codigo: "crisisJST = 1", unidad: "año de inicio de una crisis financiera sistémica (cronología de JST; solo se guardan los años con crisis, 1870-2020)", tipo_magnitud: evento, definicion: "La cronología de JST cubre todos los años de 1870 a 2020 para los 18 países: un año no listado es un año sin inicio de crisis, no un dato que falte."}

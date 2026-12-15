@@ -66,6 +66,11 @@ AGREGADOS_EUROSTAT = {
 }
 METODO_BM = ("Agregado calculado por el Banco Mundial a partir de los países miembros "
              "(ver la metodología de agregados de los World Development Indicators).")
+# Un agregado del Banco Mundial se marca como «cobertura incompleta» si ese año tienen dato menos
+# del 90 % de los países que lo tenían en el mejor de los 10 años anteriores (comprobado: el
+# comercio mundial de 2025 se agrega con 170 países frente a 219 en 2023 y salta de 57 a 68 % del PIB).
+UMBRAL_COBERTURA = 0.9
+MIEMBROS_COBERTURA = {"EMU": EA20, "EUU": EU27}
 
 
 class Cargador:
@@ -132,17 +137,45 @@ class Cargador:
                 if grupo:
                     miembros.setdefault(grupo, []).append(cod)
 
+        def es_pais(cod: str) -> bool:
+            return bool(regiones.get(cod, {}).get("Region")) if regiones else len(cod) == 3
+
+        # países con dato en cada año, para detectar agregados calculados con menos países de lo
+        # habitual (p. ej. el último año, con muchos países aún sin publicar)
+        con_dato: dict[int, set[str]] = {}
+        for fila in filas_csv:
+            if es_pais(fila["Country Code"]):
+                for col, v in fila.items():
+                    if col and col.isdigit() and v not in ("", None):
+                        con_dato.setdefault(int(col), set()).add(fila["Country Code"])
+        todos = {c for c in regiones if es_pais(c)} or set().union(*con_dato.values())
+
         salida = []
         for n, fila in enumerate(filas_csv, start=inicio + 2):
             cod, nombre = fila["Country Code"], fila["Country Name"]
-            es_pais = bool(regiones.get(cod, {}).get("Region")) if regiones else len(cod) == 3
-            comp = " ".join(sorted(miembros.get(nombre, []))) if not es_pais else ""
-            self.ambito(cod, nombre, "pais" if es_pais else "agregado", "banco_mundial",
-                        comp, "" if es_pais else METODO_BM)
-            for col, v in fila.items():
-                if col and col.isdigit() and v not in ("", None):
-                    salida.append((s["id"], cod, col, int(col), None, float(v), None, rel(datos),
-                                   f"fila {n}, columna {col}"))
+            pais = es_pais(cod)
+            comp = " ".join(sorted(miembros.get(nombre, []))) if not pais else ""
+            self.ambito(cod, nombre, "pais" if pais else "agregado", "banco_mundial",
+                        comp, "" if pais else METODO_BM)
+            # miembros para medir la cobertura: los de la metadata; zona euro y UE con su composición
+            # actual (solo para esta comprobación); el resto, todos los países
+            grupo = set(comp.split()) or set(MIEMBROS_COBERTURA.get(cod, "").split()) or todos
+            valores = [(int(c), float(v)) for c, v in fila.items() if c and c.isdigit() and v not in ("", None)]
+            notas: dict[int, str] = {}
+            if not pais:
+                # solo los últimos años (los que aún esperan datos de muchos países): un hueco a mitad de
+                # serie en un grupo pequeño no se marca
+                for anio, _ in sorted(valores, reverse=True):
+                    cobertura = len(con_dato.get(anio, set()) & grupo)
+                    referencia = max((len(con_dato.get(a, set()) & grupo) for a in range(anio - 10, anio)), default=0)
+                    if not referencia or cobertura >= UMBRAL_COBERTURA * referencia:
+                        break
+                    quien = (f"de los {len(grupo)} territorios del agregado" if grupo is not todos else
+                             f"de los {len(grupo)} países del Banco Mundial (composición del agregado no detallada)")
+                    notas[anio] = (f"cobertura incompleta: este año solo {cobertura} {quien} tienen dato "
+                                   f"(hasta {referencia} en los 10 años anteriores); no comparable con años anteriores")
+            salida += [(s["id"], cod, str(anio), anio, None, v, notas.get(anio), rel(datos), f"fila {n}, columna {anio}")
+                       for anio, v in valores]
         return self.obs(salida)
 
     # ------------------------------------------------------------ FMI
@@ -271,20 +304,23 @@ class Cargador:
         hoja = next((h for h in libro.worksheets if h.title.lower().startswith("full")), libro.worksheets[0])
         filas = hoja.iter_rows(values_only=True)
         cab = [str(c).strip().lower() if c is not None else "" for c in next(filas)]
+        # columna (gdppc por defecto) × columna2 opcional × factor: p. ej. PIB total = gdppc · pop (miles) / 1000
         try:
             i_cod, i_pais, i_anio, i_val = (cab.index("countrycode"), cab.index("country"),
-                                            cab.index("year"), cab.index("gdppc"))
+                                            cab.index("year"), cab.index(s.get("columna", "gdppc")))
+            i_val2 = cab.index(s["columna2"]) if s.get("columna2") else None
         except ValueError:
             log.warning("✗ Maddison: columnas inesperadas en %s: %s", path.name, cab)
             return 0
         self.serie(s, path)
         salida = []
         for n, f in enumerate(filas, start=2):
-            if f[i_val] is None or f[i_anio] is None:
+            if f[i_val] is None or f[i_anio] is None or (i_val2 is not None and f[i_val2] is None):
                 continue
+            v = float(f[i_val]) * (float(f[i_val2]) if i_val2 is not None else 1) * s.get("factor", 1)
             self.ambito(f[i_cod], f[i_pais], "pais", "maddison")
             a = int(f[i_anio])
-            salida.append((s["id"], f[i_cod], str(a), a, None, float(f[i_val]), None, rel(path),
+            salida.append((s["id"], f[i_cod], str(a), a, None, v, None, rel(path),
                            f"hoja {hoja.title}, fila {n}"))
         libro.close()
         return self.obs(salida)
@@ -335,7 +371,7 @@ class Cargador:
                     if v is None or not previo or previo[0] != anio - 1 or previo[2] <= 0:
                         continue
                     v, ubic = 100 * (v / previo[2] - 1), f"hoja {hoja.title}, filas {previo[1]} y {n} ({s['codigo']})"
-            if v is None:
+            if v is None or ("solo_valor" in s and v != s["solo_valor"]):   # eventos: solo los años en que ocurren
                 continue
             self.ambito(iso, f["country"], "pais", "jst")
             salida.append((s["id"], iso, str(anio), anio, None, v, None, rel(path), ubic))
