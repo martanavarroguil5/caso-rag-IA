@@ -20,13 +20,14 @@ python -m venv .venv; .\.venv\Scripts\Activate.ps1
    (`chromadb` va con versión fija: tiene que ser la misma en los dos equipos).
 3. Comprueba la GPU: `python -c "import torch; print(torch.cuda.is_available())"` → `True`.
 4. Opcional: en `config.yaml`, sube `embeddings.lote` de 16 a 64 o 128 (solo cambia la velocidad).
-5. Construye el índice (usa `data/processed/chunks.jsonl`, que viene en el repositorio):
+5. Copia del portátil `data/processed/chunks.jsonl` (el corpus no está en el repositorio; ver
+   [`data/README.md`](../data/README.md)) a la misma ruta y construye el índice:
 
    ```powershell
    $env:PYTHONUTF8=1; python -m src.build_index
    ```
 
-   El log debe decir `GPU: NVIDIA ...` y al final `Índice vectorial: 26170 fragmentos`.
+   El log debe decir `GPU: NVIDIA ...` y al final `Índice vectorial: 26378 fragmentos`.
 
 ## Traer el resultado al portátil
 

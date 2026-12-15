@@ -28,7 +28,7 @@ echo Instalando dependencias...
 python -m pip install --upgrade pip >nul
 python -m pip install -r requirements.txt
 if errorlevel 1 (
-  echo Error instalando las dependencias. Dile a Claude que revise logs.
+  echo Error instalando las dependencias: revisa logs_instalacion.txt.
   python -m pip install -r requirements.txt > logs_instalacion.txt 2>&1
   pause
   exit /b 1

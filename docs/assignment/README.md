@@ -17,8 +17,8 @@ El sistema debe integrar fuentes heterogéneas, combinar la recuperación docume
 | Recurso | Descripción |
 | --- | --- |
 | **[Enunciado del caso](ENUNCIADO.pdf)** | Contexto, requisitos, anexos y dinámica de presentación. |
-| **[Ejemplo básico de RAG](../../examples/basic-rag/)** | Implementación de referencia con Python, FAISS/Chroma y Ollama. **Material de apoyo opcional**. |
-| **[Guía del ejemplo](../../examples/basic-rag/README.md)** | Instalación, ejecución, arquitectura y consultas de demostración. |
+| **[Ejemplo básico de RAG](https://github.com/UAX-VCMT-26-27/aa-case-03-economic-rag/tree/main/examples/basic-rag)** | Implementación de referencia con Python, FAISS/Chroma y Ollama. **Material de apoyo opcional**. |
+| **[Guía del ejemplo](https://github.com/UAX-VCMT-26-27/aa-case-03-economic-rag/blob/main/examples/basic-rag/README.md)** | Instalación, ejecución, arquitectura y consultas de demostración. |
 
 > **Importante:** el ejemplo es únicamente una ayuda para comprender los componentes de un RAG. No constituye la solución al caso ni sustituye la selección y justificación de fuentes y tecnologías por parte de cada equipo.
 
@@ -57,7 +57,7 @@ aa-case-03-economic-rag/
 ├── docs/
 │   └── assignment/
 │       └── ENUNCIADO.pdf
-└── examples/
+└── examples/          # solo en el repositorio del profesor
     └── basic-rag/
         ├── README.md
         ├── requirements.txt
@@ -69,5 +69,5 @@ aa-case-03-economic-rag/
 
 1. **Lee el [enunciado completo](ENUNCIADO.pdf)** y sus anexos antes de seleccionar tecnologías o fuentes.
 2. Define la arquitectura del sistema y cómo demostrarás la trazabilidad de las evidencias.
-3. Si necesitas un punto de partida técnico, consulta el [ejemplo básico de RAG](../../examples/basic-rag/README.md).
+3. Si necesitas un punto de partida técnico, consulta el [ejemplo básico de RAG](https://github.com/UAX-VCMT-26-27/aa-case-03-economic-rag/blob/main/examples/basic-rag/README.md).
 4. Prepara una aplicación ejecutable, documentación técnica y una demostración conforme a los requisitos del caso.

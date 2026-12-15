@@ -114,6 +114,10 @@ El LLM **nunca** recibe el corpus completo, ni herramientas, ni acceso a la web.
 
 Ver el inventario completo generado en [`inventario_fuentes.md`](inventario_fuentes.md).
 
+El corpus descargado, los fragmentos, los índices y `economia.db` **no se versionan**: son contenido de
+terceros o artefactos que se regeneran con la ingesta. En git solo están las listas de `sources/`, el
+inventario con URL y fecha de cada descarga y las fechas clave (detalle en [`data/README.md`](../data/README.md)).
+
 | Formato (anexo 1) | Qué contiene | Ingesta |
 |---|---|---|
 | PDF | Informes del FMI, Banco Mundial, ONU, BIS, CEPAL, artículos | Descarga manual + `src/ingest_pdfs.py`; lectura página a página |
