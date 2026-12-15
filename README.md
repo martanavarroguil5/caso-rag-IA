@@ -66,7 +66,7 @@ python -m src.ingest_newspapers    # prensa de los días de cada fecha clave
 
 # Series -> data/series/descargas (CSV, JSON, Excel) -> data/economia.db (SQLite)
 python -m src.download_series
-python -m src.load_series
+python -m src.load_series   # incluye Maddison y Jordà-Schularick-Taylor (Excel descargados a mano, ver sources/descargas_manuales.yaml)
 
 # Fechas clave: contraste con Wikipedia y prensa -> data/processed/informe_fechas.md
 python -m src.verify_dates

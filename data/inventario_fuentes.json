@@ -4069,6 +4069,25 @@
   "fecha_descarga": "2026-12-08T18:34:42",
   "formato": "csv"
  },
+ "data/series/descargas/fred/WTISPLC.csv": {
+  "title": "FRED WTISPLC",
+  "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTISPLC",
+  "tipo_fuente": "serie/fred",
+  "editor": "fred",
+  "serie_id": "fred_petroleo_wti",
+  "lang": "en",
+  "fecha_descarga": "2026-12-15T14:02:03",
+  "formato": "csv"
+ },
+ "data/series/descargas/jst/JSTdatasetR6.xlsx": {
+  "title": "Jordà-Schularick-Taylor Macrohistory Database, release 6 (Excel)",
+  "url": "https://www.macrohistory.net/app/download/9834512569/JSTdatasetR6.xlsx",
+  "pagina": "https://www.macrohistory.net/database/",
+  "fecha_descarga": "2026-12-15",
+  "tipo_fuente": "serie/jst",
+  "lang": "en",
+  "formato": "xlsx"
+ },
  "data/series/descargas/maddison/mpd2023_web.xlsx": {
   "title": "Maddison Project Database 2023 (Bolt y van Zanden), Excel",
   "url": "https://dataverse.nl/api/access/datafile/421302",

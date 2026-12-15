@@ -234,6 +234,7 @@ data/processed/bm25.pkl
 # Descargas pesadas o regenerables
 data/documentos/pdf/*.pdf
 data/series/descargas/maddison/*.xlsx
+data/series/descargas/jst/*.xlsx
 data/economia.db
 data/hechos/embeddings.npz
 

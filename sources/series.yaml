@@ -26,6 +26,9 @@ indicadores:
   exportaciones: {nombre: "Exportaciones", descripcion: "Exportaciones de bienes y servicios en % del PIB."}
   cuenta_corriente: {nombre: "Saldo por cuenta corriente", descripcion: "Saldo de la balanza por cuenta corriente en % del PIB."}
   tipo_interes_oficial: {nombre: "Tipo de interés oficial", descripcion: "Tipo de interés de referencia de la política monetaria."}
+  tipo_interes_corto: {nombre: "Tipo de interés a corto plazo", descripcion: "Tipo nominal del mercado monetario o de letras a corto plazo."}
+  tipo_interes_largo: {nombre: "Tipo de interés a largo plazo", descripcion: "Rentabilidad nominal de la deuda pública a largo plazo."}
+  precio_petroleo: {nombre: "Precio del petróleo", descripcion: "Precio al contado del crudo de referencia, en dólares corrientes por barril."}
 
 fuentes:
   banco_mundial: {nombre: "Banco Mundial – World Development Indicators", url: "https://data.worldbank.org/", licencia: "CC BY 4.0"}
@@ -33,6 +36,7 @@ fuentes:
   eurostat: {nombre: "Eurostat", url: "https://ec.europa.eu/eurostat", licencia: "Reutilización autorizada (Decisión 2011/833/UE)"}
   fred: {nombre: "FRED – Federal Reserve Bank of St. Louis", url: "https://fred.stlouisfed.org/", licencia: "Ver condiciones de cada serie en FRED"}
   maddison: {nombre: "Maddison Project Database 2023 (Bolt y van Zanden)", url: "https://www.rug.nl/ggdc/historicaldevelopment/maddison/", licencia: "CC BY 4.0"}
+  jst: {nombre: "Jordà-Schularick-Taylor Macrohistory Database (R6)", url: "https://www.macrohistory.net/database/", licencia: "CC BY-NC-SA 4.0"}
   manual: {nombre: "Series cargadas manualmente por el equipo", url: "", licencia: ""}
 
 series:
@@ -83,8 +87,27 @@ series:
   - {id: fred_desempleo_eeuu, indicador: desempleo, fuente: fred, codigo: UNRATE, ambito: USA, unidad: "% de la población activa (mensual, desestacionalizado)", tipo_magnitud: tasa, frecuencia: M}
   - {id: fred_ipc_eeuu, indicador: nivel_precios, fuente: fred, codigo: CPIAUCNS, ambito: USA, unidad: "índice 1982-1984=100 (mensual)", anio_base: "1982-1984", tipo_magnitud: indice, frecuencia: M}
   - {id: fred_tipo_fed, indicador: tipo_interes_oficial, fuente: fred, codigo: FEDFUNDS, ambito: USA, unidad: "% anual (tipo efectivo de fondos federales, media mensual)", tipo_magnitud: tasa, frecuencia: M}
+  # Crudo WTI (referencia de EE. UU., Cushing, Oklahoma); código comprobado el 2026-12-15
+  - {id: fred_petroleo_wti, indicador: precio_petroleo, fuente: fred, codigo: WTISPLC, ambito: USA, unidad: "US$ corrientes por barril (WTI al contado, media mensual)", tipo_magnitud: nominal, frecuencia: M}
 
   # ---------------------------------------------------------------- Maddison (1900-, descarga manual)
   # Descarga el Excel "mpd2023_web.xlsx" (o la edición vigente) y guárdalo en
   # data/series/descargas/maddison/. Anota URL y fecha en sources/descargas_manuales.yaml
   - {id: md_pib_pc, indicador: pib_pc_real, fuente: maddison, archivo: "maddison/*.xlsx", unidad: "US$ internacionales de 2011 (PPA) por habitante", anio_base: "2011", tipo_magnitud: real}
+
+  # ---------------------------------------------------------------- Jordà-Schularick-Taylor (1870-2020, descarga manual)
+  # 18 economías avanzadas (AUS BEL CAN CHE DEU DNK ESP FIN FRA GBR IRL ITA JPN NLD NOR PRT SWE USA).
+  # Cubre el hueco 1900-1960 (inflación, paro, deuda, comercio). Excel en data/series/descargas/jst/,
+  # URL y fecha en sources/descargas_manuales.yaml. Licencia CC BY-NC-SA 4.0 (uso no comercial, con cita).
+  # columna: valor tal cual (× factor). calculo: variacion = 100·(x_t/x_t-1 − 1) entre años consecutivos
+  # (con producto: de columna × columna2); ratio_pib = 100·(suma de columnas)/gdp, ambas en moneda nacional.
+  - {id: jst_inflacion, indicador: inflacion, fuente: jst, columna: cpi, calculo: variacion, codigo: "100·(cpi_t/cpi_t-1 − 1)", unidad: "% anual (variación del índice de precios de consumo de JST, calculada por la aplicación)", tipo_magnitud: tasa}
+  - {id: jst_ipc, indicador: nivel_precios, fuente: jst, columna: cpi, codigo: cpi, unidad: "índice 1990=100", anio_base: "1990", tipo_magnitud: indice}
+  - {id: jst_desempleo, indicador: desempleo, fuente: jst, columna: unemp, codigo: unemp, unidad: "% de la población activa", tipo_magnitud: tasa}
+  - {id: jst_deuda, indicador: deuda_publica, fuente: jst, columna: debtgdp, factor: 100, codigo: "100·debtgdp", unidad: "% del PIB (deuda pública)", tipo_magnitud: ratio}
+  - {id: jst_comercio, indicador: comercio, fuente: jst, columnas: [exports, imports], calculo: ratio_pib, codigo: "100·(exports + imports)/gdp", unidad: "% del PIB (exportaciones más importaciones, calculado por la aplicación)", tipo_magnitud: ratio}
+  - {id: jst_exportaciones, indicador: exportaciones, fuente: jst, columnas: [exports], calculo: ratio_pib, codigo: "100·exports/gdp", unidad: "% del PIB (calculado por la aplicación)", tipo_magnitud: ratio}
+  - {id: jst_pib_real_crec, indicador: pib_real_crecimiento, fuente: jst, columna: rgdpbarro, columna2: pop, calculo: variacion, codigo: "100·(rgdpbarro·pop)_t/(rgdpbarro·pop)_t-1 − 100", unidad: "% anual (variación del PIB real = PIB real por habitante × población, calculada por la aplicación)", tipo_magnitud: real}
+  - {id: jst_pib_pc, indicador: pib_pc_real, fuente: jst, columna: rgdpmad, codigo: rgdpmad, unidad: "US$ internacionales de 1990 por habitante (serie de Maddison incluida en JST)", anio_base: "1990", tipo_magnitud: real}
+  - {id: jst_tipo_corto, indicador: tipo_interes_corto, fuente: jst, columna: stir, codigo: stir, unidad: "% anual (nominal)", tipo_magnitud: tasa}
+  - {id: jst_tipo_largo, indicador: tipo_interes_largo, fuente: jst, columna: ltrate, codigo: ltrate, unidad: "% anual (rentabilidad nominal de la deuda pública a largo plazo)", tipo_magnitud: tasa}

@@ -7,7 +7,7 @@
 
 | Requisito | Cómo se cumple |
 |---|---|
-| Responder sobre historia económica de 1900 a hoy | Corpus documental (PDF + TXT) y base de series (1900– con Maddison y FRED; 1960– con el Banco Mundial) |
+| Responder sobre historia económica de 1900 a hoy | Corpus documental (PDF + TXT) y base de series (1900– con Jordà-Schularick-Taylor para 18 economías avanzadas, Maddison y FRED; 1960– con el Banco Mundial) |
 | Un único LLM, solo para interpretar y redactar | `config.yaml > llm`: un modelo para las dos llamadas (plan y respuesta). Sin herramientas ni web (`src/llm.py`) |
 | Recuperación solo sobre fuentes incorporadas | La app solo lee `data/` (Chroma, BM25, SQLite). Las descargas son un paso previo y separado |
 | Cifras mediante código reproducible | SQL + Python en `src/series_engine.py`; el LLM solo copia cifras ya calculadas |
@@ -33,6 +33,7 @@ flowchart TD
         EU[Eurostat JSON-stat] --> DESC
         FR[FRED CSV] --> DESC
         MD[Maddison Excel] --> DESC
+        JST[Jordà-Schularick-Taylor Excel] --> DESC
         MAN[CSV/Excel propios] --> DESC
         TXT & PDF --> INV[[inventario_fuentes.json: URL + fecha de descarga]]
         DESC --> INV
@@ -102,6 +103,8 @@ El LLM **nunca** recibe el corpus completo, ni herramientas, ni acceso a la web.
 | Cálculos | Python determinista (variación, p.p., crecimiento compuesto, medias) | El LLM no debe calcular (requisito) | — |
 | LLM ✏️ | Pruebas con **Claude Haiku 5.5** por API (`config.yaml > llm`, esfuerzo `medium`); elección final pendiente de confirmar con el profesor | Por API: rápido (plan 1-3 s, respuesta 10-15 s) y sigue bien las reglas (51/51 sin citas inventadas; corrige premisas falsas). Solo interpreta y redacta: no tiene acceso a web ni herramientas | Local con Ollama (`qwen2.5:7b`): sin coste, pero lento en este portátil sin GPU |
 | Abstención | Umbral de similitud + reglas del prompt + respuesta sin citas = abstención | Requisito prioritario del enunciado | Solo prompt (menos fiable) |
+| Series anteriores a 1960 ✏️ | **Jordà-Schularick-Taylor Macrohistory Database R6** (18 economías avanzadas, 1870-2020): inflación, paro, deuda pública, comercio, PIB real, tipos de interés. Inflación, crecimiento y ratios sobre el PIB los calcula `load_series.jst` a partir de las columnas originales (fórmula en el código de la serie y filas usadas en la ubicación de cada dato) | Los hitos del anexo 2 empiezan en el patrón oro y la Gran Depresión, y antes solo había PIB por habitante (Maddison) y EE. UU. (FRED). Contrastado con el Banco Mundial donde se solapan (inflación de EE. UU. 1974: 11,01 frente a 11,05; paro de España 2013: 26,09 en ambas). Licencia CC BY-NC-SA 4.0 (uso académico, con cita) | Mitchell, *International Historical Statistics* (de pago); series de cada banco central |
+| Precio del petróleo | FRED `WTISPLC` (WTI al contado, mensual desde 1946) | La pregunta ilustrativa 5 (petróleo e inflación) necesitaba la cifra del crudo desde SQL, no solo desde los textos | Brent (FRED solo desde 1987) |
 | Fechas clave | JSON contrastado automáticamente; solo se indexan las verificadas citando la fuente | El contexto escrito por el equipo no es una fuente | — |
 
 ## 4. Fuentes e ingesta
@@ -113,7 +116,7 @@ Ver el inventario completo generado en [`inventario_fuentes.md`](inventario_fuen
 | PDF | Informes del FMI, Banco Mundial, ONU, BIS, CEPAL, artículos | Descarga manual + `src/ingest_pdfs.py`; lectura página a página |
 | TXT | Wikipedia, ensayos de Federal Reserve History, prensa histórica, transcripciones de vídeos | `src/ingest_wikipedia.py`, `ingest_web.py`, `ingest_newspapers.py`, `ingest_videos.py` |
 | Descargas | Todo lo anterior y las series, con URL y fecha en `data/inventario_fuentes.json` | `src/common.register_file` |
-| CSV y Excel | Banco Mundial (CSV), FRED (CSV), Maddison (Excel), series propias (CSV/Excel) | `src/download_series.py` + `src/load_series.py` |
+| CSV y Excel | Banco Mundial (CSV), FRED (CSV), Maddison (Excel), Jordà-Schularick-Taylor (Excel), series propias (CSV/Excel) | `src/download_series.py` + `src/load_series.py` |
 | Bases de datos | Relacional: SQLite `data/economia.db`. Vectorial: Chroma `data/chroma` | `src/load_series.py`, `src/build_index.py` |
 
 ### 4.1 Modelo lógico de datos económicos
@@ -233,6 +236,7 @@ coloquial o en inglés). Abstenerse en ellas es un error.
 | 9-dic-2026 | Igual, batería límite (`eval/preguntas_limite.yaml`) | 20/20 (ninguna falsa abstención) | 0,92 | 17,7 s | Todas dan el dato clave: petróleo ×4 en 1973-74, 1,0 % de la ONU para 2009 enterrado en un PDF de 687 fragmentos, pruebas de resistencia de 2012 del Banco de España, Argentina 1989 (texto) frente a 2023 (serie), Grecia −27,0 % calculado por el motor de series, y preguntas coloquiales o en inglés. Puntos débiles: en L02 (rublo, 1998) no recupera los artículos con el 34 % y el 60 % y responde con tipos de cambio y «dos tercios»; en L13 (Truss) es demasiado prudente con la causalidad. 4/20 con avisos de cifras (falsos positivos, p. ej. «se contraerá un 0,5 %» → «-0,5») |
 | 9-dic-2026 | Prompt de respuesta **breve** (regla 11: unas 150 palabras de texto, respuesta directa, ≤ 4 viñetas, cifras en tablas, sin títulos ni conclusión; regla 3: datos de la tabla una sola vez). Las dos baterías | 50/51 y 20/20 (igual) | 0,92 y 0,92 (igual) | 20,2 s y 14,0 s | Petición del profesor: respuestas más cortas. Texto sin tablas: de 477 a 146 palabras de media (máx. 795 → 225) en la batería principal y de 514 a 148 en la límite. Respuestas con tabla: de 7/43 a 29/43. Avisos de cifras: de 19 a 9. Las 4 trampas siguen corrigiendo la premisa. Los gráficos no cambian: los dibuja la interfaz con los datos de SQLite |
 | 12-dic-2026 | La **fecha de publicación** de cada documento (`fecha_publicacion` de `sources/*.yaml`) pasa del inventario a los metadatos de los fragmentos y a la referencia que ve el modelo («… · publicado en 2000-05 · página 9 · URL»). 27/29 PDF la tenían; se completan las dos que faltaban (CEPAL 1986-03, de la portada; Banco de España 2006, deducida del texto) | — | — | — | Antes el modelo adivinaba el año por el nombre del archivo («probablemente 2000»). Reindexado sin recalcular vectores (26.378 reutilizados, 13.523 fragmentos de PDF con fecha) |
+| 15-dic-2026 | Series nuevas: **Jordà-Schularick-Taylor** (10 series, 18 países, 1870-2020) y **petróleo WTI** (FRED). Base: 40 series y 222.633 observaciones. Las dos baterías | 47/51 en la ejecución → **50/51** reales; 20/20 | 0,89 → 0,92 tras repetir; 0,92 | 16,7 s y 12,8 s | E6, E7 y E8 fallaron por un corte de conexión con la API de Anthropic (E6 y E7 con el error explícito; en E8 falló la llamada del plan y, sin series, se abstuvo). Repetidas a mano: las tres correctas, con JST como fuente adicional. Preguntas nuevas que antes no tenían series: paro de EE. UU. y Alemania en la Gran Depresión (24,9 % en 1933 y 17,2 % en 1932), deuda del Reino Unido tras la guerra (269,8 % en 1946), inflación en España 1939-1959, petróleo e inflación en los setenta (WTI junto a tres series de inflación) |
 | ✏️ | | | | | |
 
 ## 7. Limitaciones conocidas ✏️
@@ -242,7 +246,13 @@ coloquial o en inglés). Abstenerse en ellas es un error.
   España atribuye el impulso al buen gobierno corporativo a «los escándalos financieros recientes²» y la
   nota 2 («Enron (2001) y WorldCom (2002)») cae en el fragmento siguiente; si solo se recupera uno, el
   modelo no puede afirmar la relación (y no lo hace).
-- Cobertura numérica anterior a 1960 limitada (Maddison, FRED para EE. UU. y series manuales).
+- Cobertura numérica anterior a 1960 limitada a 18 economías avanzadas (Jordà-Schularick-Taylor), más PIB por
+  habitante de Maddison para el resto y EE. UU. en FRED. No hay series de América Latina, Asia (salvo Japón)
+  ni África antes de 1960. JST termina en 2020.
+- Si falla la llamada del **plan** (p. ej. sin conexión con la API), el plan de respaldo no pide series y las
+  preguntas numéricas acaban en abstención: comprobar la conexión antes de la demo.
+- Hiperinflaciones: la inflación calculada de Alemania en 1923 es del orden de 10¹¹ % (los precios de 1922
+  son ~10⁻⁹ en la escala de JST). Es lo que dicen los datos, pero conviene leerlo junto a los textos.
 - Los agregados de distintas fuentes no son comparables entre sí (p. ej. EMU del Banco Mundial
   frente a EA20 de Eurostat): se muestran por separado.
 - Las previsiones del FMI se marcan como tales, pero conviven en la misma serie que los datos observados.

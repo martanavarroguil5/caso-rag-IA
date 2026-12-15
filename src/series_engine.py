@@ -59,10 +59,13 @@ def catalogo_texto() -> str:
     for ind in con.execute("SELECT * FROM indicadores WHERE indicador_id IN (SELECT indicador_id FROM series) ORDER BY 1"):
         lineas.append(f"- {ind['indicador_id']}: {ind['nombre']}")
         for s in con.execute("""SELECT s.serie_id, f.nombre fuente, s.unidad, s.frecuencia, MIN(o.anio) a0, MAX(o.anio) a1,
-                                COUNT(DISTINCT o.ambito_id) n FROM series s JOIN fuentes f USING(fuente_id)
+                                COUNT(DISTINCT o.ambito_id) n, GROUP_CONCAT(DISTINCT o.ambito_id) cods
+                                FROM series s JOIN fuentes f USING(fuente_id)
                                 JOIN observaciones o USING(serie_id) WHERE s.indicador_id=? GROUP BY s.serie_id""",
                              (ind["indicador_id"],)):
-            lineas.append(f"    · {s['fuente']}: {s['unidad']} [{s['frecuencia']}] {s['a0']}-{s['a1']}, {s['n']} ámbitos")
+            # con pocos ámbitos se listan, para que el plan pida el código que existe (p. ej. el WTI está en USA)
+            amb = f"ámbitos: {' '.join(sorted(s['cods'].split(',')))}" if s["n"] <= 20 else f"{s['n']} ámbitos"
+            lineas.append(f"    · {s['fuente']}: {s['unidad']} [{s['frecuencia']}] {s['a0']}-{s['a1']}, {amb}")
     lineas.append("\nÁMBITOS: los países se indican con su código ISO3 (ESP, DEU, USA, CHN...). "
                   "Agregados disponibles (código: nombre):")
     for a in con.execute("SELECT ambito_id, nombre, definido_por FROM ambitos WHERE tipo='agregado' ORDER BY definido_por, ambito_id"):

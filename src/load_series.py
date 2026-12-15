@@ -244,7 +244,7 @@ class Cargador:
             return 0
         self.serie(s, path)
         aid = s.get("ambito", "USA")
-        self.ambito(aid, "United States", "pais", "fred")
+        self.ambito(aid, s.get("ambito_nombre", "United States"), "pais", "fred")
         salida = []
         lector = csv.reader(io.StringIO(path.read_text(encoding="utf-8-sig")))
         next(lector, None)
@@ -287,6 +287,58 @@ class Cargador:
             salida.append((s["id"], f[i_cod], str(a), a, None, float(f[i_val]), None, rel(path),
                            f"hoja {hoja.title}, fila {n}"))
         libro.close()
+        return self.obs(salida)
+
+    # ------------------------------------------------------------ Jordà-Schularick-Taylor (Excel)
+    def jst(self, s: dict) -> int:
+        """Una columna de JST tal cual (× factor) o derivada con código: variación anual o ratio sobre el PIB."""
+        from openpyxl import load_workbook
+
+        archivos = sorted((DESCARGAS / "jst").glob("*.xlsx"))
+        if not archivos:
+            return 0
+        path = archivos[-1]
+        libro = load_workbook(path, read_only=True, data_only=True)
+        hoja = libro.worksheets[0]
+        it = hoja.iter_rows(values_only=True)
+        cab = [str(c) if c is not None else "" for c in next(it)]
+        filas = [(n, dict(zip(cab, f))) for n, f in enumerate(it, start=2)]
+        libro.close()
+        necesarias = {"year", "country", "iso", "gdp", s.get("columna"), s.get("columna2"), *(s.get("columnas") or [])} - {None}
+        if not necesarias <= set(cab):
+            log.warning("✗ JST: faltan columnas %s en %s", necesarias - set(cab), path.name)
+            return 0
+        self.serie(s, path)
+
+        def num(x):
+            return float(x) if isinstance(x, (int, float)) else None
+
+        calculo, salida = s.get("calculo"), []
+        anterior: dict[str, tuple[int, int, float]] = {}   # iso -> (año, fila, valor) del año previo
+        for n, f in sorted(filas, key=lambda t: (t[1]["iso"], t[1]["year"])):
+            iso, anio = f["iso"], int(f["year"])
+            if calculo == "ratio_pib":
+                partes, gdp = [num(f[c]) for c in s["columnas"]], num(f["gdp"])
+                v = 100 * sum(partes) / gdp if None not in partes and gdp else None
+                ubic = f"hoja {hoja.title}, fila {n} ({s['codigo']})"
+            else:
+                v = num(f[s["columna"]])
+                if v is not None and s.get("columna2"):
+                    c2 = num(f[s["columna2"]])
+                    v = v * c2 if c2 is not None else None
+                if v is not None and s.get("factor"):
+                    v *= s["factor"]
+                ubic = f"hoja {hoja.title}, fila {n}"
+                if calculo == "variacion":
+                    previo = anterior.get(iso)
+                    anterior[iso] = (anio, n, v) if v is not None else None
+                    if v is None or not previo or previo[0] != anio - 1 or previo[2] <= 0:
+                        continue
+                    v, ubic = 100 * (v / previo[2] - 1), f"hoja {hoja.title}, filas {previo[1]} y {n} ({s['codigo']})"
+            if v is None:
+                continue
+            self.ambito(iso, f["country"], "pais", "jst")
+            salida.append((s["id"], iso, str(anio), anio, None, v, None, rel(path), ubic))
         return self.obs(salida)
 
     # ------------------------------------------------------------ CSV / Excel manuales
@@ -335,7 +387,7 @@ class Cargador:
 
     def cargar(self) -> None:
         funciones = {"banco_mundial": self.banco_mundial, "fmi_weo": self.fmi, "eurostat": self.eurostat,
-                     "fred": self.fred, "maddison": self.maddison}
+                     "fred": self.fred, "maddison": self.maddison, "jst": self.jst}
         for s in self.cat["series"]:
             try:
                 n = funciones[s["fuente"]](s)
