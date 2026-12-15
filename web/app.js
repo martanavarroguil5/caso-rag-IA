@@ -257,7 +257,8 @@ async function preguntar(texto) {
   estado.ocupada = true;
   $("#formulario").classList.add("ocupada");
   $("#portada").classList.add("oculta");
-  conv.append(h("div", { class: "burbuja-usuario" }, texto));
+  const burbuja = h("div", { class: "burbuja-usuario" }, texto);
+  conv.append(burbuja);
   const p = tarjetaProceso();
   conv.append(p.el);
   bajar();
@@ -290,8 +291,9 @@ async function preguntar(texto) {
   } finally {
     estado.ocupada = false;
     $("#formulario").classList.remove("ocupada");
-    $("#pregunta").focus();
-    bajar();
+    $("#pregunta").focus({ preventScroll: true });
+    // al terminar, la vista queda en la pregunta y el principio de la respuesta (no al final)
+    burbuja.scrollIntoView({ behavior: MOV_REDUCIDO ? "auto" : "smooth", block: "start" });
   }
 }
 

@@ -123,7 +123,7 @@ body.con-panel main { margin-right: calc(var(--panel) + 24px); margin-left: max(
 
 /* ------------------------------------------------------------------ conversación */
 .conversacion { display: flex; flex-direction: column; gap: 26px; padding-top: 26px; }
-.burbuja-usuario { align-self: flex-end; max-width: 78%; padding: 12px 18px; border-radius: 18px 18px 4px 18px;
+.burbuja-usuario { scroll-margin-top: 84px; align-self: flex-end; max-width: 78%; padding: 12px 18px; border-radius: 18px 18px 4px 18px;
   background: linear-gradient(135deg, rgba(233, 185, 73, .18), rgba(233, 185, 73, .08)); border: 1px solid rgba(233, 185, 73, .28);
   font-size: 16px; animation: aparecer .45s cubic-bezier(.2, .8, .2, 1); }
 
