@@ -4,12 +4,12 @@
 
 ### Un asistente RAG que responde preguntas de historia económica de 1900 a hoy<br>con evidencias que se pueden comprobar, o no responde.
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-![LLM](https://img.shields.io/badge/LLM-Claude%20Haiku%205.5-D97757)
-![Embeddings](https://img.shields.io/badge/Embeddings-Qwen3--Embedding--0.6B-6F42C1)
-![Vectores](https://img.shields.io/badge/Vectores-Chroma-FF6B6B)
-![Series](https://img.shields.io/badge/Series-SQLite-003B57?logo=sqlite&logoColor=white)
-![Tests](https://img.shields.io/badge/pytest-12%20pasan-2EA44F?logo=pytest&logoColor=white)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](requirements.txt)
+[![LLM](https://img.shields.io/badge/LLM-Claude%20Haiku%205.5-D97757)](src/llm.py)
+[![Embeddings](https://img.shields.io/badge/Embeddings-Qwen3--Embedding--0.6B-6F42C1)](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B)
+[![Vectores](https://img.shields.io/badge/Vectores-Chroma-FF6B6B)](src/build_index.py)
+[![Series](https://img.shields.io/badge/Series-SQLite-003B57?logo=sqlite&logoColor=white)](src/load_series.py)
+[![Tests](https://img.shields.io/badge/pytest-12%20pasan-2EA44F?logo=pytest&logoColor=white)](tests)
 
 **Caso 03 · Machine Learning · Universidad Alfonso X el Sabio · 2026–2027**
 
